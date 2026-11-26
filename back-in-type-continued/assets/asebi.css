@@ -102,7 +102,12 @@
   overflow-wrap: anywhere;
 }
 .asebi-reading-quote blockquote {text-align: justify}
-.asebi-reading .asebi-reading-quote blockquote {max-inline-size: 24em}
+.asebi-reading .asebi-reading-quote blockquote {max-inline-size: 26em}
+.asebi-reading-phrase {white-space: nowrap}
+.asebi-reading-break {display: none}
+@media (min-width: 540px) {
+  .asebi-reading-break {display: inline}
+}
 .asebi-reading .asebi-reading-quote rt {font-size: max(10px, .5em); line-height: 1; ruby-align: center}
 .asebi-reading-quote figcaption, .asebi-live-citation {margin-block-start: 12px; color: var(--subtle); font-size: 13px}
 .asebi-feature-example {margin-block-start: 22px; padding-inline-start: 15px; border-inline-start: 1px solid var(--line)}
