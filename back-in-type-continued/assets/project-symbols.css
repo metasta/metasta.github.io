@@ -1,0 +1,17 @@
+.project-symbol{display:flex;align-items:center;justify-content:center;min-width:0;height:300px;color:var(--product-accent)}
+.project-symbol svg{display:block;max-width:100%;overflow:visible}
+.project-symbol--renri svg{width:210px;height:200px}
+.project-symbol--nagame svg{width:190px;height:210px}
+.font-icon{display:block;width:190px;height:190px;max-width:100%;color:var(--ink);fill:currentColor;overflow:visible;--symbol-paper:var(--paper);--symbol-accent:var(--product-accent)}
+@media(max-width:760px){.project-symbol{height:270px}}
+@media(max-width:360px){.project-symbol{height:245px}}
+
+/* Optical size of the selected three-Bold-dot mark. */
+.project-symbol--family svg{width:195px;height:195px}
+
+/* Uniform physical line width, including when the canvas shrinks on mobile. */
+.project-symbol svg{stroke-width:var(--symbol-stroke,1.5px)}
+.project-symbol svg :is(path,circle,line,rect,polyline,polygon){vector-effect:non-scaling-stroke;stroke-width:inherit}
+
+/* Adopted Asebi mark: N3 + K2. */
+.project-symbol--asebi svg{width:210px;height:210px}

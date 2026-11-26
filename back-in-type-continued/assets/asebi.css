@@ -1,0 +1,337 @@
+@font-face {
+  font-family: "Asebi Cover";
+  src: url("fonts/asebi-cover.woff2?v=bec00574f02f") format("woff2");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Asebi Reading";
+  src: url("fonts/asebi-reading.woff2?v=56887486b5e8") format("woff2");
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+}
+
+.asebi-type {
+  font-family: var(--asebi-font, "Asebi Reading"), "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-weight: 300;
+  font-synthesis: none;
+  font-feature-settings: "calt" 1;
+}
+.asebi-poem-lines {--asebi-font: "Asebi Cover"}
+.asebi-typed[data-full-font] {--asebi-font: "Asebi Trial"}
+
+.asebi-page .asebi-cover {
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  grid-template-areas: "title poem" "download poem";
+  grid-template-rows: 1fr 1fr;
+  gap: 30px clamp(28px, 7vw, 100px);
+  padding-block: clamp(52px, 8vw, 104px) clamp(54px, 8vw, 104px);
+}
+.asebi-cover-title {grid-area: title; align-self: end; min-width: 0}
+.asebi-page .asebi-cover h1 {font-size: clamp(44px, 5.8vw, 70px); line-height: 1.3}
+.asebi-page .asebi-cover .name-reading {margin-block-start: 11px}
+.asebi-download {grid-area: download; align-self: start; display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 20px}
+.asebi-download-link {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  padding: 9px 14px;
+  border: 1px solid var(--product-accent);
+  border-radius: 3px;
+  color: var(--product-accent);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.asebi-download-link:hover {background: var(--soft); text-decoration: underline}
+.asebi-download-link span {font-size: 11px; font-weight: 400}
+.asebi-install {font-size: 13px}
+.asebi-poem {
+  grid-area: poem;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  color: var(--ink);
+}
+.asebi-poem-lines {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(11px, 2.4vw, 31px);
+  min-width: 0;
+  font-size: clamp(30px, 4.4vw, 51px);
+  line-height: 1.4;
+}
+.asebi-poem-lines > span {writing-mode: vertical-rl; text-orientation: mixed; white-space: nowrap}
+.asebi-poem-lines rt {font-size: .36em; ruby-align: center}
+.asebi-poem figcaption {margin-block-start: 20px; font-size: 12px; color: var(--subtle)}
+.asebi-page cite {font-style: normal}
+
+.asebi-column {width: min(100%, 44rem); margin-inline: auto}
+.asebi-page .section {padding-block: clamp(36px, 6vw, 68px)}
+.asebi-try-link {margin-block-start: 21px; font-size: 14px}
+.asebi-overview {margin-block-start: clamp(30px, 5vw, 54px)}
+.asebi-prose > p {margin-block-start: 14px}
+.asebi-page .asebi-prose > h2 + p {margin-block-start: 20px}
+.asebi-overview, .asebi-prose > p, .asebi-feature-intro {font-size: 15px; line-height: 1.95}
+.asebi-feature-intro {margin-block-start: 20px}
+.asebi-reading-controls {min-width: 0; margin-block-start: 20px}
+.asebi-trial [data-asebi-fallback] {margin-block-start: 20px}
+.asebi-reading-options {position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-block-end: 10px}
+.asebi-reading-controls select {max-width: 100%}
+.asebi-editor, .asebi-segmented {position: relative}
+.asebi-page .visually-hidden {inset-block-start: 0; inset-inline-start: 0}
+.asebi-segmented {display: inline-flex; border: 1px solid var(--field-border); border-radius: 3px; margin: 0; padding: 0; min-width: 0}
+.asebi-segmented label {position: relative; display: flex; cursor: pointer}
+.asebi-segmented label + label {border-inline-start: 1px solid var(--field-border)}
+.asebi-segmented input {position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0}
+.asebi-segmented label > span {display: grid; place-items: center; min-height: 30px; padding-inline: 9px; font-size: 13px}
+.asebi-segmented input:checked + span {background: var(--soft); text-decoration: underline; text-underline-offset: .3em; font-weight: 600}
+.asebi-segmented input:focus-visible + span {outline: 3px solid var(--focus); outline-offset: 2px; z-index: 1}
+.asebi-size {display: flex; align-items: center; gap: 7px; min-height: 30px; font-size: 13px}
+.asebi-size input {width: clamp(70px, 13vw, 112px); accent-color: var(--product-accent)}
+.asebi-size output {min-width: 4.5ch; font-variant-numeric: tabular-nums}
+.asebi-reading-quote blockquote, .asebi-typed {
+  font-size: clamp(19px, 2.1vw, 25px);
+  line-height: 2;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+.asebi-reading-quote blockquote {text-align: justify}
+.asebi-reading .asebi-reading-quote blockquote {max-inline-size: 24em}
+.asebi-reading .asebi-reading-quote rt {font-size: max(10px, .5em); line-height: 1; ruby-align: center}
+.asebi-reading-quote figcaption, .asebi-live-citation {margin-block-start: 12px; color: var(--subtle); font-size: 13px}
+.asebi-feature-example {margin-block-start: 22px; padding-inline-start: 15px; border-inline-start: 1px solid var(--line)}
+.asebi-feature-example blockquote {font-size: clamp(17px, 2vw, 21px); line-height: 2.1}
+.asebi-quote-mark {position: relative; display: inline-block; line-height: 1.1; border-radius: 2px; white-space: nowrap}
+.asebi-quote-label {
+  position: absolute;
+  inset-block-start: calc(100% + 3px);
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  color: var(--subtle);
+  font: 600 9px/1 system-ui, sans-serif;
+  user-select: none;
+}
+.asebi-quote-ivs {background: var(--asebi-ivs-fill)}
+.asebi-quote-ivs .asebi-quote-label {color: var(--asebi-ivs)}
+.asebi-quote-context {
+  background: linear-gradient(to right, var(--asebi-context-fill) 50%, transparent 50%);
+  border-block-end: 1px solid var(--asebi-context);
+}
+.asebi-quote-context .asebi-quote-label {color: var(--asebi-context)}
+.asebi-editor textarea {
+  display: block;
+  width: 100%;
+  min-block-size: 5em;
+  max-inline-size: 100%;
+  resize: vertical;
+  border: 1px solid var(--field-border);
+  border-radius: 3px;
+  padding: 10px 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.asebi-editor textarea:focus-visible {outline: 3px solid var(--focus); outline-offset: 3px}
+.asebi-page {
+  --asebi-context: #375875;
+  --asebi-context-fill: #e3edf6;
+  --asebi-ivs: #873d63;
+  --asebi-ivs-fill: #f4e5ed;
+}
+:root[data-appearance="dark"] .asebi-page {
+  --asebi-context: #afcce6;
+  --asebi-context-fill: #304454;
+  --asebi-ivs: #e8b1d0;
+  --asebi-ivs-fill: #4f3344;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-appearance]) .asebi-page {
+    --asebi-context: #afcce6;
+    --asebi-context-fill: #304454;
+    --asebi-ivs: #e8b1d0;
+    --asebi-ivs-fill: #4f3344;
+  }
+}
+.asebi-output-frame {
+  position: relative;
+  margin-block-start: 14px;
+  padding: clamp(13px, 3vw, 24px);
+  min-height: 8.5rem;
+  min-width: 0;
+  background: var(--paper);
+  border-block: 1px solid var(--line);
+}
+.asebi-output-content {position: relative; min-width: 0}
+.asebi-typed {
+  position: relative;
+  font-size: var(--asebi-size, 24px);
+  line-height: var(--asebi-annotation-line-height, 2);
+  margin: 0;
+  white-space: pre-wrap;
+}
+.asebi-highlights, .asebi-annotations {
+  position: absolute;
+  inset: 0;
+  font-size: var(--asebi-size, 24px);
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.asebi-example-marker, .asebi-example-label, .asebi-context-underline, .asebi-cell-highlight {position: absolute}
+.asebi-context-underline, .asebi-legend-context {color: var(--asebi-context)}
+.asebi-context-underline {background: currentColor}
+.asebi-example-marker[data-feature="normal"] {color: var(--subtle)}
+.asebi-example-marker[data-feature="ivs"], .asebi-legend-ivs {color: var(--asebi-ivs)}
+.asebi-cell-highlight {border-radius: 2px}
+.asebi-cell-highlight[data-feature="context"] {background: var(--asebi-context-fill)}
+.asebi-cell-highlight[data-feature="ivs"] {background: var(--asebi-ivs-fill)}
+.asebi-example-label {
+  top: 3px;
+  left: 50%;
+  inline-size: max-content;
+  text-align: center;
+  transform: translateX(-50%);
+  font-family: system-ui, sans-serif;
+  font-size: clamp(9px, .43em, 12px);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.asebi-example-marker .asebi-example-label {inline-size: var(--asebi-size, 24px)}
+.asebi-example-label::before {content: attr(data-label)}
+.asebi-example-marker .asebi-example-label::before {display: inline-block; transform: scaleX(.85)}
+.asebi-example-marker[data-feature="ivs"] .asebi-example-label::before {transform: scaleX(.76)}
+.asebi-output-frame[data-direction="vertical"] {
+  display: flex;
+  height: 23rem;
+  height: min(23rem, 66svh);
+  overflow-x: auto;
+  overflow-y: hidden;
+  direction: rtl;
+}
+.asebi-output-frame[data-direction="vertical"] .asebi-output-content {
+  flex: none;
+  min-height: 0;
+  writing-mode: vertical-rl;
+  direction: ltr;
+  text-orientation: mixed;
+}
+.asebi-output-frame[data-direction="vertical"] .asebi-example-label {
+  top: 50%;
+  right: 3px;
+  left: auto;
+  transform: translateY(-50%);
+}
+.asebi-output-frame[data-direction="vertical"] .asebi-example-marker .asebi-example-label::before {transform: scaleY(.85)}
+.asebi-output-frame[data-direction="vertical"] [data-feature="ivs"] .asebi-example-label::before {transform: scaleY(.76)}
+.asebi-legend {display: flex; flex-wrap: wrap; gap: 3px 18px; margin: 10px 0 0; color: var(--subtle); font-size: 12px}
+.asebi-legend > span {display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 5px}
+.asebi-legend b {font-weight: 650}
+.asebi-legend-ivs {padding: 0 3px; border-radius: 2px; background: var(--asebi-ivs-fill); line-height: 1.35}
+.asebi-legend-context {padding-inline: 3px; border-block-end: 1px solid currentColor; line-height: 1.35}
+.asebi-legend-change {display: inline-flex; align-items: center; gap: 5px}
+.asebi-legend-swatch {inline-size: var(--asebi-size, 24px); aspect-ratio: 1; border-radius: 2px; background: var(--asebi-context-fill)}
+.asebi-font-status, .asebi-missing {margin-block: 8px 14px; color: var(--subtle); font-size: 13px}
+.asebi-font-status button {margin-inline-start: .6em}
+
+.asebi-criteria {max-width: 28rem; margin: 22px auto 0}
+.asebi-release-detail {
+  margin-block-start: 20px;
+  padding-block: 12px;
+  border-block: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.85;
+}
+.asebi-release-detail summary {cursor: pointer}
+.asebi-release-detail > p {margin-block-start: 12px}
+.asebi-change {margin-block-start: 28px}
+.asebi-change + .asebi-change {margin-block-start: 36px; padding-block-start: 28px; border-block-start: 1px solid var(--line)}
+.asebi-change h3 {font-size: 17px; line-height: 1.65}
+.asebi-change > p {font-size: 15px; line-height: 1.95}
+.asebi-usage-notes {margin-block-start: 8px; color: var(--subtle); font-size: 13px; line-height: 1.85}
+.asebi-change :is(.literal-example, .asebi-inline-glyph) {white-space: nowrap}
+.asebi-inline-glyph {color: var(--ink); font-size: 1.4em; line-height: 1}
+.asebi-usage-notes p + p {margin-block-start: 4px}
+.asebi-glyphs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+  margin-block: 17px 13px;
+  padding: 9px 6px 12px;
+  min-height: 112px;
+  border-block: 1px solid var(--line);
+  text-align: center;
+}
+.asebi-glyphs > div {display: grid; gap: 8px; min-width: 0; justify-items: center}
+.asebi-glyphs img {height: 62px; object-fit: contain}
+.asebi-glyphs span {font-size: 12px; color: var(--subtle); line-height: 1.6}
+.asebi-glyphs kbd {font: inherit}
+.asebi-criteria figcaption {color: var(--subtle); font-size: 13px; line-height: 1.85}
+.asebi-feature-diagram {
+  display: grid;
+  align-items: center;
+  max-width: 28rem;
+  min-height: 112px;
+  margin: 17px auto 13px;
+  padding: 8px 0;
+  border-block: 1px solid var(--line);
+}
+.asebi-context-diagram, .asebi-ivs-diagram {grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: center}
+.asebi-ivs-diagram > div + div {border-inline-start: 1px solid var(--line)}
+.asebi-mini-caption {margin-block-end: 5px; color: var(--subtle); font-size: 12px; line-height: 1.5}
+.asebi-mini-sample {--asebi-size: 38px; position: relative; display: grid; justify-items: center; margin-inline: auto; width: var(--asebi-size); height: 64px; font-size: var(--asebi-size)}
+.asebi-mini-sample img {position: relative; width: 100%; height: auto}
+.asebi-mini-sample .asebi-example-marker {top: 44px; left: 50%}
+.asebi-mini-sample .asebi-cell-highlight {inset: 1px 1px auto; height: 41px}
+.asebi-context-diagram .asebi-mini-sample {width: min(100%, calc(3 * var(--asebi-size)))}
+.asebi-context-diagram .asebi-example-marker {left: calc(100% / 6)}
+.asebi-mini-context .asebi-context-underline {inset: 43px 1px auto calc(100% / 3 + 1px); height: 1px}
+.asebi-mini-context .asebi-cell-highlight {inset-inline: calc(100% / 3 + 1px)}
+.asebi-thanks {margin-block-start: 37px; font-size: 14px}
+.asebi-page .asebi-thanks h2 {margin-block-end: 12px; font-size: 18px}
+.asebi-release-notes {font-size: 14px}
+.asebi-release-notes h2 {margin-block-end: 17px}
+.asebi-release-notes .asebi-download {margin-block: 14px}
+
+@media (min-width: 900px) {
+  .asebi-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+    gap: 16px;
+  }
+  .asebi-workspace textarea {
+    height: 100%;
+    max-height: min(32rem, 70svh);
+    resize: none;
+  }
+  .asebi-workspace .asebi-output-frame {margin: 0}
+  .asebi-workspace .asebi-output-frame[data-direction="vertical"] {height: min(32rem, 70svh)}
+}
+@media (max-width: 760px) {
+  .asebi-page .asebi-cover {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "poem" "download";
+    grid-template-rows: auto;
+    gap: 29px;
+    padding-block: 36px 45px;
+  }
+  .asebi-download {gap: 9px 16px}
+  .asebi-poem-lines {font-size: clamp(29px, 7.8vw, 42px)}
+  .asebi-poem figcaption {margin-block-start: 13px}
+}
+@media (max-width: 360px) {
+  .asebi-reading .asebi-reading-quote blockquote p {text-align: start; text-wrap: balance}
+}
+@media (pointer: coarse) {
+  .asebi-segmented label > span {min-height: 38px}
+  .asebi-size {min-height: 40px}
+}

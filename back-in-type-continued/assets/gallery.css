@@ -1,0 +1,50 @@
+/* Shared accents identify each work in both the index and its introduction. */
+.work--asebi,body[data-product="asebi"]{--product-accent:#53694f}
+.work--family{--product-accent:#735c71}
+.work--renri{--product-accent:#84683f}
+.work--nagame{--product-accent:#4e6872}
+:root[data-appearance="dark"] .work--asebi,:root[data-appearance="dark"] body[data-product="asebi"]{--product-accent:#abc2a7}
+:root[data-appearance="dark"] .work--family{--product-accent:#c6b0bb}
+:root[data-appearance="dark"] .work--renri{--product-accent:#d5b59d}
+:root[data-appearance="dark"] .work--nagame{--product-accent:#a8bfcb}
+.work-copy{border-left:3px solid var(--product-accent);padding-left:22px}
+.work-number,.product-type{color:var(--product-accent)}
+.changed-word{text-decoration-color:var(--product-accent)}
+.asebi-cover h1{padding-bottom:20px;position:relative}
+.asebi-cover h1::after{content:"";display:block;position:absolute;left:0;bottom:0;width:48px;height:3px;background:var(--product-accent)}
+@media(max-width:760px){
+ .work-copy{padding-left:18px}
+}
+
+/* The system theme also works before, or without, the preference script. */
+@media(prefers-color-scheme:dark){
+ :root:not([data-appearance]) .work--family{--product-accent:#c6b0bb}
+ :root:not([data-appearance]) .work--renri{--product-accent:#d5b59d}
+ :root:not([data-appearance]) .work--asebi,:root:not([data-appearance]) body[data-product="asebi"]{--product-accent:#abc2a7}
+ :root:not([data-appearance]) .work--nagame{--product-accent:#a8bfcb}
+}
+
+/* Keep input examples and the selected specimen faces distinct from body text. */
+.literal-example{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+.asebi-fixed-cover{display:grid;justify-items:center;padding:20px 0;min-height:400px;align-content:center}
+.asebi-fixed-img{display:block;width:auto;max-width:100%;height:auto}
+.asebi-fixed-detail{margin-top:22px}
+.asebi-fixed-pair{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:32px}
+.asebi-fixed-pair figure{min-width:0}
+.asebi-fixed-pair figcaption{margin-bottom:24px}
+.asebi-fixed-pair figure:last-child .asebi-fixed-img{margin-inline:auto}
+.context-examples dt{white-space:nowrap}
+.context-examples dt::before{content:"入力　";font-size:12px;color:var(--subtle)}
+.context-examples dd::before{content:"表示　";font-size:12px;color:var(--subtle)}
+
+@media(max-width:760px){
+ .asebi-fixed-cover{min-height:0}
+ .asebi-fixed-cover .asebi-fixed-img{max-height:340px}
+ .asebi-fixed-pair{grid-template-columns:1fr;gap:30px;margin-top:26px}
+ .asebi-fixed-pair figure+figure{padding-top:26px;border-top:1px solid var(--line)}
+}
+
+:root[data-appearance="dark"] .asebi-fixed-img{filter:invert(1) brightness(1.065)}
+@media(prefers-color-scheme:dark){
+ :root:not([data-appearance]) .asebi-fixed-img{filter:invert(1) brightness(1.065)}
+}
