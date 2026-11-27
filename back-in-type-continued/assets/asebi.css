@@ -73,11 +73,27 @@
 
 .asebi-column {width: min(100%, 44rem); margin-inline: auto}
 .asebi-page .section {padding-block: clamp(36px, 6vw, 68px)}
-.asebi-try-link {margin-block-start: 21px; font-size: 14px}
-.asebi-overview {margin-block-start: clamp(30px, 5vw, 54px)}
+.asebi-page .asebi-reading {
+  border-block-start: 0;
+  padding-block-start: clamp(24px, 3vw, 38px);
+}
+.asebi-try-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 44px;
+  margin-block-start: clamp(27px, 4vw, 40px);
+  padding: 7px 13px;
+  border: 1px solid var(--field-border);
+  border-radius: 3px;
+  font-size: 14px;
+  text-decoration: none;
+}
+.asebi-try-link:hover {background: var(--soft); text-decoration: underline}
+.asebi-try-link span {font-size: 15px; line-height: 1}
 .asebi-prose > p {margin-block-start: 14px}
 .asebi-page .asebi-prose > h2 + p {margin-block-start: 20px}
-.asebi-overview, .asebi-prose > p, .asebi-feature-intro {font-size: 15px; line-height: 1.95}
+.asebi-prose > p, .asebi-feature-intro {font-size: 15px; line-height: 1.95}
 .asebi-feature-intro {margin-block-start: 20px}
 .asebi-reading-controls {min-width: 0; margin-block-start: 20px}
 .asebi-trial [data-asebi-fallback] {margin-block-start: 20px}
