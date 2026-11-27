@@ -7,7 +7,7 @@
 }
 @font-face {
   font-family: "Asebi Reading";
-  src: url("fonts/asebi-reading.woff2?v=56887486b5e8") format("woff2");
+  src: url("fonts/asebi-reading.woff2?v=23ecf6f81298") format("woff2");
   font-style: normal;
   font-weight: 300;
   font-display: swap;
@@ -248,22 +248,12 @@
 .asebi-font-status button {margin-inline-start: .6em}
 
 .asebi-criteria {max-width: 28rem; margin: 22px auto 0}
-.asebi-release-detail {
-  margin-block-start: 20px;
-  padding-block: 12px;
-  border-block: 1px solid var(--line);
-  font-size: 14px;
-  line-height: 1.85;
-}
-.asebi-release-detail summary {cursor: pointer}
-.asebi-release-detail > p {margin-block-start: 12px}
+.asebi-prose .asebi-source-links {font-size: 13px; color: var(--subtle); line-height: 1.85}
 .asebi-change {margin-block-start: 28px}
 .asebi-change + .asebi-change {margin-block-start: 36px; padding-block-start: 28px; border-block-start: 1px solid var(--line)}
 .asebi-change h3 {font-size: 17px; line-height: 1.65}
 .asebi-change > p {font-size: 15px; line-height: 1.95}
 .asebi-usage-notes {margin-block-start: 8px; color: var(--subtle); font-size: 13px; line-height: 1.85}
-.asebi-change :is(.literal-example, .asebi-inline-glyph) {white-space: nowrap}
-.asebi-inline-glyph {color: var(--ink); font-size: 1.4em; line-height: 1}
 .asebi-usage-notes p + p {margin-block-start: 4px}
 .asebi-glyphs {
   display: grid;
@@ -281,26 +271,22 @@
 .asebi-glyphs span {font-size: 12px; color: var(--subtle); line-height: 1.6}
 .asebi-glyphs kbd {font: inherit}
 .asebi-criteria figcaption {color: var(--subtle); font-size: 13px; line-height: 1.85}
-.asebi-feature-diagram {
-  display: grid;
-  align-items: center;
-  max-width: 28rem;
-  min-height: 112px;
-  margin: 17px auto 13px;
-  padding: 8px 0;
-  border-block: 1px solid var(--line);
+.asebi-comparison {
+  width: min(100%, 28rem);
+  margin: 18px auto;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
 }
-.asebi-context-diagram, .asebi-ivs-diagram {grid-template-columns: repeat(2, minmax(0, 1fr)); text-align: center}
-.asebi-ivs-diagram > div + div {border-inline-start: 1px solid var(--line)}
-.asebi-mini-caption {margin-block-end: 5px; color: var(--subtle); font-size: 12px; line-height: 1.5}
-.asebi-mini-sample {--asebi-size: 38px; position: relative; display: grid; justify-items: center; margin-inline: auto; width: var(--asebi-size); height: 64px; font-size: var(--asebi-size)}
-.asebi-mini-sample img {position: relative; width: 100%; height: auto}
-.asebi-mini-sample .asebi-example-marker {top: 44px; left: 50%}
-.asebi-mini-sample .asebi-cell-highlight {inset: 1px 1px auto; height: 41px}
-.asebi-context-diagram .asebi-mini-sample {width: min(100%, calc(3 * var(--asebi-size)))}
-.asebi-context-diagram .asebi-example-marker {left: calc(100% / 6)}
-.asebi-mini-context .asebi-context-underline {inset: 43px 1px auto calc(100% / 3 + 1px); height: 1px}
-.asebi-mini-context .asebi-cell-highlight {inset-inline: calc(100% / 3 + 1px)}
+.asebi-comparison caption {margin-block-end: 7px; text-align: start; color: var(--subtle)}
+.asebi-comparison :is(th, td) {padding: 7px 6px; border-block-end: 1px solid var(--line)}
+.asebi-comparison thead th {border-block-start: 1px solid var(--line)}
+.asebi-comparison thead th, .asebi-comparison tbody th {font-weight: 600}
+.asebi-comparison tbody th {white-space: nowrap}
+.asebi-comparison .asebi-glyph-cell {display: inline-block; vertical-align: middle; width: auto; max-width: 100%; height: 37px; object-fit: contain}
+.asebi-trial-intro {margin-block-end: 11px; font-size: 14px; line-height: 1.8}
+.asebi-change > .asebi-usage-notes {font-size: 13px; line-height: 1.85}
 .asebi-thanks {margin-block-start: 37px; font-size: 14px}
 .asebi-page .asebi-thanks h2 {margin-block-end: 12px; font-size: 18px}
 .asebi-release-notes {font-size: 14px}

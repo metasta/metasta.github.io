@@ -27,11 +27,11 @@
   const sizeValue = document.getElementById("asebi-size-value");
   const missingStatus = document.querySelector("[data-asebi-missing]");
   const noteTypes = {
-    context: {short: "登録語", name: "語に合わせて字形が変わった字"},
+    context: {short: "登録語", name: "登録語で字形を自動切替した字"},
     ivs: {short: "VS付", name: "異体字セレクタ付きの字"},
     normal: {short: "通常", name: "通常の字形"},
   };
-  let customText = "";
+  let customText = presets.get("custom").text;
   let units = [];
   let coverage;
   let codepoints;
@@ -255,10 +255,10 @@
 
   function loadPreset() {
     const preset = presets.get(select.value);
-    input.value = preset ? preset.text : customText;
+    input.value = select.value === "custom" ? customText : preset.text;
     citation.replaceChildren();
-    if (preset) citation.append(preset.citation.cloneNode(true));
-    citation.hidden = !preset;
+    if (preset.citation) citation.append(preset.citation.cloneNode(true));
+    citation.hidden = !preset.citation;
     renderInput();
     frame.scrollLeft = 0;
   }
@@ -270,7 +270,10 @@
     renderInput();
   }
 
-  select.addEventListener("change", loadPreset);
+  select.addEventListener("change", () => {
+    loadPreset();
+    if (select.value === "custom") loadTrial();
+  });
   controls.querySelectorAll('[name="asebi-direction"]').forEach(radio => {
     radio.addEventListener("change", () => {
       frame.dataset.direction = radio.value;
@@ -320,7 +323,7 @@
     if (coverage || loadingTrial || trialLoadFailed) return;
     loadingTrial = true;
     showFontStatus("");
-    const loading = setTimeout(() => showFontStatus("自由入力用のフォントを読み込んでいます。"), 350);
+    const loading = setTimeout(() => showFontStatus("自由入力用のフォントを読み込み中です。"), 350);
     try {
       const url = resources.querySelector("link").getAttribute("href");
       const font = new FontFace("Asebi Trial", `url("${url}") format("woff2")`, {weight: "300"});
