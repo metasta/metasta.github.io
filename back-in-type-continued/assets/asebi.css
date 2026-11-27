@@ -279,7 +279,7 @@
   line-height: 1.6;
   text-align: center;
 }
-.asebi-comparison caption {margin-block-end: 7px; text-align: start; color: var(--subtle)}
+.asebi-comparison caption {caption-side: bottom; padding-block-start: 7px; text-align: start; color: var(--subtle)}
 .asebi-comparison :is(th, td) {padding: 7px 6px; border-block-end: 1px solid var(--line)}
 .asebi-comparison thead th {border-block-start: 1px solid var(--line)}
 .asebi-comparison thead th, .asebi-comparison tbody th {font-weight: 600}
