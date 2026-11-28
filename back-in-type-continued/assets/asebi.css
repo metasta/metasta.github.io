@@ -91,6 +91,34 @@
 }
 .asebi-try-link:hover {background: var(--soft); text-decoration: underline}
 .asebi-try-link span {font-size: 15px; line-height: 1}
+.asebi-page .asebi-introduction {padding-block-end: 0}
+.asebi-introduction + .asebi-release {border-block-start: 0}
+.asebi-introduction .asebi-prose > p {margin-block-start: 0}
+.asebi-intro-phrase {white-space: nowrap}
+.asebi-intro-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(8px, 2vw, 14px);
+  max-inline-size: 28rem;
+  margin-block-start: 20px;
+}
+.asebi-intro-example-label {display: block; margin-block-end: 6px; color: var(--subtle); font-size: 13px}
+.asebi-intro-example-value {
+  display: grid;
+  place-items: center;
+  min-block-size: 64px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-size: clamp(27px, 5vw, 36px);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.asebi-intro-example-input {background: var(--soft)}
+.asebi-intro-example-input kbd {font: inherit}
+.asebi-intro-example-value img {inline-size: 3em}
+.asebi-intro-example-arrow {align-self: end; padding-block-end: 21px; color: var(--subtle)}
 .asebi-prose > p {margin-block-start: 14px}
 .asebi-page .asebi-prose > h2 + p {margin-block-start: 20px}
 .asebi-prose > p, .asebi-feature-intro {font-size: 15px; line-height: 1.95}
