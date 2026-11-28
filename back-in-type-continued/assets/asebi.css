@@ -102,6 +102,7 @@
   gap: clamp(8px, 2vw, 14px);
   max-inline-size: 28rem;
   margin-block-start: 20px;
+  margin-inline: auto;
 }
 .asebi-intro-example-label {display: block; margin-block-end: 6px; color: var(--subtle); font-size: 13px}
 .asebi-intro-example-value {
