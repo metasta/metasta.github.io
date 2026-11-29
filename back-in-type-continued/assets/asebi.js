@@ -355,7 +355,7 @@
     loadTrial();
     input.focus();
   });
-  document.querySelector(".asebi-try-link").addEventListener("click", loadTrial);
+  document.querySelector('a[href="#try"]')?.addEventListener("click", loadTrial);
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(entries => {
       if (!entries.some(entry => entry.isIntersecting)) return;
