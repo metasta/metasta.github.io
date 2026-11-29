@@ -299,24 +299,25 @@
 .asebi-change {margin-block-start: 28px}
 .asebi-change + .asebi-change {margin-block-start: 36px; padding-block-start: 28px; border-block-start: 1px solid var(--line)}
 .asebi-change h3 {font-size: 17px; line-height: 1.65}
-.asebi-feature-ivs-tag {
+.asebi-feature-tag {
   display: inline-block;
   padding: 1px 6px;
   border: 1px solid currentColor;
   border-radius: 2px;
-  color: var(--asebi-ivs);
   font-size: 12px;
   font-weight: 600;
   line-height: 1.4;
   vertical-align: .12em;
 }
-.asebi-ivs-comparison {
+.asebi-feature-ivs-tag {color: var(--asebi-ivs)}
+.asebi-feature-context-tag {color: var(--asebi-context)}
+.asebi-input-comparison {
   inline-size: min(100%, 32rem);
   margin: 14px auto 20px;
   border-spacing: 0 6px;
   table-layout: fixed;
 }
-.asebi-ivs-comparison caption {
+.asebi-input-comparison caption {
   caption-side: bottom;
   padding-block-start: 5px;
   color: var(--subtle);
@@ -324,11 +325,11 @@
   line-height: 1.85;
   text-align: start;
 }
-.asebi-ivs-comparison :is(th, td) {padding: 0}
-.asebi-ivs-column-label {color: var(--subtle); font-size: 13px; font-weight: 400; text-align: start}
-.asebi-ivs-arrow-col {inline-size: 24px}
-.asebi-ivs-arrow-cell {color: var(--subtle); text-align: center}
-.asebi-ivs-comparison .asebi-intro-example-value {
+.asebi-input-comparison :is(th, td) {padding: 0}
+.asebi-comparison-column-label {color: var(--subtle); font-size: 13px; font-weight: 400; text-align: start}
+.asebi-comparison-arrow-col {inline-size: 24px}
+.asebi-comparison-arrow-cell {color: var(--subtle); text-align: center}
+.asebi-input-comparison .asebi-intro-example-value {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -338,9 +339,9 @@
   font-size: clamp(15px, 2vw, 19px);
   line-height: 1.5;
 }
-.asebi-ivs-comparison .asebi-intro-example-value img {inline-size: auto; block-size: 1.08em}
-.asebi-ivs-comparison .asebi-ivs-labelled-value {padding-block-end: 14px}
-.asebi-ivs-comparison .asebi-ivs-output {position: relative; padding-inline-end: 19px}
+.asebi-input-comparison .asebi-intro-example-value img {inline-size: auto; block-size: 1.08em}
+.asebi-input-comparison .asebi-ivs-labelled-value {padding-block-end: 14px}
+.asebi-input-comparison .asebi-ivs-output {position: relative; padding-inline-end: 19px}
 .asebi-ivs-result-mark {
   position: absolute;
   inset-inline-end: 5px;
@@ -414,22 +415,8 @@
 .asebi-criteria figcaption {color: var(--subtle); font-size: 13px; line-height: 1.85; text-align: center}
 .asebi-release ruby {white-space: nowrap}
 .asebi-fixed-img.asebi-inline-glyph {display: inline-block; inline-size: 1.2em; block-size: 1.2em; vertical-align: -.15em}
-.asebi-inline-glyph.asebi-ivs-inline {inline-size: auto}
-.asebi-ivs-quoted {white-space: nowrap}
-.asebi-comparison {
-  width: min(100%, 28rem);
-  margin: 18px auto;
-  border-collapse: collapse;
-  font-size: 13px;
-  line-height: 1.6;
-  text-align: center;
-}
-.asebi-comparison caption {caption-side: bottom; padding-block-start: 7px; text-align: start; color: var(--subtle)}
-.asebi-comparison :is(th, td) {padding: 7px 6px; border-block-end: 1px solid var(--line)}
-.asebi-comparison thead th {border-block-start: 1px solid var(--line)}
-.asebi-comparison thead th, .asebi-comparison tbody th {font-weight: 600}
-.asebi-comparison tbody th {white-space: nowrap}
-.asebi-comparison .asebi-glyph-cell {display: inline-block; vertical-align: middle; width: auto; max-width: 100%; height: 37px; object-fit: contain}
+.asebi-inline-glyph.asebi-inline-word {inline-size: auto}
+.asebi-quoted-glyph {white-space: nowrap}
 .asebi-trial-intro {margin-block-end: 11px; font-size: 14px; line-height: 1.8}
 .asebi-change > .asebi-usage-notes {font-size: 13px; line-height: 1.85}
 .asebi-thanks {margin-block-start: 37px; font-size: 14px}
