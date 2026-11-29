@@ -297,6 +297,51 @@
 .asebi-change {margin-block-start: 28px}
 .asebi-change + .asebi-change {margin-block-start: 36px; padding-block-start: 28px; border-block-start: 1px solid var(--line)}
 .asebi-change h3 {font-size: 17px; line-height: 1.65}
+.asebi-feature-ivs-tag {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  color: var(--asebi-ivs);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  vertical-align: .12em;
+}
+.asebi-ivs-comparison {
+  inline-size: min(100%, 32rem);
+  margin: 14px auto 20px;
+  border-spacing: 0 6px;
+  table-layout: fixed;
+}
+.asebi-ivs-comparison caption {
+  caption-side: bottom;
+  padding-block-start: 5px;
+  color: var(--subtle);
+  font-size: 13px;
+  line-height: 1.85;
+  text-align: start;
+}
+.asebi-ivs-comparison :is(th, td) {padding: 0}
+.asebi-ivs-column-label {color: var(--subtle); font-size: 13px; font-weight: 400; text-align: start}
+.asebi-ivs-arrow-col {inline-size: 24px}
+.asebi-ivs-arrow-cell {color: var(--subtle); text-align: center}
+.asebi-ivs-comparison .asebi-intro-example-value {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: center;
+  min-block-size: 48px;
+  padding: 6px;
+  font-size: clamp(15px, 2vw, 19px);
+  line-height: 1.5;
+}
+.asebi-ivs-comparison .asebi-intro-example-value img {inline-size: auto; block-size: 1.08em}
+.asebi-ivs-input-label {color: var(--asebi-ivs); font-size: .72em}
+.asebi-ivs-result-mark {margin-inline-start: .25em; color: var(--subtle); font-size: .82em}
+.asebi-ivs-copy-intro {margin-block-start: 22px}
+.asebi-ivs-copy {margin-block: 8px}
+.asebi-ivs-copy textarea {min-block-size: 0}
 .asebi-change > p {font-size: 15px; line-height: 1.95}
 .asebi-usage-notes {margin-block-start: 8px; color: var(--subtle); font-size: 13px; line-height: 1.85}
 .asebi-usage-notes p + p {margin-block-start: 4px}
