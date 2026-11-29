@@ -339,9 +339,22 @@
 .asebi-ivs-comparison .asebi-intro-example-value img {inline-size: auto; block-size: 1.08em}
 .asebi-ivs-input-label {color: var(--asebi-ivs); font-size: .72em}
 .asebi-ivs-result-mark {margin-inline-start: .25em; color: var(--subtle); font-size: .82em}
-.asebi-ivs-copy-intro {margin-block-start: 22px}
+.asebi-ivs-single {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 12px;
+  padding-block-start: 4px;
+  color: var(--subtle);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.asebi-ivs-single-pair {display: inline-flex; align-items: center; gap: 3px; white-space: nowrap}
+.asebi-ivs-single-pair kbd {color: var(--ink); font: inherit}
+.asebi-ivs-single-pair img {inline-size: 1.1em; block-size: 1.1em}
+.asebi-ivs-copy-intro {margin-block-start: 10px}
 .asebi-ivs-copy {margin-block: 8px}
-.asebi-ivs-copy textarea {min-block-size: 0}
+.asebi-ivs-copy textarea {inline-size: min(100%, 13em); min-block-size: 0; resize: none}
 .asebi-change > p {font-size: 15px; line-height: 1.95}
 .asebi-usage-notes {margin-block-start: 8px; color: var(--subtle); font-size: 13px; line-height: 1.85}
 .asebi-usage-notes p + p {margin-block-start: 4px}
