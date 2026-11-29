@@ -302,7 +302,7 @@
 .asebi-usage-notes p + p {margin-block-start: 4px}
 .asebi-glyphs {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   align-items: start;
   margin-block: 17px 13px;
@@ -315,7 +315,9 @@
 .asebi-glyphs img {height: 62px; object-fit: contain}
 .asebi-glyphs span {font-size: 12px; color: var(--subtle); line-height: 1.6}
 .asebi-glyphs kbd {font: inherit}
-.asebi-criteria figcaption {color: var(--subtle); font-size: 13px; line-height: 1.85}
+.asebi-criteria figcaption {color: var(--subtle); font-size: 13px; line-height: 1.85; text-align: center}
+.asebi-release ruby {white-space: nowrap}
+.asebi-fixed-img.asebi-inline-glyph {display: inline-block; inline-size: 1.2em; block-size: 1.2em; vertical-align: -.15em}
 .asebi-comparison {
   width: min(100%, 28rem);
   margin: 18px auto;
