@@ -75,7 +75,7 @@
 .asebi-page .section {padding-block: clamp(36px, 6vw, 68px)}
 .asebi-page > :is(.asebi-release, .asebi-features, .asebi-trial, .asebi-technical) {
   border-block-start: 0;
-  padding-block-start: clamp(52px, calc(6vw + 16px), 84px);
+  padding-block-start: clamp(64px, calc(6vw + 16px), 84px);
 }
 .asebi-page .asebi-reading {
   border-block-start: 0;
@@ -86,15 +86,16 @@
 .asebi-introduction .asebi-prose > p {margin-block-start: 0}
 .asebi-intro-phrase {white-space: nowrap}
 .asebi-intro-example {
+  --example-height: clamp(64px, 7vw, 78px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: end;
-  gap: clamp(8px, 2vw, 14px);
+  gap: clamp(12px, 2.4vw, 24px);
   inline-size: min(92%, 24rem);
-  margin-block-start: 20px;
+  margin-block-start: clamp(28px, 4vw, 44px);
   margin-inline: auto;
 }
-.asebi-intro-example-label {display: block; margin-block-end: 6px; color: var(--subtle); font-size: 13px}
+.asebi-intro-example-label {display: block; margin-block-end: 9px; color: var(--subtle); font-size: 13px}
 .asebi-intro-example-value {
   display: grid;
   place-items: center;
@@ -104,18 +105,23 @@
   line-height: 1.1;
   white-space: nowrap;
 }
-.asebi-intro-example .asebi-intro-example-value {min-block-size: 54px; font-size: clamp(22px, 4vw, 30px)}
+.asebi-intro-example .asebi-intro-example-value {min-block-size: var(--example-height); font-size: clamp(22px, 4vw, 30px)}
 .asebi-intro-example-input {background: var(--soft)}
 .asebi-intro-example-input kbd {font: inherit}
 .asebi-intro-example-value img {inline-size: 3em}
-.asebi-intro-example-arrow {align-self: end; padding-block-end: 12px; color: var(--subtle)}
-.asebi-prose > p {margin-block-start: 14px}
-.asebi-page .asebi-prose > h2 + p {margin-block-start: 20px}
+.asebi-intro-example-arrow {
+  align-self: end;
+  margin-block-end: calc(var(--example-height) / 2);
+  transform: translateY(50%);
+  color: var(--subtle);
+}
+.asebi-prose > p {margin-block-start: 18px}
+.asebi-page .asebi-prose > h2 + p {margin-block-start: 24px}
 .asebi-prose > p, .asebi-feature-intro {font-size: 15px; line-height: 1.95}
-.asebi-feature-intro {margin-block-start: 20px}
-.asebi-reading-controls {min-width: 0; margin-block-start: 20px}
+.asebi-feature-intro {margin-block-start: 24px}
+.asebi-reading-controls {min-width: 0; margin-block-start: 24px}
 .asebi-trial [data-asebi-fallback] {margin-block-start: 20px}
-.asebi-reading-options {position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-block-end: 10px}
+.asebi-reading-options {position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-block-end: 16px}
 .asebi-reading-controls select {max-width: 100%}
 .asebi-editor, .asebi-segmented {position: relative}
 .asebi-page .visually-hidden {inset-block-start: 0; inset-inline-start: 0}
@@ -144,7 +150,11 @@
 }
 .asebi-reading .asebi-reading-quote rt {font-size: max(10px, .5em); line-height: 1; ruby-align: center}
 .asebi-reading-quote figcaption, .asebi-live-citation {margin-block-start: 12px; color: var(--subtle); font-size: 13px}
-.asebi-feature-example {margin-block-start: 22px; padding-inline-start: 15px; border-inline-start: 1px solid var(--line)}
+.asebi-feature-example {
+  margin-block-start: clamp(30px, 4vw, 44px);
+  padding-inline-start: clamp(16px, 2vw, 24px);
+  border-inline-start: 1px solid var(--line);
+}
 .asebi-feature-example blockquote {font-size: clamp(17px, 2vw, 21px); line-height: 2.1}
 .asebi-quote-mark {position: relative; display: inline-block; line-height: 1.1; border-radius: 2px; white-space: nowrap}
 .asebi-quote-label {
@@ -201,8 +211,8 @@
 }
 .asebi-output-frame {
   position: relative;
-  margin-block-start: 14px;
-  padding: clamp(13px, 3vw, 24px);
+  margin-block-start: 20px;
+  padding: clamp(14px, 3vw, 26px);
   min-height: 8.5rem;
   min-width: 0;
   background: var(--paper);
@@ -281,10 +291,15 @@
 .asebi-font-status, .asebi-missing {margin-block: 8px 14px; color: var(--subtle); font-size: 13px}
 .asebi-font-status button {margin-inline-start: .6em}
 
-.asebi-criteria {max-width: 28rem; margin: 22px auto 0}
+.asebi-criteria {max-width: 28rem; margin: clamp(30px, 4vw, 44px) auto 0}
+.asebi-prose > .asebi-criteria + p {margin-block-start: clamp(20px, 2.5vw, 28px)}
 .asebi-prose .asebi-source-links {font-size: 13px; color: var(--subtle); line-height: 1.85}
-.asebi-change {margin-block-start: 28px}
-.asebi-change + .asebi-change {margin-block-start: 36px; padding-block-start: 28px; border-block-start: 1px solid var(--line)}
+.asebi-change {margin-block-start: clamp(36px, 4vw, 48px)}
+.asebi-change + .asebi-change {
+  margin-block-start: clamp(40px, 5vw, 56px);
+  padding-block-start: clamp(32px, 4vw, 44px);
+  border-block-start: 1px solid var(--line);
+}
 .asebi-change h3 {font-size: 17px; line-height: 1.65}
 .asebi-feature-tag {
   display: inline-block;
@@ -299,14 +314,14 @@
 .asebi-feature-ivs-tag {color: var(--asebi-ivs)}
 .asebi-feature-context-tag {color: var(--asebi-context)}
 .asebi-input-comparison {
-  inline-size: min(100%, 32rem);
-  margin: 14px auto 20px;
-  border-spacing: 0 6px;
+  inline-size: min(100%, 36rem);
+  margin: clamp(24px, 3vw, 36px) auto clamp(28px, 3.8vw, 44px);
+  border-spacing: 0 clamp(10px, 1.15vw, 14px);
   table-layout: fixed;
 }
 .asebi-input-comparison caption {
   caption-side: bottom;
-  padding-block-start: 5px;
+  padding-block-start: clamp(12px, 1.8vw, 20px);
   color: var(--subtle);
   font-size: 13px;
   line-height: 1.85;
@@ -314,15 +329,23 @@
 }
 .asebi-input-comparison :is(th, td) {padding: 0}
 .asebi-comparison-column-label {color: var(--subtle); font-size: 13px; font-weight: 400; text-align: start}
-.asebi-comparison-arrow-col {inline-size: 24px}
+.asebi-input-comparison tbody tr > :is(td:first-child, td:last-child) {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.asebi-input-comparison tbody td:first-child {background: var(--soft)}
+.asebi-comparison-arrow-col {inline-size: clamp(24px, 3.3vw, 38px)}
 .asebi-comparison-arrow-cell {color: var(--subtle); text-align: center}
 .asebi-input-comparison .asebi-intro-example-value {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-content: center;
-  min-block-size: 48px;
-  padding: 6px;
+  row-gap: 4px;
+  min-block-size: clamp(56px, 6vw, 72px);
+  padding: clamp(10px, 1.6vw, 16px) clamp(6px, 1.2vw, 16px);
+  border: 0;
+  background: none;
   font-size: clamp(15px, 2vw, 19px);
   line-height: 1.5;
 }
@@ -343,11 +366,11 @@
   background: var(--asebi-context);
 }
 .asebi-comparison-context-target {display: inline-block; background: var(--asebi-context-fill)}
-.asebi-input-comparison .asebi-ivs-labelled-value {padding-block-end: 14px}
-.asebi-input-comparison .asebi-ivs-output {position: relative; padding-inline-end: 19px}
+.asebi-input-comparison .asebi-ivs-labelled-value {padding-block-end: 24px}
+.asebi-input-comparison .asebi-ivs-output {position: relative; padding-inline-end: clamp(19px, 3vw, 36px)}
 .asebi-ivs-result-mark {
   position: absolute;
-  inset-inline-end: 5px;
+  inset-inline-end: clamp(5px, 1vw, 10px);
   inset-block-start: 50%;
   transform: translateY(-50%);
   color: var(--subtle);
@@ -356,8 +379,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 3px 12px;
-  padding-block-start: 4px;
+  gap: 6px 14px;
+  padding-block-start: 8px;
   color: var(--subtle);
   font-size: 13px;
   line-height: 1.5;
@@ -365,17 +388,17 @@
 .asebi-ivs-single-pair {display: inline-flex; align-items: center; gap: 3px; white-space: nowrap}
 .asebi-ivs-single-pair kbd {color: var(--ink); font: inherit}
 .asebi-ivs-single-pair img {inline-size: 1.1em; block-size: 1.1em}
-.asebi-ivs-single-labelled {padding-block-end: 10px}
+.asebi-ivs-single-labelled {padding-block-end: 14px}
 .asebi-ivs-copy {
-  inline-size: min(100%, 32rem);
-  margin: 16px auto 22px;
-  padding: clamp(12px, 3vw, 20px);
+  inline-size: min(100%, 36rem);
+  margin: clamp(24px, 3vw, 36px) auto;
+  padding: clamp(16px, 3vw, 26px);
   border: 1px solid var(--line);
   border-radius: 3px;
   font-size: 14px;
   line-height: 1.85;
 }
-.asebi-ivs-copy-field {inline-size: min(100%, 208px); margin: 12px auto 0}
+.asebi-ivs-copy-field {inline-size: min(100%, 208px); margin: 16px auto 0}
 .asebi-ivs-copy-field textarea {min-block-size: 0; resize: none; background: var(--asebi-ivs-fill)}
 .asebi-ivs-copy-field .asebi-quote-label {
   position: static;
@@ -386,15 +409,16 @@
   text-align: center;
 }
 .asebi-change > p {font-size: 15px; line-height: 1.95}
-.asebi-usage-notes {margin-block-start: 8px; color: var(--subtle); font-size: 13px; line-height: 1.85}
+.asebi-change > h3 + p, .asebi-change > p + p {margin-block-start: 14px}
+.asebi-usage-notes {margin-block-start: clamp(18px, 2.5vw, 26px); color: var(--subtle); font-size: 13px; line-height: 1.85}
 .asebi-usage-notes p + p {margin-block-start: 4px}
 .asebi-glyphs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   align-items: start;
-  margin-block-end: 8px;
-  padding: 9px 6px 12px;
+  margin-block-end: 12px;
+  padding: 15px 6px 17px;
   min-height: 112px;
   border-block: 1px solid var(--line);
   text-align: center;
@@ -420,22 +444,22 @@
 .asebi-fixed-img.asebi-inline-glyph {display: inline-block; inline-size: 1.2em; block-size: 1.2em; vertical-align: -.15em}
 .asebi-inline-glyph.asebi-inline-word {inline-size: auto}
 .asebi-quoted-glyph {white-space: nowrap}
-.asebi-trial-intro {margin-block-end: 11px; font-size: 14px; line-height: 1.8}
+.asebi-trial-intro {margin-block-end: 14px; font-size: 14px; line-height: 1.8}
 .asebi-change > .asebi-usage-notes {font-size: 13px; line-height: 1.85}
-.asebi-thanks {margin-block-start: 37px; font-size: 14px}
-.asebi-page .asebi-thanks h2 {margin-block-end: 12px; font-size: 18px}
+.asebi-thanks {margin-block-start: clamp(44px, 5.3vw, 64px); font-size: 14px}
+.asebi-page .asebi-thanks h2 {margin-block-end: 16px; font-size: 18px}
 .asebi-release-notes {font-size: 14px}
 .asebi-release-notes h2 {margin-block-end: 17px}
-.asebi-release-notes .asebi-download {margin-block: 14px}
-.asebi-specifications {margin-block-start: 28px}
+.asebi-release-notes .asebi-download {margin-block: 20px}
+.asebi-specifications {margin-block-start: clamp(36px, 4vw, 48px)}
 .asebi-specifications h3 {font-size: 16px; margin-block-end: 8px}
-.asebi-specifications p + p {margin-block-start: 8px}
+.asebi-specifications p + p {margin-block-start: 12px}
 
 @media (min-width: 900px) {
   .asebi-workspace {
     display: grid;
     grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
-    gap: 16px;
+    gap: 24px;
   }
   .asebi-workspace textarea {
     height: 100%;
