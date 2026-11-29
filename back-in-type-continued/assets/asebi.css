@@ -305,7 +305,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   align-items: start;
-  margin-block: 17px 13px;
+  margin-block-end: 8px;
   padding: 9px 6px 12px;
   min-height: 112px;
   border-block: 1px solid var(--line);
@@ -314,6 +314,18 @@
 .asebi-glyphs > div {display: grid; gap: 8px; min-width: 0; justify-items: center}
 .asebi-glyphs img {height: 62px; object-fit: contain}
 .asebi-glyphs span {font-size: 12px; color: var(--subtle); line-height: 1.6}
+.asebi-glyph-before {position: relative}
+.asebi-glyph-reference {border-inline-start: 1px solid var(--line)}
+.asebi-glyphs :is(.asebi-glyph-before, .asebi-glyph-reference) img {opacity: .75}
+.asebi-glyphs .asebi-glyph-current span {color: var(--ink); font-weight: 650}
+.asebi-glyphs .asebi-glyph-arrow {
+  position: absolute;
+  inset-block-start: 31px;
+  inset-inline-start: calc(100% + 6px);
+  transform: translate(-50%, -50%);
+  font-size: 19px;
+  line-height: 1;
+}
 .asebi-glyphs kbd {font: inherit}
 .asebi-criteria figcaption {color: var(--subtle); font-size: 13px; line-height: 1.85; text-align: center}
 .asebi-release ruby {white-space: nowrap}
