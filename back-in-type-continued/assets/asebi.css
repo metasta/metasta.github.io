@@ -360,10 +360,25 @@
 .asebi-ivs-single-pair kbd {color: var(--ink); font: inherit}
 .asebi-ivs-single-pair img {inline-size: 1.1em; block-size: 1.1em}
 .asebi-ivs-single-labelled {padding-block-end: 10px}
-.asebi-ivs-copy {inline-size: min(100%, 32rem); margin: 12px auto 22px; font-size: 14px; line-height: 1.85}
-.asebi-ivs-copy-field {inline-size: min(100%, 208px); margin-block-start: 8px}
+.asebi-ivs-copy {
+  inline-size: min(100%, 32rem);
+  margin: 16px auto 22px;
+  padding: clamp(12px, 3vw, 20px);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-size: 14px;
+  line-height: 1.85;
+}
+.asebi-ivs-copy-field {inline-size: min(100%, 208px); margin: 12px auto 0}
 .asebi-ivs-copy-field textarea {min-block-size: 0; resize: none; background: var(--asebi-ivs-fill)}
-.asebi-ivs-copy-field .asebi-quote-label {color: var(--asebi-ivs)}
+.asebi-ivs-copy-field .asebi-quote-label {
+  position: static;
+  display: block;
+  margin-block-start: 4px;
+  transform: none;
+  color: var(--asebi-ivs);
+  text-align: center;
+}
 .asebi-change > p {font-size: 15px; line-height: 1.95}
 .asebi-usage-notes {margin-block-start: 8px; color: var(--subtle); font-size: 13px; line-height: 1.85}
 .asebi-usage-notes p + p {margin-block-start: 4px}
