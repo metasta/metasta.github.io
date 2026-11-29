@@ -337,8 +337,15 @@
   line-height: 1.5;
 }
 .asebi-ivs-comparison .asebi-intro-example-value img {inline-size: auto; block-size: 1.08em}
-.asebi-ivs-input-label {color: var(--asebi-ivs); font-size: .72em}
-.asebi-ivs-result-mark {margin-inline-start: .25em; color: var(--subtle); font-size: .82em}
+.asebi-ivs-comparison .asebi-ivs-labelled-value {padding-block-end: 14px}
+.asebi-ivs-comparison .asebi-ivs-output {position: relative; padding-inline-end: 19px}
+.asebi-ivs-result-mark {
+  position: absolute;
+  inset-inline-end: 5px;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  color: var(--subtle);
+}
 .asebi-ivs-single {
   display: flex;
   flex-wrap: wrap;
@@ -352,9 +359,11 @@
 .asebi-ivs-single-pair {display: inline-flex; align-items: center; gap: 3px; white-space: nowrap}
 .asebi-ivs-single-pair kbd {color: var(--ink); font: inherit}
 .asebi-ivs-single-pair img {inline-size: 1.1em; block-size: 1.1em}
-.asebi-ivs-copy-intro {margin-block-start: 10px}
-.asebi-ivs-copy {margin-block: 8px}
-.asebi-ivs-copy textarea {inline-size: min(100%, 13em); min-block-size: 0; resize: none}
+.asebi-ivs-single-labelled {padding-block-end: 10px}
+.asebi-ivs-copy {inline-size: min(100%, 32rem); margin: 12px auto 22px; font-size: 14px; line-height: 1.85}
+.asebi-ivs-copy-field {inline-size: min(100%, 208px); margin-block-start: 8px}
+.asebi-ivs-copy-field textarea {min-block-size: 0; resize: none; background: var(--asebi-ivs-fill)}
+.asebi-ivs-copy-field .asebi-quote-label {color: var(--asebi-ivs)}
 .asebi-change > p {font-size: 15px; line-height: 1.95}
 .asebi-usage-notes {margin-block-start: 8px; color: var(--subtle); font-size: 13px; line-height: 1.85}
 .asebi-usage-notes p + p {margin-block-start: 4px}
@@ -388,6 +397,8 @@
 .asebi-criteria figcaption {color: var(--subtle); font-size: 13px; line-height: 1.85; text-align: center}
 .asebi-release ruby {white-space: nowrap}
 .asebi-fixed-img.asebi-inline-glyph {display: inline-block; inline-size: 1.2em; block-size: 1.2em; vertical-align: -.15em}
+.asebi-inline-glyph.asebi-ivs-inline {inline-size: auto}
+.asebi-ivs-quoted {white-space: nowrap}
 .asebi-comparison {
   width: min(100%, 28rem);
   margin: 18px auto;
