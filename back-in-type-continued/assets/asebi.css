@@ -340,6 +340,9 @@
   line-height: 1.5;
 }
 .asebi-input-comparison .asebi-intro-example-value img {inline-size: auto; block-size: 1.08em}
+.asebi-intro-example-input .asebi-comparison-registered-word {padding-block-end: 12px; line-height: 1.1}
+.asebi-comparison-registered-word .asebi-quote-context {background: none}
+.asebi-comparison-context-target {background: var(--asebi-context-fill)}
 .asebi-input-comparison .asebi-ivs-labelled-value {padding-block-end: 14px}
 .asebi-input-comparison .asebi-ivs-output {position: relative; padding-inline-end: 19px}
 .asebi-ivs-result-mark {
