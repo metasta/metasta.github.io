@@ -440,6 +440,9 @@
 .asebi-release-notes {font-size: 14px}
 .asebi-release-notes h2 {margin-block-end: 17px}
 .asebi-release-notes .asebi-download {margin-block: 14px}
+.asebi-specifications {margin-block-start: 28px}
+.asebi-specifications h3 {font-size: 16px; margin-block-end: 8px}
+.asebi-specifications p + p {margin-block-start: 8px}
 
 @media (min-width: 900px) {
   .asebi-workspace {
