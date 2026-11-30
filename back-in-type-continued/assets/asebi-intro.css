@@ -114,8 +114,7 @@
   margin-block-start: clamp(32px, 5vw, 58px);
 }
 .b-feature-spread h3 {margin-block-end: 10px; font-size: 1.125rem; font-weight: 650}
-#features .b-lead > p,
-#automatic-glyphs ~ p:not(.b-more) {text-wrap: balance}
+.b-sentence-end {white-space: nowrap}
 .b-pair {
   inline-size: 100%;
   max-inline-size: 26rem;
