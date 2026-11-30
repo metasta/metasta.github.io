@@ -1,7 +1,8 @@
 (() => {
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const family = document.querySelector("#works .project-symbol--family svg");
-  const asebi = document.querySelector("#works .project-symbol--asebi svg");
+  const works = document.getElementById("works");
+  const family = works.querySelector(".project-symbol--family svg");
+  const asebi = works.querySelector(".project-symbol--asebi svg");
   const svgNS = "http://www.w3.org/2000/svg";
 
   const familyLayers = document.getElementById("b-open").firstElementChild.cloneNode(true);
@@ -85,7 +86,7 @@
     }},
   ];
 
-  const renri = document.querySelector("#works .project-symbol--renri svg");
+  const renri = works.querySelector(".project-symbol--renri svg");
   const [leftCircle, rightCircle] = renri.querySelectorAll("circle");
   const leftCenter = Number(leftCircle.getAttribute("cx"));
   const rightCenter = Number(rightCircle.getAttribute("cx"));
@@ -106,7 +107,7 @@
     lens.setAttribute("opacity", lensOpacity * (1 - amount));
   }});
 
-  const nagame = document.querySelector("#works .project-symbol--nagame svg");
+  const nagame = works.querySelector(".project-symbol--nagame svg");
   const rain = nagame.querySelector("path");
   const originalRain = rain.getAttribute("d");
   const drops = [...originalRain.matchAll(/M(\d+) (\d+)v(\d+)m0 (\d+)v(\d+)/g)]
@@ -138,49 +139,92 @@
   }});
 
   let frame = 0;
+  let previousFrame;
+  let measureNeeded = true;
+  let maxScroll;
 
-  function applyMotion(symbol, amount) {
-    if (amount === symbol.amount) return;
-    symbol.move(amount);
-    symbol.amount = amount;
+  function measureSymbols() {
+    const scroll = scrollY;
+    const viewport = innerHeight;
+    maxScroll = Math.max(0, document.documentElement.scrollHeight - viewport);
+    for (const symbol of symbols) {
+      const {top, height} = symbol.svg.getBoundingClientRect();
+      const center = top + scroll + height / 2;
+      symbol.entry = center - viewport - height * 0.35;
+      symbol.travel = Math.max(1, Math.min(maxScroll, center - viewport * 0.52) - symbol.entry);
+      // The weft can extend below its SVG viewport while unwoven.
+      symbol.exit = center + height * 0.85;
+    }
+    measureNeeded = false;
   }
 
-  function moveSymbols() {
+  function applyMotion(symbol, amount) {
+    const drawn = Math.round(amount * 1000) / 1000;
+    if (drawn === symbol.drawn) return;
+    symbol.move(drawn);
+    symbol.drawn = drawn;
+  }
+
+  function moveSymbols(now) {
     frame = 0;
     if (reducedMotion.matches) return;
+    if (measureNeeded) measureSymbols();
 
-    const viewport = innerHeight;
-    const pageBottom = document.documentElement.scrollHeight - scrollY;
-    const amounts = symbols.map(({svg}) => {
-      const box = svg.getBoundingClientRect();
-      const center = box.top + box.height / 2;
-      const entry = viewport + box.height * 0.35;
-      const finish = viewport * 0.52;
-      const centerAtPageBottom = center + viewport - pageBottom;
-      const travel = Math.max(1, entry - Math.max(finish, centerAtPageBottom));
-      const progress = Math.max(0, Math.min(1, (entry - center) / travel));
-      return Math.round((1 - progress * progress * (3 - 2 * progress)) * 1000) / 1000;
-    });
-    symbols.forEach((symbol, index) => applyMotion(symbol, amounts[index]));
+    const scroll = Math.max(0, Math.min(maxScroll, scrollY));
+    // Ease between uneven scroll samples over successive animation frames.
+    const elapsed = previousFrame === undefined ? 1000 / 60 : now - previousFrame;
+    const blend = 1 - Math.exp(-elapsed / 28);
+    let moving = false;
+    for (const symbol of symbols) {
+      const progress = Math.max(0, Math.min(1, (scroll - symbol.entry) / symbol.travel));
+      const target = 1 - progress * progress * (3 - 2 * progress);
+      const difference = target - symbol.amount;
+      if (symbol.amount === undefined || scroll <= symbol.entry || scroll >= symbol.exit ||
+          Math.abs(difference) < 0.001) {
+        symbol.amount = target;
+      } else {
+        symbol.amount += difference * blend;
+      }
+      applyMotion(symbol, symbol.amount);
+      moving ||= symbol.amount !== target;
+    }
+
+    previousFrame = moving ? now : undefined;
+    if (moving) queueMotion();
   }
 
   function queueMotion() {
     if (!frame && !reducedMotion.matches) frame = requestAnimationFrame(moveSymbols);
   }
 
+  function invalidateGeometry() {
+    measureNeeded = true;
+    queueMotion();
+  }
+
   function syncMotionPreference() {
     if (reducedMotion.matches) {
       cancelAnimationFrame(frame);
       frame = 0;
-      symbols.forEach(symbol => applyMotion(symbol, 0));
+      previousFrame = undefined;
+      for (const symbol of symbols) {
+        symbol.amount = undefined;
+        applyMotion(symbol, 0);
+      }
     } else {
-      queueMotion();
+      invalidateGeometry();
     }
   }
 
   window.addEventListener("scroll", queueMotion, {passive: true});
-  window.addEventListener("resize", queueMotion);
-  window.addEventListener("pageshow", queueMotion);
+  window.addEventListener("resize", invalidateGeometry);
+  window.visualViewport?.addEventListener("resize", invalidateGeometry);
+  window.addEventListener("pageshow", invalidateGeometry);
+  if ("ResizeObserver" in window) {
+    const observer = new ResizeObserver(invalidateGeometry);
+    observer.observe(document.body);
+    for (const work of works.children) observer.observe(work);
+  }
   if (reducedMotion.addEventListener) reducedMotion.addEventListener("change", syncMotionPreference);
   else reducedMotion.addListener(syncMotionPreference);
   syncMotionPreference();
