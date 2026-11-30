@@ -272,12 +272,13 @@
 
   select.addEventListener("change", () => {
     loadPreset();
-    if (select.value === "custom") loadTrial();
+    loadTrial();
   });
   controls.querySelectorAll('[name="asebi-direction"]').forEach(radio => {
     radio.addEventListener("change", () => {
       frame.dataset.direction = radio.value;
       renderAnnotations();
+      loadTrial();
     });
   });
   function updateSize() {
@@ -287,7 +288,10 @@
     renderAnnotations();
   }
   window.addEventListener("resize", renderAnnotations);
-  size.addEventListener("input", updateSize);
+  size.addEventListener("input", () => {
+    updateSize();
+    loadTrial();
+  });
   input.addEventListener("input", event => {
     if (!event.isComposing) {
       updateCustomText();
@@ -355,13 +359,5 @@
     loadTrial();
     input.focus();
   });
-  document.querySelector('a[href="#try"]')?.addEventListener("click", loadTrial);
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      observer.disconnect();
-      loadTrial();
-    }, {rootMargin: "250px 0px"});
-    observer.observe(controls);
-  }
+  document.querySelectorAll('a[href="#try"]').forEach(link => link.addEventListener("click", loadTrial));
 })();
