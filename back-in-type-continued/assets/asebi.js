@@ -31,7 +31,6 @@
     ivs: {short: "VS付", name: "異体字セレクタ付きの字"},
     normal: {short: "通常", name: "通常の字形"},
   };
-  let customText = presets.get("custom").text;
   let units = [];
   let coverage;
   let codepoints;
@@ -255,16 +254,15 @@
 
   function loadPreset() {
     const preset = presets.get(select.value);
-    input.value = select.value === "custom" ? customText : preset.text;
+    if (preset) input.value = preset.text;
     citation.replaceChildren();
-    if (preset.citation) citation.append(preset.citation.cloneNode(true));
-    citation.hidden = !preset.citation;
+    if (preset?.citation) citation.append(preset.citation.cloneNode(true));
+    citation.hidden = !preset?.citation;
     renderInput();
-    frame.scrollLeft = 0;
+    if (preset) frame.scrollLeft = 0;
   }
 
   function updateCustomText() {
-    customText = input.value;
     select.value = "custom";
     citation.hidden = true;
     renderInput();
