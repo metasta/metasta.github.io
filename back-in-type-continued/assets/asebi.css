@@ -77,8 +77,7 @@
   border-block-start: 0;
   padding-block-start: clamp(64px, calc(6vw + 16px), 84px);
 }
-.asebi-page :is(.asebi-reading, .asebi-introduction) {border-block-start: 0}
-.asebi-page .asebi-reading {padding-block: clamp(24px, 3vw, 38px) clamp(48px, 6vw, 68px)}
+.asebi-page .asebi-introduction {border-block-start: 0}
 .asebi-page .asebi-introduction {padding-block: clamp(48px, 6vw, 68px) 0}
 .asebi-introduction .asebi-prose > p {margin-block-start: 0}
 .asebi-intro-phrase {white-space: nowrap}
