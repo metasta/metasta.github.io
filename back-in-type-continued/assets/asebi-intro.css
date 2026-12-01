@@ -41,11 +41,17 @@
   background: var(--soft);
 }
 .asebi-b .lab-text-entry textarea {
-  min-block-size: calc(var(--lab-control-size) - 2px);
-  padding: 7px 12px 0;
+  block-size: calc(var(--lab-control-size) - 2px);
+  min-block-size: 0;
+  padding: calc((var(--lab-control-size) - 2px - 1.5em) / 2) 12px;
   border: 0;
   background: transparent;
   color: var(--ink);
+  line-height: 1.5;
+  white-space: pre;
+  overflow: auto;
+  scrollbar-width: none;
+  resize: none;
 }
 .asebi-b .lab-text-entry textarea:focus-visible {outline-offset: -3px}
 .asebi-b .lab-select-trigger {
