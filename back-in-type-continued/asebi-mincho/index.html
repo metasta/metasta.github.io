@@ -12,10 +12,10 @@
  <link rel="stylesheet" href="../assets/site.css?v=633c808ec257">
  <link rel="stylesheet" href="../assets/gallery.css?v=41b9af3cbce5">
  <link rel="stylesheet" href="../assets/select-controls.css?v=efd12e32f105">
- <link rel="stylesheet" href="../assets/asebi.css?v=531078ceb3d1">
+ <link rel="stylesheet" href="../assets/asebi.css?v=5372fde970a3">
  <link rel="stylesheet" href="../assets/font-intro.css?v=b2b8530d38b4">
  <link rel="stylesheet" href="../assets/asebi-intro.css?v=c62d39ae37fa">
- <script src="../assets/asebi.js?v=b3202c46ff2a" defer></script>
+ <script src="../assets/asebi.js?v=03a70df952dd" defer></script>
  <script src="../assets/asebi-ivs-copy.js?v=385d6798ac52" defer></script>
 </head>
 <body data-product="asebi">
@@ -89,7 +89,7 @@
     </div>
     <div class="b-preview">
      <p class="b-field-label" aria-hidden="true">表示</p>
-     <div class="asebi-output-frame" id="asebi-output-frame" role="region" aria-label="馬酔木明朝での表示" tabindex="0">
+     <div class="asebi-output-frame" id="asebi-output-frame" data-sample-appearance="page" role="region" aria-label="馬酔木明朝での表示" tabindex="0">
       <div class="asebi-output-content">
        <div class="asebi-highlights" aria-hidden="true"></div>
        <p class="asebi-type asebi-typed" id="asebi-typed"></p>
@@ -127,6 +127,14 @@
      <label for="asebi-size">文字サイズ</label>
      <input type="range" id="asebi-size" min="16" max="54" value="24" aria-valuetext="24ピクセル">
      <output id="asebi-size-value" for="asebi-size" aria-hidden="true">24 px</output>
+    </div>
+    <div class="sample-theme-control">
+     <label for="asebi-sample-appearance">見本の明暗</label>
+     <select id="asebi-sample-appearance">
+      <option value="page">ページと同じ</option>
+      <option value="light">ライト</option>
+      <option value="dark">ダーク</option>
+     </select>
     </div>
    </div>
   </div>

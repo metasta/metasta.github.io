@@ -274,6 +274,10 @@
     loadPreset();
     loadTrial();
   });
+  const appearance = document.getElementById("asebi-sample-appearance");
+  appearance.addEventListener("change", () => {
+    frame.dataset.sampleAppearance = appearance.value;
+  });
   controls.querySelectorAll('[name="asebi-direction"]').forEach(radio => {
     radio.addEventListener("change", () => {
       frame.dataset.direction = radio.value;
