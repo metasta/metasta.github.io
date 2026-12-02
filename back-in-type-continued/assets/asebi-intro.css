@@ -176,70 +176,7 @@
   .asebi-b .asebi-segmented input:checked + span {border-block-end: 3px solid Highlight}
 }
 
-.b-feature-spread {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(40px, 8vw, 88px);
-  margin-block-start: clamp(32px, 5vw, 58px);
-}
-.b-feature-spread h3 {margin-block-end: 10px; font-size: 1.125rem; font-weight: 650}
-.b-sentence-end {white-space: nowrap}
-.b-pair {
-  inline-size: 100%;
-  max-inline-size: 26rem;
-  margin: 24px auto 19px;
-  border-collapse: collapse;
-  table-layout: fixed;
-  text-align: center;
-}
-.b-pair :is(th, td) {padding: 0}
-.b-pair thead th {padding-block-end: 7px; color: var(--subtle); font-size: .875rem; font-weight: 400}
-.b-pair thead td {width: 38px}
-.b-pair tbody tr {block-size: 62px; border-block: 1px solid var(--line)}
-.b-pair tbody td {padding-block: 13px; font-size: 1.25rem; line-height: 1.25}
-.b-pair tbody .b-arrow {color: var(--subtle); font-size: 1rem}
-.b-pair img {inline-size: 1.65rem; margin-inline: auto}
-.b-pair kbd {font: inherit}
-.b-pair .b-calt-output {display: block; font-size: 1.65rem; line-height: 1}
-.b-pair .b-note {display: block; color: inherit; padding-block-start: 4px; font-size: .6875rem; line-height: 1.35}
-.b-pair :is(.b-ivs-word, .b-registered-word) {display: inline-block; vertical-align: middle}
-.b-pair .b-ivs-word {color: var(--asebi-ivs)}
-.b-pair .b-ivs-target {padding-inline: .07em; background: var(--asebi-ivs-fill); color: var(--ink)}
-.b-pair .b-registered-word {color: var(--asebi-context)}
-.b-pair .b-registered-target {display: block; padding-block-end: 2px; border-block-end: 1px solid var(--asebi-context); color: var(--ink)}
-.b-registered-target mark {background: var(--asebi-context-fill); color: inherit}
-
-.b-feature-spread > section > .b-note {margin-block-start: 10px}
 .b-note {font-size: .875rem; color: var(--subtle); line-height: 1.85}
-.b-more {margin-block-start: 12px; font-size: .875rem}
-.b-copy {margin-block-start: 13px; font-size: .875rem}
-.b-copy summary {width: fit-content; min-block-size: 28px; cursor: pointer}
-.b-copy summary:hover {text-decoration: underline}
-.b-copy p {margin-block: 9px}
-.b-copy textarea {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
-  min-inline-size: 0;
-  padding: 9px 10px;
-  color: var(--ink);
-  background: var(--soft);
-  border: 1px solid var(--field-border);
-  border-radius: 3px;
-  font: inherit;
-  resize: none;
-}
-.b-copy-actions {margin-block-start: 10px}
-.b-copy-actions:not([hidden]) {display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px}
-.b-copy-actions button {
-  padding: 4px 9px;
-  color: var(--ink);
-  background: var(--paper);
-  border: 1px solid var(--field-border);
-  border-radius: 3px;
-  font-size: .875rem;
-}
-.b-copy-actions button:hover {background: var(--soft)}
 
 .b-glyph-spread {
   display: grid;
@@ -264,8 +201,7 @@
 @media (max-width: 760px) {
   .font-intro-cover .asebi-poem-lines {font-size: clamp(1.75rem, 7.8vw, 2.65rem)}
   .font-intro-cover .asebi-poem figcaption {margin-block-start: 15px}
-  .b-feature-spread, .b-glyph-spread {grid-template-columns: minmax(0, 1fr)}
-  .b-feature-spread > section + section {border-block-start: 1px solid var(--line); padding-block-start: 34px}
+  .b-glyph-spread {grid-template-columns: minmax(0, 1fr)}
 }
 @media (max-width: 420px) {
   .asebi-b .b-preview .asebi-typed {overflow-wrap: anywhere}

@@ -1,0 +1,75 @@
+.font-features {
+  --feature-ivs: light-dark(#873d63, #e8b1d0);
+  --feature-ivs-fill: light-dark(#f4e5ed, #4f3344);
+  --feature-context: light-dark(#375875, #afcce6);
+  --feature-context-fill: light-dark(#e3edf6, #304454);
+}
+
+.font-feature-spread {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 8vw, 88px);
+  margin-block-start: clamp(32px, 5vw, 58px);
+}
+.font-feature-spread h3 {font-size: 1.125rem; font-weight: 650}
+.font-feature-note {margin-block-start: 12px; color: var(--subtle); font-size: .875rem; line-height: 1.85}
+
+.font-feature-pair {
+  inline-size: 100%;
+  max-inline-size: 26rem;
+  margin: 24px auto 19px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: center;
+}
+.font-feature-pair thead th {padding-block-end: 7px; color: var(--subtle); font-size: .875rem; font-weight: 400}
+.font-feature-pair thead td {inline-size: 2rem}
+.font-feature-pair tbody tr {border-block: 1px solid var(--line); block-size: 65px}
+.font-feature-pair tbody td {padding-block: 11px; vertical-align: middle; font-size: 1.25rem; line-height: 1.25}
+.font-feature-pair tbody td:nth-child(2) {color: var(--subtle); font-size: 1rem}
+.font-feature-pair kbd {font: inherit}
+.font-feature-result {font-size: 1.65rem; line-height: 1; white-space: nowrap}
+.font-feature-glyph {font-size: 1.2em; line-height: 1; white-space: nowrap}
+.font-feature-end {white-space: nowrap}
+
+.font-feature-pair :is(.font-feature-ivs, .font-feature-context) {display: inline-block; vertical-align: middle}
+.font-feature-pair small {display: block; margin-block-start: 4px; font-size: .6875rem; line-height: 1.35}
+.font-feature-ivs {color: var(--feature-ivs)}
+.font-feature-ivs mark {padding-inline: .07em; background: var(--feature-ivs-fill); color: var(--ink)}
+.font-feature-context {color: var(--feature-context)}
+.font-feature-context > span {display: block; padding-block-end: 2px; border-block-end: 1px solid var(--feature-context); color: var(--ink)}
+.font-feature-context mark {background: var(--feature-context-fill); color: inherit}
+
+.font-ivs-copy {margin-block-start: 14px; font-size: .875rem}
+.font-ivs-copy summary {inline-size: fit-content; min-block-size: 28px; cursor: pointer}
+.font-ivs-copy summary:hover {text-decoration: underline}
+.font-ivs-copy p {margin-block-start: 8px}
+.font-ivs-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr));
+  gap: 6px;
+  max-inline-size: 26rem;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.font-ivs-list :is(input, button) {
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--feature-ivs-fill);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.125rem;
+  text-align: center;
+}
+.font-ivs-list button:hover {border-color: var(--feature-ivs)}
+.font-ivs-list :is(input, button):focus-visible {outline: 2px solid var(--focus); outline-offset: 2px}
+.font-ivs-status {min-block-size: 1.85em; color: var(--feature-ivs); line-height: 1.85}
+
+@media (max-width: 760px) {
+  .font-feature-spread {grid-template-columns: minmax(0, 1fr)}
+  .font-feature-spread > section + section {border-block-start: 1px solid var(--line); padding-block-start: 34px}
+}
