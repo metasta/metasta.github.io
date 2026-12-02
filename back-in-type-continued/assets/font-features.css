@@ -1,6 +1,13 @@
+:root {
+  --ivs-light-ink: #6f5568;
+  --ivs-light-fill: #eee9ed;
+  --ivs-dark-ink: #d4becd;
+  --ivs-dark-fill: #423741;
+}
+
 .font-features {
-  --feature-ivs: light-dark(#873d63, #e8b1d0);
-  --feature-ivs-fill: light-dark(#f4e5ed, #4f3344);
+  --feature-ivs: light-dark(var(--ivs-light-ink), var(--ivs-dark-ink));
+  --feature-ivs-fill: light-dark(var(--ivs-light-fill), var(--ivs-dark-fill));
   --feature-context: light-dark(#375875, #afcce6);
   --feature-context-fill: light-dark(#e3edf6, #304454);
 }

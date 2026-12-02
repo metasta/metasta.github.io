@@ -12,9 +12,9 @@
  <link rel="stylesheet" href="../assets/site.css?v=633c808ec257">
  <link rel="stylesheet" href="../assets/gallery.css?v=41b9af3cbce5">
  <link rel="stylesheet" href="../assets/select-controls.css?v=efd12e32f105">
- <link rel="stylesheet" href="../assets/asebi.css?v=8a6927929ccf">
+ <link rel="stylesheet" href="../assets/asebi.css?v=4ae1def84c57">
  <link rel="stylesheet" href="../assets/font-intro.css?v=b2b8530d38b4">
- <link rel="stylesheet" href="../assets/font-features.css?v=f1489a88fa3a">
+ <link rel="stylesheet" href="../assets/font-features.css?v=dda3ab201450">
  <link rel="stylesheet" href="../assets/asebi-intro.css?v=75981aaafd08">
  <script src="../assets/asebi.js?v=de644163660a" defer></script>
  <script src="../assets/font-ivs-copy.js?v=0bdba8b6a8ab" defer></script>
@@ -175,7 +175,7 @@
  <section class="font-intro-section font-features" id="features" aria-labelledby="features-title">
   <div class="b-lead font-intro-lead">
    <h2 id="features-title">機能</h2>
-   <p>一つの漢字が複数の正字に当たるときは、必要な字形を指定できます。登録語では、フォントが字形を自動で選びます。</p>
+   <p>複数の正字に当たる漢字は、字形の指定も、語に応じた自動切替もできます。</p>
   </div>
   <div class="font-feature-spread">
    <section aria-labelledby="specify-glyph">
@@ -223,7 +223,7 @@
       <tr><td><kbd class="font-feature-context"><span><mark>弁</mark>当</span><small>登録語</small></kbd></td><td aria-hidden="true">→</td><td><samp class="asebi-type font-feature-result" role="img" aria-label="辨當">弁当</samp></td></tr>
      </tbody>
     </table>
-    <p>「弁」は通常、<samp class="asebi-type font-feature-glyph" role="img" aria-label="辯">弁</samp>の形で表示されます。フォントに登録した「弁当」は、<samp class="asebi-type font-feature-glyph" role="img" aria-label="辨當">弁当</samp>と<span class="font-feature-end">表示されます。</span></p>
+    <p>「弁」は通常、<samp class="asebi-type font-feature-glyph" role="img" aria-label="辯">弁</samp>の形で表示されます。「弁当」はフォント内の辞書にあるため、<samp class="asebi-type font-feature-glyph" role="img" aria-label="辨當">弁当</samp>と<span class="font-feature-end">表示されます。</span></p>
     <p class="font-feature-note">OpenTypeの <code>calt</code> が有効な環境で動作します。語の途中に改行が入ると、切替が働かないことがあります。確実に<samp class="asebi-type font-feature-glyph" role="img" aria-label="辨當">弁当</samp>と表示したい箇所では、「辨当」と入力します。</p>
     <p class="font-feature-note"><a href="https://github.com/metasta/asebi-mincho/blob/v2.003/docs/contextual-forms.md#前後の文字で字形が決まる語句calt">登録語の一覧</a></p>
    </section>

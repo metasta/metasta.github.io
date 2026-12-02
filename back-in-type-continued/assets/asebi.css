@@ -189,22 +189,22 @@
 .asebi-output-frame[data-sample-appearance="light"] {
   --asebi-context: #375875;
   --asebi-context-fill: #e3edf6;
-  --asebi-ivs: #873d63;
-  --asebi-ivs-fill: #f4e5ed;
+  --asebi-ivs: var(--ivs-light-ink);
+  --asebi-ivs-fill: var(--ivs-light-fill);
 }
 :root[data-appearance="dark"] .asebi-page,
 .asebi-output-frame[data-sample-appearance="dark"] {
   --asebi-context: #afcce6;
   --asebi-context-fill: #304454;
-  --asebi-ivs: #e8b1d0;
-  --asebi-ivs-fill: #4f3344;
+  --asebi-ivs: var(--ivs-dark-ink);
+  --asebi-ivs-fill: var(--ivs-dark-fill);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-appearance]) .asebi-page {
     --asebi-context: #afcce6;
     --asebi-context-fill: #304454;
-    --asebi-ivs: #e8b1d0;
-    --asebi-ivs-fill: #4f3344;
+    --asebi-ivs: var(--ivs-dark-ink);
+    --asebi-ivs-fill: var(--ivs-dark-fill);
   }
 }
 .asebi-output-frame {
