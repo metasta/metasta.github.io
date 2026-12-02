@@ -236,7 +236,7 @@
 .asebi-output-content {position: relative; min-width: 0}
 .asebi-typed {
   position: relative;
-  font-size: var(--asebi-size, 24px);
+  font-size: var(--asebi-size, 32px);
   line-height: var(--asebi-annotation-line-height, 2);
   margin: 0;
   white-space: pre-wrap;
@@ -244,7 +244,7 @@
 .asebi-highlights, .asebi-annotations {
   position: absolute;
   inset: 0;
-  font-size: var(--asebi-size, 24px);
+  font-size: var(--asebi-size, 32px);
   pointer-events: none;
   -webkit-user-select: none;
   user-select: none;
@@ -269,7 +269,7 @@
   line-height: 1;
   white-space: nowrap;
 }
-.asebi-example-marker .asebi-example-label {inline-size: var(--asebi-size, 24px)}
+.asebi-example-marker .asebi-example-label {inline-size: var(--asebi-size, 32px)}
 .asebi-example-label::before {content: attr(data-label)}
 .asebi-example-marker .asebi-example-label::before {display: inline-block; transform: scaleX(.85)}
 .asebi-example-marker[data-feature="ivs"] .asebi-example-label::before {transform: scaleX(.76)}
@@ -302,8 +302,21 @@
 .asebi-legend-ivs {padding: 0 3px; border-radius: 2px; background: var(--asebi-ivs-fill); line-height: 1.35}
 .asebi-legend-context {padding-inline: 3px; border-block-end: 1px solid currentColor; line-height: 1.35}
 .asebi-legend-change {display: inline-flex; align-items: center; gap: 5px}
-.asebi-legend-swatch {inline-size: var(--asebi-size, 24px); aspect-ratio: 1; border-radius: 2px; background: var(--asebi-context-fill)}
+.asebi-legend-swatch {inline-size: 1em; aspect-ratio: 1; border-radius: 2px; background: var(--asebi-context-fill)}
 .asebi-font-status, .asebi-missing {margin-block: 8px 14px; color: var(--subtle); font-size: 13px}
+.asebi-missing.visually-hidden {margin: 0}
+.asebi-missing-glyph {
+  display: inline-block;
+  position: relative;
+  writing-mode: inherit;
+  text-orientation: inherit;
+  inline-size: 1em;
+  block-size: 1em;
+  line-height: 1;
+  vertical-align: baseline;
+  color: var(--subtle);
+}
+.asebi-missing-glyph > svg {position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible}
 .asebi-font-status button {margin-inline-start: .6em}
 
 .asebi-criteria {max-width: 28rem; margin: clamp(30px, 4vw, 44px) auto 0}

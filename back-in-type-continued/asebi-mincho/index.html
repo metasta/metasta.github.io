@@ -12,10 +12,10 @@
  <link rel="stylesheet" href="../assets/site.css?v=633c808ec257">
  <link rel="stylesheet" href="../assets/gallery.css?v=41b9af3cbce5">
  <link rel="stylesheet" href="../assets/select-controls.css?v=efd12e32f105">
- <link rel="stylesheet" href="../assets/asebi.css?v=8b191b9b515f">
+ <link rel="stylesheet" href="../assets/asebi.css?v=b0b48c1b39b7">
  <link rel="stylesheet" href="../assets/font-intro.css?v=b2b8530d38b4">
  <link rel="stylesheet" href="../assets/asebi-intro.css?v=f3de6fa5c06d">
- <script src="../assets/asebi.js?v=23bc946710c1" defer></script>
+ <script src="../assets/asebi.js?v=942c802870ee" defer></script>
  <script src="../assets/asebi-ivs-copy.js?v=385d6798ac52" defer></script>
 </head>
 <body data-product="asebi">
@@ -122,8 +122,8 @@
     </div>
     <div class="asebi-size">
      <label for="asebi-size"><span class="visually-hidden">文字</span>サイズ</label>
-     <input type="range" id="asebi-size" min="16" max="54" value="24" aria-valuetext="24ピクセル">
-     <output id="asebi-size-value" for="asebi-size" aria-hidden="true">24 px</output>
+     <input type="range" id="asebi-size" min="16" max="96" value="32" aria-valuetext="32ピクセル">
+     <output id="asebi-size-value" for="asebi-size" aria-hidden="true">32 px</output>
     </div>
    </div>
    <div class="b-preview">
@@ -140,7 +140,7 @@
     <span data-asebi-font-status role="status"></span>
     <button type="button" data-asebi-retry hidden>再読み込み</button>
    </div>
-   <p class="asebi-missing" data-asebi-missing role="status" hidden></p>
+   <p class="asebi-missing visually-hidden" data-asebi-missing role="status" aria-atomic="true"></p>
    <p class="asebi-legend" hidden>
     <span data-asebi-legend="normal" hidden><b>通常</b> 字形の指定や自動切替がないときの形</span>
     <span data-asebi-legend="ivs" hidden><b class="asebi-legend-ivs">VS付</b> 異体字セレクタあり</span>
@@ -154,7 +154,9 @@
    </figure>
   <template data-asebi-resources>
     <link rel="preload" as="font" href="../assets/fonts/AsebiMincho2-Light.woff2?v=66329e21b48b">
-    <script src="../assets/asebi-coverage.js?v=8ef9c009f75c"></script>
+    <script src="../assets/asebi-coverage.js?v=8ef9c009f75c" data-trial-coverage></script>
+    <script src="../assets/trial-calt.js?v=91bb9d21952d" data-trial-calt></script>
+    <span class="asebi-missing-glyph" role="img"><span aria-hidden="true">&#x3000;</span><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><rect x="10" y="10" width="80" height="80" stroke="currentColor" stroke-width="1" stroke-dasharray="1 2" vector-effect="non-scaling-stroke"/><rect x="29" y="29" width="42" height="42" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/></svg></span>
    </template>
    <template data-asebi-preset="hori">
     <p>川の向側にはウツギの花がこれもいま真つ盛りだ。このへんで多く見かける小鳥は鶺鴒。</p>

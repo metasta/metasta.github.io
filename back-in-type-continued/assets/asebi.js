@@ -4,6 +4,7 @@
   const fontStatus = document.querySelector("[data-asebi-font-status]");
   const retry = document.querySelector("[data-asebi-retry]");
   const resources = document.querySelector("[data-asebi-resources]").content;
+  const missingGlyph = resources.querySelector(".asebi-missing-glyph");
   const select = document.getElementById("asebi-preset");
   const fallback = document.querySelector("[data-asebi-fallback]");
   const presets = new Map(Array.from(document.querySelectorAll("[data-asebi-preset]"), element => {
@@ -34,6 +35,7 @@
   let units = [];
   let coverage;
   let codepoints;
+  let matchCalt;
   let loadingTrial;
   let trialLoadFailed = false;
 
@@ -68,35 +70,15 @@
   }
 
   function featureMatches(rectFor, vertical) {
-    const glyphs = units.map(unit => unit.glyph);
-    const notes = units.map((unit, index) => unit.ivs ? {type: "ivs", index} : null);
-    const blockPosition = rect => vertical ? rect.left : rect.top;
-
-    // GSUB replaces glyphs in order. A later lookup can match an earlier replacement.
-    for (const lookup of coverage.calt.lookups) {
-      for (let index = 0; index < glyphs.length; index++) {
-        const rules = lookup[glyphs[index]];
-        if (!rules) continue;
-        const sameLine = other =>
-          Math.abs(blockPosition(rectFor(other)) - blockPosition(rectFor(index))) < 1;
-        const rule = rules.find(({before, after}) =>
-          before.every((glyph, step) => glyph === glyphs[index - step - 1] && sameLine(index - step - 1)) &&
-          after.every((glyph, step) => glyph === glyphs[index + step + 1] && sameLine(index + step + 1)));
-        if (!rule) continue;
-        glyphs[index] = rule.replacement;
-        notes[index] ||= {
-          type: "context", index,
-          first: index - rule.before.length, last: index + rule.after.length,
-        };
-      }
-    }
-    const comparedBases = new Set(notes.filter(Boolean).map(({index}) => units[index].base));
+    const notes = matchCalt(units, coverage.calt.lookups, rectFor, vertical);
+    const byIndex = new Map(notes.map(note => [note.index, note.type]));
+    const comparedBases = new Set(notes.map(({index}) => units[index].base));
     for (const [index, unit] of units.entries()) {
-      if (!notes[index] && unit.plain && comparedBases.has(unit.base)) {
-        notes[index] = {type: "normal", index};
+      if (!byIndex.has(index) && unit.plain && comparedBases.has(unit.base)) {
+        notes.push({type: "normal", index});
       }
     }
-    return notes.filter(Boolean);
+    return notes.sort((a, b) => a.index - b.index);
   }
 
   function outline(className, left, top, width, height) {
@@ -153,8 +135,9 @@
     const positions = new Map();
     const rectFor = index => {
       if (!positions.has(index)) {
-        range.setStart(output.firstChild, units[index].start);
-        range.setEnd(output.firstChild, units[index].end);
+        const {node, start, end} = units[index];
+        range.setStart(node, start);
+        range.setEnd(node, end);
         positions.set(index, range.getBoundingClientRect());
       }
       return positions.get(index);
@@ -195,7 +178,7 @@
       if (type !== "normal") {
         const cell = outline("asebi-cell-highlight", left + 1, top + 1, rect.width - 2, rect.height - 2);
         cell.dataset.feature = type;
-        cell.dataset.index = units[index].start;
+        cell.dataset.index = units[index].offset;
         cells.append(cell);
       }
       if (type !== "context") {
@@ -204,7 +187,7 @@
           vertical ? left - 3 - shift : left + rect.width / 2,
           vertical ? top + rect.height / 2 : top + rect.height + 3 + shift);
         marker.dataset.feature = type;
-        marker.dataset.index = units[index].start;
+        marker.dataset.index = units[index].offset;
         marker.append(noteLabel(type));
         markers.append(marker);
       }
@@ -221,35 +204,54 @@
     units = [];
     if (!coverage) {
       output.textContent = input.value;
-      missingStatus.hidden = true;
       renderAnnotations();
       return;
     }
     const missing = new Set();
+    const fragment = document.createDocumentFragment();
+    let node = document.createTextNode("");
+    let text = "";
     let offset = 0;
-    const text = clusters(input.value).map(cluster => {
+    function flush() {
+      if (!text) return;
+      node.data = text;
+      fragment.append(node);
+      node = document.createTextNode("");
+      text = "";
+    }
+    for (const cluster of clusters(input.value)) {
       const points = Array.from(cluster, char => char.codePointAt(0));
-      const supported = canDisplay(cluster, points);
       const [base, selector] = points;
-      const variant = supported && points.length === 2 ? coverage.variations[base]?.[selector] : undefined;
-      const glyph = variant ?? (supported && points.length === 1 ? coverage.calt.glyphs[base] : undefined);
-      if (!supported) missing.add(cluster);
-      const rendered = supported ? cluster : "□";
+      if (!canDisplay(cluster, points)) {
+        flush();
+        const marker = missingGlyph.cloneNode(true);
+        marker.title = "「" + cluster + "」は、見本のフォントに未収録です";
+        marker.setAttribute("aria-label", marker.title);
+        fragment.append(marker);
+        missing.add(cluster);
+        units.push({base});
+        offset++;
+        continue;
+      }
+      const plain = points.length === 1;
+      const variant = points.length === 2 ? coverage.variations[base]?.[selector] : undefined;
+      const glyph = variant ?? (plain ? coverage.calt.glyphs[base] : undefined);
+      const start = text.length;
+      text += cluster;
       units.push({
-        start: offset, end: offset + rendered.length, base, glyph,
-        plain: supported && points.length === 1, ivs: variant != null && isIVS(selector),
+        node, start, end: text.length, offset, base, glyph, plain, ivs: variant != null && isIVS(selector),
       });
-      offset += rendered.length;
-      return rendered;
-    }).join("");
-    output.textContent = text;
+      offset += cluster.length;
+    }
+    flush();
+    output.replaceChildren(fragment);
     renderAnnotations();
-    const firstMissing = Array.from(missing).slice(0, 12);
+    const firstMissing = Array.from(missing).slice(0, 16);
     const message = missing.size
-      ? "未収録の文字 " + firstMissing.join("・") + (missing.size > 12 ? " ほか" : "") + "。見本では□で示します。"
+      ? "未収録の文字 " + firstMissing.join("・") + (missing.size > 16 ? " ほか" : "") + "。見本では □ で表示します。"
       : "";
     if (missingStatus.textContent !== message) missingStatus.textContent = message;
-    missingStatus.hidden = !message;
+    missingStatus.classList.toggle("visually-hidden", !message);
   }
 
   function loadPreset() {
@@ -307,19 +309,19 @@
     }
   });
 
-  function loadCoverage() {
-    if (window.AsebiFontCoverage?.calt) return Promise.resolve(window.AsebiFontCoverage);
+  function loadScript(key, selector) {
+    if (window[key]) return Promise.resolve(window[key]);
     return new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = resources.querySelector("script").getAttribute("src");
+      script.src = resources.querySelector(selector).getAttribute("src");
       script.onload = () => {
         script.remove();
-        if (window.AsebiFontCoverage?.calt) resolve(window.AsebiFontCoverage);
-        else reject(new Error("Asebi coverage data missing"));
+        if (window[key]) resolve(window[key]);
+        else reject(new Error("Missing Asebi resource: " + key));
       };
       script.onerror = () => {
         script.remove();
-        reject(new Error("Asebi coverage could not load"));
+        reject(new Error("Unable to load Asebi resource: " + key));
       };
       document.head.append(script);
     });
@@ -333,9 +335,16 @@
     try {
       const url = resources.querySelector("link").getAttribute("href");
       const font = new FontFace("Asebi Trial", `url("${url}") format("woff2")`, {weight: "300"});
-      const [face, data] = await Promise.allSettled([font.load(), loadCoverage()]);
-      if (face.status === "rejected" || data.status === "rejected") throw new Error("Asebi trial could not load");
+      const [face, data, matcher] = await Promise.allSettled([
+        font.load(),
+        loadScript("AsebiFontCoverage", "[data-trial-coverage]"),
+        loadScript("createTrialCaltMatcher", "[data-trial-calt]"),
+      ]);
+      if (face.status === "rejected" || data.status === "rejected" || matcher.status === "rejected" || !data.value.calt) {
+        throw new Error("Asebi trial could not load");
+      }
       document.fonts.add(face.value);
+      matchCalt = matcher.value(renderAnnotations);
       coverage = data.value;
       codepoints = new Set(coverage.codepoints);
       output.dataset.fullFont = "";
