@@ -1,0 +1,86 @@
+:is(.seiji-mincho, .seiji-gothic-bold, .seiji-rounded, .seiji-rounded-bold) {
+ font-family: var(--seiji-specimen-face);
+ font-synthesis: none;
+ font-feature-settings: "calt" on;
+}
+.seiji-mincho {--seiji-specimen-face: "Seiji Sample Mincho Regular", serif; font-weight: 400}
+.seiji-gothic-bold {--seiji-specimen-face: "Seiji Cover Gothic", sans-serif; font-weight: 700}
+.seiji-rounded, .seiji-rounded-bold {--seiji-specimen-face: "Seiji Sample Rounded", sans-serif}
+.seiji-rounded-bold {font-weight: 700}
+.seiji-specimen-output {display: block; font-family: inherit}
+.seiji-feature-input {font: inherit}
+
+.seiji-cover-figure {align-self: center; text-align: center; min-inline-size: 0}
+.seiji-vertical-specimen {
+ display: inline-flex;
+ flex-direction: column;
+ align-items: flex-start;
+ gap: clamp(14px, 2vw, 26px);
+ writing-mode: vertical-rl;
+ text-orientation: mixed;
+ text-align: start;
+}
+.seiji-vertical-title {font-size: clamp(1.65rem, 3.6vw, 2.6rem); line-height: 1.35; letter-spacing: .08em; white-space: nowrap}
+.seiji-vertical-text {
+ inline-size: 19.5em;
+ font-size: clamp(1.1rem, 2.4vw, 1.55rem);
+ line-height: 1.85;
+ line-break: strict;
+}
+:is(.seiji-vertical-specimen, .seiji-reading) ruby {ruby-align: center}
+:is(.seiji-vertical-specimen, .seiji-reading) rt {font-size: max(9px, .4em); line-height: 1}
+.seiji-specimen-phrase {white-space: nowrap}
+.seiji-cover-figure figcaption {margin-block-start: 22px; font-size: .8125rem; color: var(--subtle)}
+.seiji-reading-title {font-size: clamp(2rem, 5vw, 3rem); line-height: 1.35}
+.seiji-reading blockquote {
+ margin-block-start: clamp(18px, 3vw, 29px);
+ max-inline-size: 24em;
+ font-size: clamp(1.15rem, 2.35vw, 1.5rem);
+ line-height: 1.95;
+ line-break: strict;
+ text-wrap: pretty;
+}
+[data-seiji-reading-lines="compact"] .seiji-reading-text {max-inline-size: 22em}
+[data-seiji-reading-lines="phrased"] .seiji-reading-text {
+ max-inline-size: 27em;
+ container-type: inline-size;
+}
+[data-seiji-reading-lines="phrased"] .seiji-reading-line {
+ display: block;
+ text-wrap: balance;
+}
+@container (min-width: 10em) {
+ [data-seiji-reading-lines="phrased"] .seiji-reading-chunk {
+  display: inline-block;
+  white-space: nowrap;
+ }
+}
+.seiji-reading-key {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 4px 16px;
+ inline-size: min(100%, var(--font-intro-reading-width));
+ margin: clamp(24px, 4vw, 34px) auto 0;
+ font-size: .75rem;
+ color: var(--subtle);
+}
+.seiji-reading-key span {white-space: nowrap}
+.seiji-page .intro-outline ul {
+ display: flex;
+ justify-content: center;
+ flex-wrap: wrap;
+ gap: 8px 26px;
+ list-style: none;
+ padding: 0;
+ margin: 0;
+}
+
+.seiji-section > p {max-inline-size: var(--font-intro-reading-width); margin-block-start: 14px}
+.seiji-note {font-size: .875rem; color: var(--subtle)}
+.seiji-origin-name {white-space: nowrap}
+
+.seiji-use .font-intro-actions {margin-block-start: 22px}
+
+@media (max-width: 720px) {
+ .seiji-page .intro-outline ul {gap: 5px 16px}
+}

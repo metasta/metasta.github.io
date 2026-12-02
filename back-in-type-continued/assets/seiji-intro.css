@@ -1,0 +1,150 @@
+.seiji-page {
+  --seiji-ui-font: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+}
+
+/* The distributed Safari stylesheets leave samp, kbd, and form controls alone. */
+.seiji-specimen-output {font-family: var(--seiji-specimen-face)}
+.seiji-page .font-feature-pair kbd,
+.seiji-page .seiji-feature-input,
+.seiji-page .font-ivs-list :is(input, button),
+.seiji-page .seiji-trial .font-lab-controls input[type="text"] {
+  font-family: var(--seiji-ui-font);
+}
+
+.seiji-page .font-intro-cover {
+  --seiji-cover-size: clamp(1.23rem, 4.5vw, 2.92rem);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-block: clamp(44px, 5vw, 90px) clamp(26px, 3.2vw, 48px);
+}
+
+.seiji-page .font-intro-cover .seiji-reading {
+  padding: 0;
+}
+
+.seiji-page .font-intro-cover .font-intro-reading-quote {
+  inline-size: min(100%, calc(17.25 * var(--seiji-cover-size)));
+}
+
+.seiji-page .font-intro-cover .seiji-reading-text {
+  container-type: normal;
+  max-inline-size: none;
+  margin: 0;
+  font-size: var(--seiji-cover-size);
+  line-height: 2.14;
+  /* Keep the composed line breaks in WebKit as well. */
+  text-wrap: wrap;
+}
+
+.seiji-cover-break {
+  display: none;
+}
+
+@media (min-width: 280px) {
+  .seiji-cover-phrase {white-space: nowrap}
+}
+
+@media (min-width: 561px) {
+  .seiji-cover-break[data-width~="desktop"] {display: initial}
+}
+
+@media (min-width: 320px) and (max-width: 560px) {
+  .seiji-page .font-intro-cover .font-intro-reading-quote {
+    inline-size: min(100%, calc(14.3 * var(--seiji-cover-size)));
+  }
+  .seiji-page .font-intro-cover .seiji-reading-text {line-height: 1.92}
+  .seiji-cover-break[data-width~="phone"] {display: initial}
+}
+
+.seiji-page .font-intro-cover .font-intro-title {
+  align-self: start;
+  margin-block-start: clamp(42px, 7vw, 100px);
+}
+
+.seiji-page .font-intro-title h1 {
+  font-size: clamp(2.05rem, 4.25vw, 3.45rem);
+}
+
+.seiji-page .font-intro-cover > .font-intro-actions {
+  margin-block-start: clamp(16px, 2.5vw, 34px);
+}
+
+.seiji-settings {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(48px, 6vw, 76px);
+  inline-size: min(100%, 65rem);
+  margin-inline: auto;
+  padding: clamp(54px, 7.4vw, 94px) clamp(18px, 7.4vw, 94px);
+  border-block-start: 1px solid var(--line);
+}
+
+.seiji-settings > * {
+  grid-column: 1;
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.seiji-settings > .seiji-cover-figure {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: end;
+  justify-content: center;
+  gap: clamp(14px, 2vw, 25px);
+}
+
+.seiji-settings .seiji-vertical-text {inline-size: 17.5em}
+
+.seiji-settings .seiji-cover-figure figcaption {
+  flex: none;
+  margin: 0 0 clamp(14px, 2.15vw, 28px);
+  writing-mode: vertical-rl;
+  text-align: end;
+  font-size: .75rem;
+  line-height: 1.65;
+}
+
+.seiji-settings .seiji-cover-figure figcaption cite {
+  display: block;
+  white-space: nowrap;
+}
+
+.seiji-settings .seiji-setting-vertical-note {
+  margin-block-start: 6px;
+  white-space: nowrap;
+}
+
+@media (max-width: 820px) {
+  .seiji-settings {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding-inline: clamp(14px, 5vw, 41px);
+  }
+  .seiji-settings > .seiji-cover-figure {grid-column: 1; grid-row: auto}
+}
+
+.seiji-setting--prose { min-inline-size: 0; justify-self: center; }
+.seiji-setting--prose blockquote {
+  --seiji-specimen-face: "Seiji Setting Gothic", sans-serif;
+  font: 400 clamp(1rem, 1.85vw, 1.25rem)/2.05 var(--seiji-specimen-face);
+  font-synthesis: none;
+  white-space: nowrap;
+}
+.seiji-setting--prose strong { font-weight: 700; }
+.seiji-setting--prose rt { font-size: max(9px, .43em); line-height: 1; }
+.seiji-setting--prose blockquote p + p { margin-block-start: .35em; }
+@media (max-width: 820px) {
+  .seiji-setting--prose blockquote { font-size: min(1rem, 6.45cqi); }
+}
+.seiji-setting figcaption { margin-block-start: 18px; color: var(--subtle); font-size: .8125rem; }
+.seiji-setting figcaption small, .seiji-setting-vertical-note { display: block; font-size: .75rem; margin-block-start: 4px; }
+
+@media (forced-colors: active) {
+  .seiji-settings {border-color: CanvasText}
+}

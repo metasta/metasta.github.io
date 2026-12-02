@@ -1,0 +1,349 @@
+.seiji-trial-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: 10px 16px;
+  min-block-size: 6rem;
+  padding: 16px;
+  border: 1px solid var(--line);
+}
+
+.seiji-trial-retry {
+  min-block-size: 2.75rem;
+  padding: .4em 1em;
+  border: 1px solid var(--field-border);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.seiji-trial-retry:hover:not([aria-disabled="true"]) {
+  background: var(--soft);
+}
+
+.seiji-trial-retry[aria-disabled="true"] {
+  cursor: wait;
+}
+
+.seiji-trial-status {
+  font-size: .875rem;
+  color: var(--subtle);
+}
+
+.seiji-trial .font-lab {
+  --lab-control-size: 40px;
+  container: seiji-trial / inline-size;
+  margin-block-start: clamp(26px, 4vw, 44px);
+}
+
+.seiji-trial .font-lab-controls {
+  padding: 0;
+  background: transparent;
+}
+
+.seiji-trial .lab-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto minmax(10.5rem, 12rem);
+  gap: 8px 12px;
+  margin-block: 0 22px;
+}
+
+.seiji-trial .lab-text-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  min-inline-size: 0;
+  border: 1px solid var(--field-border);
+  border-radius: 3px;
+  background: var(--soft);
+}
+
+.seiji-trial .lab-text-entry input[type="text"] {
+  block-size: calc(var(--lab-control-size) - 2px);
+  padding-inline: 12px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+}
+
+.seiji-trial .lab-text-entry input:focus-visible {
+  outline-offset: -3px;
+}
+
+.seiji-trial .lab-select-trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-inline-size: var(--lab-control-size);
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.seiji-trial .lab-select-trigger select {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.seiji-trial .lab-select-trigger:has(select:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  z-index: 1;
+}
+
+.seiji-trial .lab-preset-trigger {
+  min-inline-size: calc(var(--lab-control-size) + 1px);
+  border-inline-start: 1px solid var(--field-border);
+  border-start-end-radius: 2px;
+  border-end-end-radius: 2px;
+}
+
+.seiji-trial .lab-theme-trigger {
+  min-block-size: var(--lab-control-size);
+  padding-inline: 9px;
+  border: 1px solid var(--field-border);
+  border-radius: 3px;
+}
+
+.seiji-trial .lab-icon {
+  display: block;
+  inline-size: 19px;
+  block-size: 19px;
+  pointer-events: none;
+}
+
+.seiji-trial .lab-chevron {
+  inline-size: 9px;
+  block-size: 6px;
+  pointer-events: none;
+}
+
+.seiji-trial [data-theme-icon] {display: none; pointer-events: none}
+.seiji-trial .font-lab-controls:has(.specimen-canvas[data-sample-appearance="page"]) [data-theme-icon="page"],
+.seiji-trial .font-lab-controls:has(.specimen-canvas[data-sample-appearance="light"]) [data-theme-icon="light"],
+.seiji-trial .font-lab-controls:has(.specimen-canvas[data-sample-appearance="dark"]) [data-theme-icon="dark"] {
+  display: block;
+}
+
+.seiji-trial .lab-options .segmented label > span {
+  display: grid;
+  place-items: center;
+  min-inline-size: var(--lab-control-size);
+  min-block-size: var(--lab-control-size);
+  padding: 0;
+}
+
+.seiji-trial .lab-options .segmented input:checked + span {
+  background: var(--soft);
+}
+
+.seiji-trial .lab-options .size-control {
+  grid-column: auto;
+  min-inline-size: 0;
+  max-inline-size: none;
+}
+
+.seiji-trial .size-control input:is([type="range"], [type="number"]) {
+  min-block-size: var(--lab-control-size);
+}
+
+.seiji-trial .specimen-canvas {
+  margin-block-start: 0;
+}
+
+@container seiji-trial (max-width: 46rem) {
+  .seiji-trial .lab-options {
+    grid-template-columns: auto auto auto minmax(0, 1fr);
+  }
+
+  .seiji-trial .lab-text-entry {grid-column: 1 / -1}
+
+  .seiji-trial .lab-options .size-control {
+    justify-self: end;
+    inline-size: min(100%, 16rem);
+  }
+}
+
+@container seiji-trial (max-width: 27rem) {
+  .seiji-trial .lab-options {
+    grid-template-columns: auto auto minmax(0, 1fr);
+  }
+
+  .seiji-trial .lab-theme-trigger {justify-self: end}
+  .seiji-trial .lab-options .size-control {
+    grid-column: 1 / -1;
+    inline-size: 100%;
+  }
+}
+
+@container seiji-trial (max-width: 16rem) {
+  .seiji-trial .lab-options {grid-template-columns: auto minmax(0, 1fr)}
+  .seiji-trial .lab-options .segmented {justify-self: start}
+  .seiji-trial .lab-theme-trigger {justify-self: start}
+  .seiji-trial .lab-options .size-control {grid-column: auto}
+}
+
+@media (max-width: 500px), (pointer: coarse) {
+  .seiji-trial .font-lab {--lab-control-size: 44px}
+}
+
+@media (forced-colors: active) {
+  .seiji-trial .lab-options .segmented input:checked + span {
+    border-block-end: 3px solid Highlight;
+  }
+}
+
+.seiji-trial .sample-text.serif {
+  font-family: "Seiji Trial Serif", serif;
+}
+
+.seiji-trial .sample-text.sans {
+  font-family: "Seiji Trial Sans", sans-serif;
+}
+
+.seiji-trial .sample-text.rounded {
+  font-family: "Seiji Trial Rounded", sans-serif;
+}
+
+.seiji-trial .specimen-canvas[data-layout="grid"][data-direction="vertical"] .sample-text {
+  height: 8em;
+  line-height: 1.65;
+}
+
+@media (max-width: 760px) {
+  .seiji-trial .specimen-canvas[data-layout="grid"][data-direction="vertical"] {
+    /* Reserve a full annotated line and its side padding before adding a second card. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(calc((100% - 1px) / 2), calc(var(--sample-size) * 2 + 30px))), 1fr));
+    gap: 1px;
+    background: var(--line);
+  }
+  .seiji-trial .specimen-canvas[data-layout="grid"][data-direction="vertical"] .sample-card {
+    border: 0;
+    background: var(--paper);
+  }
+}
+
+.seiji-trial .specimen-canvas[data-layout="list"][data-direction="vertical"] .sample-viewport {
+  height: clamp(calc(var(--sample-size) * 12 + 24px), max(35.5rem, 70svh), calc(var(--sample-size) * 17 + 24px));
+}
+
+.seiji-trial .specimen-canvas[data-layout="list"][data-direction="vertical"] .sample-card > figcaption {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.seiji-trial {
+  --trial-ivs: var(--ivs-light-ink);
+  --trial-ivs-fill: var(--ivs-light-fill);
+  --trial-context: #375875;
+  --trial-context-fill: #e3edf6;
+}
+
+.seiji-trial .specimen-canvas[data-sample-appearance="dark"],
+:root[data-appearance="dark"] .seiji-trial :is(.specimen-canvas[data-sample-appearance="page"], .seiji-trial-legend) {
+  --trial-ivs: var(--ivs-dark-ink);
+  --trial-ivs-fill: var(--ivs-dark-fill);
+  --trial-context: #afcce6;
+  --trial-context-fill: #304454;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-appearance="light"]) .seiji-trial :is(.specimen-canvas[data-sample-appearance="page"], .seiji-trial-legend) {
+    --trial-ivs: var(--ivs-dark-ink);
+    --trial-ivs-fill: var(--ivs-dark-fill);
+    --trial-context: #afcce6;
+    --trial-context-fill: #304454;
+  }
+}
+
+.seiji-trial-content {position: relative; isolation: isolate}
+.seiji-trial-content .sample-text {position: relative}
+.seiji-trial-highlights, .seiji-trial-annotations {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.seiji-trial-highlight, .seiji-trial-note, .seiji-trial-underline, .seiji-trial-note-label {position: absolute}
+.seiji-trial-highlight {border-radius: 2px}
+.seiji-trial-highlight[data-feature="context"] {background: var(--trial-context-fill)}
+.seiji-trial-highlight[data-feature="ivs"] {background: var(--trial-ivs-fill)}
+.seiji-trial-underline {color: var(--trial-context); background: currentColor}
+.seiji-trial-note[data-feature="ivs"] {color: var(--trial-ivs)}
+.seiji-trial-note[data-feature="normal"] {color: var(--subtle)}
+.seiji-trial-note-label {
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 650 clamp(8px, calc(var(--sample-size) * .34), 12px)/1 system-ui, sans-serif;
+  white-space: nowrap;
+}
+.seiji-trial-note .seiji-trial-note-label {transform: translateX(-50%) scaleX(.84)}
+.seiji-trial [data-trial-noted] .sample-text,
+.seiji-trial .specimen-canvas[data-layout="grid"][data-direction="vertical"] [data-trial-noted] .sample-text {
+  line-height: max(2em, calc(1em + 26px));
+}
+.seiji-trial [data-direction="vertical"] .sample-viewport {
+  display: flex;
+  align-items: flex-start;
+}
+.seiji-trial [data-direction="vertical"] .seiji-trial-content {
+  /* Size the annotation layer from the actual width of its vertical text. */
+  display: grid;
+  flex: none;
+  direction: ltr;
+}
+.seiji-trial [data-direction="vertical"] .seiji-trial-note-label {
+  top: 50%;
+  right: 2px;
+  left: auto;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
+}
+.seiji-trial [data-direction="vertical"] .seiji-trial-note .seiji-trial-note-label {
+  transform: translateY(-50%) scaleY(.84);
+}
+.seiji-trial .specimen-canvas[data-layout="list"][data-direction="horizontal"] [data-trial-noted] .sample-viewport {
+  padding-block-end: 16px;
+  padding-inline-start: 4px;
+}
+.seiji-trial .specimen-canvas[data-layout="list"][data-direction="vertical"]:has([data-trial-noted]) {
+  grid-template-columns: repeat(6, max(112px, calc(var(--sample-size) * 2 + 24px)));
+}
+.seiji-trial-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 18px;
+  margin: 8px 0 0;
+  color: var(--subtle);
+  font-size: .75rem;
+}
+.seiji-trial-legend > span {display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 5px}
+.seiji-trial-legend b {font-weight: 650}
+.seiji-trial-legend [data-trial-note="context"] b {border-block-end: 1px solid currentColor}
+.seiji-trial-legend [data-trial-note="ivs"] b {
+  padding-inline: 3px;
+  border-radius: 2px;
+  background: var(--trial-ivs-fill);
+  color: var(--trial-ivs);
+}
+.seiji-trial-legend-change {display: inline-flex; align-items: center; gap: 5px}
+.seiji-trial-legend-swatch {inline-size: 1em; aspect-ratio: 1; border-radius: 2px; background: var(--trial-context-fill)}
+
+@media (forced-colors: active) {
+  .seiji-trial-highlight {border: 1px solid Highlight}
+  .seiji-trial-underline {background: CanvasText; forced-color-adjust: none}
+}
