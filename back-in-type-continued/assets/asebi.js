@@ -285,16 +285,40 @@
       loadTrial();
     });
   });
-  function updateSize() {
-    controls.style.setProperty("--asebi-size", size.value + "px");
-    sizeValue.value = size.value + " px";
+  function updateSize(syncNumber = true) {
+    if (syncNumber && sizeValue.value !== size.value) sizeValue.value = size.value;
+    const pixels = size.value + "px";
+    if (controls.style.getPropertyValue("--asebi-size") === pixels) return;
+    controls.style.setProperty("--asebi-size", pixels);
     size.setAttribute("aria-valuetext", size.value + "ピクセル");
     renderAnnotations();
   }
+
+  function commitSizeNumber() {
+    if (Number.isFinite(sizeValue.valueAsNumber)) size.value = sizeValue.value;
+    updateSize();
+    loadTrial();
+  }
+
   window.addEventListener("resize", renderAnnotations);
   size.addEventListener("input", () => {
     updateSize();
     loadTrial();
+  });
+  sizeValue.addEventListener("input", () => {
+    const value = sizeValue.valueAsNumber;
+    if (!Number.isFinite(value) || value < Number(size.min) || value > Number(size.max)) return;
+    size.value = sizeValue.value;
+    updateSize(false);
+    loadTrial();
+  });
+  sizeValue.addEventListener("change", commitSizeNumber);
+  sizeValue.addEventListener("blur", commitSizeNumber);
+  sizeValue.addEventListener("keydown", event => {
+    if (event.key === "Enter" && !event.isComposing) {
+      event.preventDefault();
+      commitSizeNumber();
+    }
   });
   input.addEventListener("input", event => {
     if (!event.isComposing) {

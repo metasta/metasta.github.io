@@ -14,8 +14,8 @@
  <link rel="stylesheet" href="../assets/select-controls.css?v=efd12e32f105">
  <link rel="stylesheet" href="../assets/asebi.css?v=b0b48c1b39b7">
  <link rel="stylesheet" href="../assets/font-intro.css?v=b2b8530d38b4">
- <link rel="stylesheet" href="../assets/asebi-intro.css?v=f3de6fa5c06d">
- <script src="../assets/asebi.js?v=942c802870ee" defer></script>
+ <link rel="stylesheet" href="../assets/asebi-intro.css?v=5607543d9ed2">
+ <script src="../assets/asebi.js?v=de644163660a" defer></script>
  <script src="../assets/asebi-ivs-copy.js?v=385d6798ac52" defer></script>
 </head>
 <body data-product="asebi">
@@ -122,8 +122,10 @@
     </div>
     <div class="asebi-size">
      <label for="asebi-size"><span class="visually-hidden">文字</span>サイズ</label>
-     <input type="range" id="asebi-size" min="16" max="96" value="32" aria-valuetext="32ピクセル">
-     <output id="asebi-size-value" for="asebi-size" aria-hidden="true">32 px</output>
+     <input type="range" id="asebi-size" min="16" max="96" step="1" value="32" aria-valuetext="32ピクセル">
+     <label class="visually-hidden" for="asebi-size-value">文字サイズの数値</label>
+     <input type="number" id="asebi-size-value" min="16" max="96" step="1" value="32" inputmode="numeric">
+     <span>px</span>
     </div>
    </div>
    <div class="b-preview">
