@@ -1,17 +1,37 @@
+.asebi-b .font-intro-cover {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "specimen" "name" "actions";
+  grid-template-rows: auto;
+  gap: 14px clamp(10px, 3vw, 42px);
+  padding-block: clamp(44px, 5vw, 90px) clamp(26px, 3.2vw, 48px);
+}
+.font-intro-cover .asebi-poem {
+  justify-self: stretch;
+  margin-block-end: clamp(22px, 3vw, 38px);
+}
 .font-intro-cover .asebi-poem-lines {
-  gap: clamp(14px, 3.4vw, 44px);
-  font-size: clamp(1.8rem, 4.5vw, 3.5rem);
+  gap: clamp(14px, 4vw, 56px);
+  font-size: clamp(1.84rem, min(5.7vw, 6.53svh), 4.1rem);
 }
 .font-intro-cover .asebi-poem figcaption {margin-block-start: 22px}
+.font-intro-cover .font-intro-title h1 {font-size: clamp(2.05rem, 4.25vw, 3.45rem)}
+.font-intro-cover .font-intro-title .cover-caption {margin-block-start: 8px}
+
 .font-intro-reading .asebi-reading-quote blockquote {
+  container-type: inline-size;
   max-inline-size: none;
   font-size: clamp(1.3rem, 2.6vw, 1.8rem);
   line-height: 2.2;
   text-align: start;
 }
-.font-intro-reading .asebi-reading-break {display: none}
-@media (min-width: 850px) {
-  .font-intro-reading .asebi-reading-break {display: inline}
+#reading blockquote p {text-wrap: wrap}
+#reading .asebi-reading-break {display: initial}
+.asebi-reading-break-medium, .asebi-reading-break-small {display: none}
+@container (max-width: 32.5rem) {
+  .asebi-reading-break-medium {display: initial}
+}
+@container (max-width: 25.5rem) {
+  .asebi-reading-break-small {display: initial}
 }
 
 .b-lead {max-inline-size: var(--font-intro-reading-width)}
@@ -199,7 +219,6 @@
 .b-use .asebi-thanks {margin-inline: 0; font-size: .875rem}
 
 @media (max-width: 760px) {
-  .font-intro-cover .asebi-poem-lines {font-size: clamp(1.75rem, 7.8vw, 2.65rem)}
   .font-intro-cover .asebi-poem figcaption {margin-block-start: 15px}
   .b-glyph-spread {grid-template-columns: minmax(0, 1fr)}
 }

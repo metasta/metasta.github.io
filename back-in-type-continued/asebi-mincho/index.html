@@ -15,7 +15,7 @@
  <link rel="stylesheet" href="../assets/asebi.css?v=4ae1def84c57">
  <link rel="stylesheet" href="../assets/font-intro.css?v=b2b8530d38b4">
  <link rel="stylesheet" href="../assets/font-features.css?v=dda3ab201450">
- <link rel="stylesheet" href="../assets/asebi-intro.css?v=75981aaafd08">
+ <link rel="stylesheet" href="../assets/asebi-intro.css?v=50056e4a7c02">
  <script src="../assets/asebi.js?v=de644163660a" defer></script>
  <script src="../assets/font-ivs-copy.js?v=0bdba8b6a8ab" defer></script>
 </head>
@@ -42,11 +42,6 @@
 </header>
 <main class="wrap asebi-page asebi-b font-intro" id="content" tabindex="-1">
  <section class="font-intro-cover" aria-labelledby="asebi-title">
-  <div class="font-intro-title">
-   <p class="product-type">正字明朝体フォント</p>
-   <h1 id="asebi-title">馬酔木 <span class="name-reading">あせび</span></h1>
-   <p class="cover-caption"><time datetime="2014">2014</time>年公開／<time datetime="2026">2026</time>年新版</p>
-  </div>
   <figure class="asebi-poem font-intro-specimen">
    <blockquote class="asebi-poem-lines asebi-type" cite="https://www.aozora.gr.jp/cards/000106/files/56910_55379.html">
     <span><ruby>庭<rt>には</rt></ruby><ruby>土<rt>つち</rt></ruby>に<ruby>花<rt>はな</rt></ruby>びらしろき</span>
@@ -55,6 +50,11 @@
    </blockquote>
    <figcaption><cite><a href="https://www.aozora.gr.jp/cards/000106/files/56910_55379.html#:~:text=庭土に花びらしろき春真昼">北原白秋『白南風』「春昼落花」</a></cite></figcaption>
   </figure>
+  <div class="font-intro-title">
+   <p class="product-type">正字明朝体フォント</p>
+   <h1 id="asebi-title">馬酔木 <span class="name-reading">あせび</span></h1>
+   <p class="cover-caption"><time datetime="2014">2014</time>年公開／<time datetime="2026">2026</time>年新版</p>
+  </div>
   <div class="font-intro-actions" id="use">
    <a class="font-intro-primary" href="#try">ここで試し書き</a>
    <a href="https://github.com/metasta/asebi-mincho/releases/download/v2.003/AsebiMincho2-2.003.zip">ダウンロード（ZIP）</a>
@@ -62,7 +62,7 @@
  </section>
  <section class="asebi-reading font-intro-reading" id="reading" aria-label="横組みの本文見本">
   <figure class="asebi-reading-quote font-intro-reading-quote">
-    <blockquote cite="https://kotenlibrary.jp/shinkokin/jo/kana2/#l3"><p class="asebi-type"><ruby>和<rt>わ</rt></ruby><ruby>歌<rt>か</rt></ruby>の<ruby>浦<rt>うら</rt></ruby>の<ruby>跡<rt>あと</rt></ruby>をたづね、<ruby>敷<rt>しき</rt></ruby><ruby>島<rt>しま</rt></ruby>の<ruby>道<rt>みち</rt></ruby>を<span class="asebi-reading-phrase">もてあそびつつ、</span><br class="asebi-reading-break"><ruby>此<rt>この</rt></ruby><ruby>集<rt>しふ</rt></ruby>を<ruby>撰<rt>えら</rt></ruby>びて、ながき<ruby>世<rt>よ</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>へむとなり。</p></blockquote>
+    <blockquote cite="https://kotenlibrary.jp/shinkokin/jo/kana2/#l3"><p class="asebi-type"><ruby>和<rt>わ</rt></ruby><ruby>歌<rt>か</rt></ruby>の<ruby>浦<rt>うら</rt></ruby>の<ruby>跡<rt>あと</rt></ruby>をたづね、<br class="asebi-reading-break-medium"><ruby>敷<rt>しき</rt></ruby><ruby>島<rt>しま</rt></ruby>の<ruby>道<rt>みち</rt></ruby>を<span class="asebi-reading-phrase">もてあそびつつ、</span><br class="asebi-reading-break"><ruby>此<rt>この</rt></ruby><ruby>集<rt>しふ</rt></ruby>を<ruby>撰<rt>えら</rt></ruby>びて、<br class="asebi-reading-break-small">ながき<ruby>世<rt>よ</rt></ruby>に<ruby>伝<rt>つた</rt></ruby>へむとなり。</p></blockquote>
     <figcaption><cite><a href="https://kotenlibrary.jp/shinkokin/jo/kana2/#l3">藤原良経『新古今和歌集』仮名序</a></cite></figcaption>
    </figure>
  </section>
@@ -79,7 +79,7 @@
  <section class="font-intro-section asebi-trial" id="try" aria-labelledby="try-title" tabindex="-1">
   <div class="b-lead font-intro-lead">
    <h2 id="try-title">試し書き</h2>
-   <p>ふだん通りに書いた文章を、正字で表示できます。</p>
+   <p>ふだん通りに書いた文章を、正字で<span class="asebi-intro-phrase">表示できます。</span></p>
   </div>
   <noscript><p class="asebi-font-status">試し書きにはJavaScriptが必要です。</p></noscript>
   <div class="asebi-reading-controls" data-asebi-controls hidden>
@@ -213,7 +213,7 @@
      <p class="font-ivs-status" role="status" hidden></p>
      <p>何度も入力する字は、日本語入力のユーザー辞書に、ふだんの変換と区別できる読みで登録しておくと便利です。英字を含む読みを登録できる場合は、コピーしたVS付きの「余」を「よｖ」（ｖは全角）などで登録すると、その読みの変換候補に出ます。</p>
     </details>
-    <p class="font-feature-note">VS（異体字セレクタ）は、漢字の直後に付けて字形を指定する、目に見えない文字です。<span class="font-feature-end">異体字シークエンス（IVS）</span>に対応する環境で動作します。</p>
+    <p class="font-feature-note">VS（異体字セレクタ）は、漢字の直後に付けて字形を指定する、目に見えない文字です。<span class="font-feature-end">異体字シークエンス（IVS）</span>に対応する環境で<span class="font-feature-end">動作します。</span></p>
    </section>
    <section aria-labelledby="automatic-glyphs">
     <h3 id="automatic-glyphs">字形自動切替</h3>
