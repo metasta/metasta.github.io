@@ -29,6 +29,25 @@
 .font-intro-title .cover-caption {margin-block-start: 16px}
 .font-intro-cover .font-intro-specimen {grid-area: specimen}
 .font-intro-cover > .font-intro-actions {grid-area: actions; align-self: start}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover-motion-specimen {
+    --cover-start-ink: color-mix(in srgb, var(--ink) 66%, var(--paper));
+  }
+  :root[data-cover-motion="pending"] .cover-motion-specimen {
+    color: var(--cover-start-ink);
+    transform: translateY(4px);
+  }
+  :root[data-cover-motion="playing"] .cover-motion-specimen {
+    animation: cover-rise 660ms cubic-bezier(.2, .55, .3, 1) backwards;
+  }
+}
+
+@keyframes cover-rise {
+  from {color: var(--cover-start-ink); transform: translateY(4px)}
+  to {color: var(--ink); transform: translateY(0)}
+}
+
 .font-intro-actions {
   display: flex;
   flex-wrap: wrap;

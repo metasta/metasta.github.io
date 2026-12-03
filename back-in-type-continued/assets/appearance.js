@@ -61,3 +61,44 @@
     if (event.key === key || event.key === null) { choice = read(); apply(); }
   });
 }());
+
+(function () {
+  "use strict";
+  const root = document.documentElement;
+  if (!root.hasAttribute("data-cover-motion") || window.location.hash || !document.fonts) return;
+  const preference = window.matchMedia("(prefers-reduced-motion: reduce), (forced-colors: active)");
+  if (preference.matches || document.hidden) return;
+
+  function finish() {
+    delete root.dataset.coverMotion;
+    preference.removeEventListener("change", finish);
+  }
+
+  root.dataset.coverMotion = "pending";
+  const deadline = window.setTimeout(finish, 650);
+  preference.addEventListener("change", finish);
+
+  document.addEventListener("DOMContentLoaded", async () => {
+    if (root.dataset.coverMotion !== "pending") return;
+    const specimen = document.querySelector(".cover-motion-specimen");
+    const text = specimen?.querySelector(".seiji-specimen-output") || specimen?.querySelector("blockquote");
+    if (!text) {
+      finish();
+      return;
+    }
+    try {
+      const style = window.getComputedStyle(text);
+      const face = `${style.fontWeight} ${style.fontSize} ${style.fontFamily.split(",")[0]}`;
+      const loaded = await document.fonts.load(face, text.textContent.trim().slice(0, 50));
+      if (!loaded.length || document.hidden || root.dataset.coverMotion !== "pending") return;
+      window.requestAnimationFrame(() => {
+        if (root.dataset.coverMotion !== "pending") return;
+        window.clearTimeout(deadline);
+        specimen.addEventListener("animationend", finish, { once: true });
+        root.dataset.coverMotion = "playing";
+      });
+    } catch {
+      finish();
+    }
+  }, { once: true });
+}());
