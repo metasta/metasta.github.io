@@ -51,10 +51,14 @@
 }
 
 @media (min-width: 320px) and (max-width: 560px) {
+  .seiji-page .font-intro-cover .seiji-reading {container-type: inline-size}
   .seiji-page .font-intro-cover .font-intro-reading-quote {
     inline-size: min(100%, calc(14.3 * var(--seiji-cover-size)));
   }
-  .seiji-page .font-intro-cover .seiji-reading-text {line-height: 1.92}
+  .seiji-page .font-intro-cover .seiji-reading-text {
+    font-size: min(var(--seiji-cover-size), calc(100cqi / 14.3));
+    line-height: 1.92;
+  }
   .seiji-cover-break[data-width~="phone"] {display: initial}
 }
 

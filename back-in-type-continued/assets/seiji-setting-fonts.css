@@ -1,13 +1,13 @@
 @font-face {
  font-family: "Seiji Setting Gothic";
- src: url("fonts/seiji-sans-regular-setting-0.500.woff2?v=7d00c79e4ec1") format("woff2");
+ src: url("fonts/seiji-sans-regular-setting-0.600.woff2?v=52f4c800a432") format("woff2");
  font-style: normal;
  font-weight: 400;
  font-display: swap;
 }
 @font-face {
  font-family: "Seiji Setting Gothic";
- src: url("fonts/seiji-sans-bold-setting-0.500.woff2?v=4c26bd0eaa94") format("woff2");
+ src: url("fonts/seiji-sans-bold-setting-0.600.woff2?v=2d0c99bb7824") format("woff2");
  font-style: normal;
  font-weight: 700;
  font-display: swap;
