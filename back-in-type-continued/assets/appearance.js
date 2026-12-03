@@ -70,6 +70,7 @@
   if (preference.matches || document.hidden) return;
 
   function finish() {
+    window.clearTimeout(deadline);
     delete root.dataset.coverMotion;
     preference.removeEventListener("change", finish);
   }
@@ -90,13 +91,20 @@
       const style = window.getComputedStyle(text);
       const face = `${style.fontWeight} ${style.fontSize} ${style.fontFamily.split(",")[0]}`;
       const loaded = await document.fonts.load(face, text.textContent.trim().slice(0, 50));
-      if (!loaded.length || document.hidden || root.dataset.coverMotion !== "pending") return;
-      window.requestAnimationFrame(() => {
-        if (root.dataset.coverMotion !== "pending") return;
-        window.clearTimeout(deadline);
-        specimen.addEventListener("animationend", finish, { once: true });
-        root.dataset.coverMotion = "playing";
+      if (!loaded.length || document.hidden) {
+        finish();
+        return;
+      }
+      if (root.dataset.coverMotion !== "pending") return;
+
+      // Let the loaded face reach layout before revealing the specimen.
+      await new Promise(resolve => {
+        window.requestAnimationFrame(() => window.requestAnimationFrame(resolve));
       });
+      if (root.dataset.coverMotion !== "pending" || document.hidden) return;
+      window.clearTimeout(deadline);
+      specimen.addEventListener("animationend", finish, { once: true });
+      root.dataset.coverMotion = "playing";
     } catch {
       finish();
     }

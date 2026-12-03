@@ -35,10 +35,11 @@
     --cover-start-ink: color-mix(in srgb, var(--ink) 66%, var(--paper));
   }
   :root[data-cover-motion="pending"] .cover-motion-specimen {
-    color: var(--cover-start-ink);
-    transform: translateY(4px);
+    opacity: 0;
   }
   :root[data-cover-motion="playing"] .cover-motion-specimen {
+    opacity: 1;
+    transition: opacity 140ms ease-out;
     animation: cover-rise 660ms cubic-bezier(.2, .55, .3, 1) backwards;
   }
 }
