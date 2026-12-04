@@ -68,6 +68,7 @@
   if (!root.hasAttribute("data-cover-motion") || window.location.hash || !document.fonts) return;
   const preference = window.matchMedia("(prefers-reduced-motion: reduce), (forced-colors: active)");
   if (preference.matches || document.hidden) return;
+  let deadline;
 
   function finish() {
     window.clearTimeout(deadline);
@@ -76,11 +77,11 @@
   }
 
   root.dataset.coverMotion = "pending";
-  const deadline = window.setTimeout(finish, 650);
   preference.addEventListener("change", finish);
 
-  document.addEventListener("DOMContentLoaded", async () => {
-    if (root.dataset.coverMotion !== "pending") return;
+  async function startCoverMotion() {
+    if (root.dataset.coverMotion !== "pending" || deadline !== undefined) return;
+    deadline = window.setTimeout(finish, 1200);
     const specimen = document.querySelector(".cover-motion-specimen");
     const text = specimen?.querySelector(".seiji-specimen-output") || specimen?.querySelector("blockquote");
     if (!text) {
@@ -108,5 +109,9 @@
     } catch {
       finish();
     }
-  }, { once: true });
+  }
+
+  // The inline marker follows the cover and waits for preceding stylesheets.
+  document.addEventListener("cover-specimen-ready", startCoverMotion, { once: true });
+  document.addEventListener("DOMContentLoaded", startCoverMotion, { once: true });
 }());

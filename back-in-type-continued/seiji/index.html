@@ -6,9 +6,9 @@
 <meta name="description" content="青磁明朝・青磁ゴシック・青磁丸ゴシックの三書体。各書体にRegularとBoldがあります。縦組み・横組みの見本と試し書き。">
 <title>青磁 — 文字のつづき</title>
 <link rel="icon" href="data:,">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/seiji-rounded-regular-sample-0.600.woff2?v=e2bcb9c6d4ee">
+<link rel="preload" as="font" type="font/woff2" crossorigin fetchpriority="high" href="../assets/fonts/seiji-rounded-regular-sample-0.600.woff2?v=e2bcb9c6d4ee">
 
-<script src="../assets/appearance.js?v=1514888566af"></script>
+<script src="../assets/appearance.js?v=8367534d4553"></script>
 <link rel="stylesheet" href="../assets/appearance.css?v=600e1e5bb613">
 <link rel="stylesheet" href="../assets/site.css?v=633c808ec257">
 <link rel="stylesheet" href="../assets/gallery.css?v=41b9af3cbce5">
@@ -48,7 +48,7 @@
  </div>
 </header>
 
-<main class="wrap seiji-page font-intro" id="content" tabindex="-1"><p class="font-js-note">書体見本の表示にはJavaScriptを使用します。本文の案内はそのままお読みいただけます。</p>
+<main class="wrap seiji-page font-intro" id="content" tabindex="-1">
  <section class="font-intro-cover" aria-labelledby="seiji-title">
   <section class="seiji-reading font-intro-reading" aria-label="横組みの見本">
   <figure class="font-intro-reading-quote">
@@ -73,6 +73,7 @@
   </div>
  </section>
 
+ <script>document.dispatchEvent(new Event("cover-specimen-ready"));</script>
  <section class="seiji-settings" id="settings" aria-label="書体の組見本">
   <figure class="seiji-cover-figure font-intro-specimen">
    <div class="seiji-vertical-specimen">
@@ -107,6 +108,7 @@
  <section class="seiji-section font-intro-section" id="faces" aria-labelledby="faces-title" tabindex="-1">
   <h2 id="faces-title">試し書き</h2>
   <p>明朝・ゴシック・丸ゴシックの三書体で、同じ文章を比較できます。各書体にRegularとBoldの二つの太さがあります。</p>
+  <noscript><p class="font-js-note">試し書きにはJavaScriptが必要です。</p></noscript>
   <div class="seiji-trial" data-seiji-trial>
  <div id="seiji-trial-editor" data-seiji-trial-editor hidden>
   <div class="font-lab" id="font-lab">
