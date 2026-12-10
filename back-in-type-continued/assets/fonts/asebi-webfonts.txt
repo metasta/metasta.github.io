@@ -1,6 +1,6 @@
 馬酔木明朝のウェブ見本用フォント
 
-馬酔木明朝 2.004 の AsebiMincho2-Light.otf をもとに作成しました。
+馬酔木明朝 2.005 の AsebiMincho2-Light.otf をもとに作成しました。
 asebi-cover.woff2 は扉、asebi-reading.woff2 は掲載見本に使う字を収録し、
 AsebiMincho2-Light.woff2 は配布版と同じ範囲を収録します。
 
@@ -8,7 +8,7 @@ IPAフォントライセンス v1.0
 同じフォルダーの IPA_Font_License_Agreement_v1.0.txt を参照してください。
 元のOTF・再加工用のOpenTypeテーブル（TTX）・各素材の著作権表示と原版への
 復元手順は、馬酔木明朝の配布ZIPに含まれます。
-https://github.com/metasta/asebi-mincho/releases/tag/v2.004
+https://github.com/metasta/asebi-mincho/releases/tag/v2.005
 
 素材のIPAmj明朝を使う場合は、下記ページからIPAmj明朝を入手して、
 使用する文書やアプリのフォントをIPAmj明朝に指定してください。
