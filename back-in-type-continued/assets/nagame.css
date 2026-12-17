@@ -1,0 +1,218 @@
+@font-face{
+  font-family:"Nagame Mincho";
+  src:url("fonts/seiji-serif-regular-1.000.woff2") format("woff2");
+  font-weight:400;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Nagame Mincho";
+  src:url("fonts/seiji-serif-bold-1.000.woff2") format("woff2");
+  font-weight:700;
+  font-display:swap;
+}
+@font-face{
+  font-family:"Nagame Gothic";
+  src:url("fonts/seiji-sans-regular-1.000.woff2") format("woff2");
+  font-display:swap;
+}
+.nagame-page{
+  --mincho:YuMin,"Hiragino Mincho ProN",serif;
+  --gothic:"Yu Gothic","Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans CJK JP",sans-serif;
+}
+.nagame-spread{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);
+  gap:clamp(40px,8vw,108px);
+  align-items:center;
+}
+.nagame-spread+.nagame-spread{border-block-start:1px solid var(--line)}
+.nagame-reading{
+  padding-block:clamp(48px,8svh,92px) var(--font-intro-section-space);
+  align-items:start;
+}
+.nagame-reading .font-intro-title .product-type{margin:0 0 6px}
+.nagame-reading .font-intro-title h1{font-size:clamp(2.05rem,4.25vw,3.45rem)}
+.nagame-reading .cover-caption{margin-block-start:8px}
+.reading-intro{position:sticky;top:clamp(32px,7svh,86px)}
+@media(min-width:761px){
+  .reading-intro{margin-block-start:clamp(44px,9svh,98px)}
+}
+.reading-intro .lead{margin-block:1.45rem}
+.reading-intro .lead .continuation{display:block;margin-block-start:.6em}
+.reading-intro .lead,.nagame-page .font-intro-lead p{text-wrap:pretty}
+.nagame-page .keep{white-space:nowrap}
+.nagame-page .font-intro-lead p{margin-block-start:1em}
+.nagame-page .font-intro-lead h2{font-size:clamp(1.3rem,2.3vw,1.78rem);text-wrap:balance}
+.trial{border-top:1px solid var(--line);margin-top:2rem;padding-top:12px;font-size:.875rem}
+.trial summary,.installation summary{cursor:pointer;color:var(--product-accent);font-weight:550;line-height:2.6}
+.trial summary::marker{font-size:.82em}
+.settings{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(5.4rem,30%);gap:10px 16px;align-items:center}
+.settings label{display:grid;gap:3px;font-size:.8125rem;color:var(--subtle)}
+.settings select{
+  min-width:0;width:100%;height:40px;padding:0 9px;border:1px solid var(--field-border);
+  border-radius:3px;color:var(--ink);background:var(--paper);cursor:pointer;font-size:.875rem;
+}
+.settings .bleed{display:flex;align-items:center;cursor:pointer;gap:.55em;color:inherit;min-height:36px}
+.bleed input{margin:0;width:16px;height:16px;accent-color:var(--product-accent)}
+.reset,.text-button{padding:0;min-height:36px;text-underline-offset:.28em;color:var(--subtle);text-decoration:underline;background:none;border:0}
+.reset{font-size:.8125rem;justify-self:end}
+.nagame-page blockquote{font-family:"Nagame Mincho",var(--mincho);font-feature-settings:"calt" 1}
+#washi[data-face="mincho"]{font-family:var(--mincho)}
+#washi[data-face="gothic"]{font-family:var(--gothic)}
+#washi[data-face="seiji-gothic"]{font-family:"Nagame Gothic",var(--gothic)}
+.ink-bleed{text-shadow:0 0 .06em color-mix(in srgb, currentColor 25%, transparent)}
+.nagame-excerpt{min-width:0}
+.nagame-excerpt blockquote{
+  font-size:clamp(1rem,1.7vw,1.1875rem);
+  line-height:1.9;
+  line-break:strict;
+  text-align:justify;
+  text-justify:inter-character;
+  hanging-punctuation:allow-end;
+  text-spacing-trim:trim-start;
+}
+.nagame-page .nagame-excerpt p{margin:0}
+.reading-space.vertical blockquote{
+  writing-mode:vertical-rl;
+  width:100%;
+  height:var(--length,26em);
+  column-width:var(--length,26em);
+  column-fill:auto;
+  column-gap:3rem;
+}
+.nagame-excerpt figcaption{
+  display:flex;justify-content:space-between;flex-wrap:wrap;
+  gap:8px 1em;margin-top:2rem;font-size:.8125rem;color:var(--subtle);
+}
+.nagame-excerpt a,.nagame-guide .return{color:var(--product-accent)}
+.feature-link{display:inline-block;margin-top:20px;font-size:.875rem}
+.examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:4px}
+.examples figure:first-child{grid-area:1/3}
+.examples figure:nth-child(2){grid-area:1/2}
+.examples figure:nth-child(3){grid-area:1/1}
+.source-note{grid-column:1/-1;text-align:center;text-wrap:balance;font-size:.75rem;color:var(--subtle);margin-top:1.1rem}
+.examples figure{display:grid;justify-items:center;grid-template-rows:1fr auto}
+.examples blockquote{
+  writing-mode:vertical-rl;white-space:nowrap;
+  font-size:clamp(1.125rem,2.1vw,1.7rem);line-height:2;
+}
+.examples rt{font-size:.48em}
+.examples em{font-style:normal;text-emphasis:filled sesame;text-emphasis-position:over right}
+.examples :is(.tcy,.upright){display:inline-block;text-indent:0}
+.examples .tcy{text-combine-upright:all}
+.examples .upright{text-orientation:upright}
+.examples figcaption,.birds figcaption{font-size:.8125rem;line-height:1.85;color:var(--subtle);margin-top:1.4rem}
+.examples figcaption{text-align:center}
+.examples figcaption cite{display:block}
+.examples figcaption>a{display:inline-block;color:var(--product-accent);padding:6px 0}
+.prints{display:grid;grid-template-columns:1.3825fr 1.0187fr;gap:8px;align-items:center}
+.prints img{display:block;width:100%;height:auto}
+.prints img:last-child{grid-column:1/-1}
+.birds{width:min(100%,24rem);justify-self:center}
+/* The first museum scan includes the colour scale below the print. */
+.prints img[src="met-57123.jpg"]{aspect-ratio:600/434;object-fit:cover;object-position:center top}
+.birds figcaption{margin-top:12px}
+.nagame-page .more{padding-block:clamp(36px,5vw,72px)}
+.nagame-guide{max-width:48rem;padding-block:clamp(40px,6vw,86px)}
+.nagame-guide .return{font-size:.875rem}
+.nagame-guide h1{margin-top:12px;font-size:clamp(2rem,4vw,2.8rem);font-weight:500}
+.nagame-guide nav{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:.9rem;margin-top:16px}
+.nagame-guide section{margin-block:clamp(44px,7vw,72px)}
+.nagame-guide h2{font-size:1.45rem;line-height:1.55;font-weight:550;margin-bottom:1em}
+.nagame-guide h3{font-size:1rem;margin-block:1.6rem .2rem}
+.nagame-guide table{width:100%;border-collapse:collapse;margin-block:1em}
+.nagame-guide caption{color:var(--product-accent);font-size:.875rem;font-weight:600;text-align:start;padding-block:.5rem;border-bottom:1px solid var(--line)}
+.nagame-guide th,.nagame-guide td{border-bottom:1px solid var(--line);padding:.6rem 0;text-align:start;vertical-align:baseline}
+.nagame-guide th{width:28%;padding-right:.8em;font-weight:500}
+.nagame-guide #review td{font-size:.9375rem;color:var(--subtle)}
+.installation{align-items:start;padding-block:clamp(48px,6vw,84px)}
+.installation .font-intro-primary{
+  margin-top:1.35rem;min-height:46px;display:inline-flex;align-items:center;gap:.65em;
+  background:var(--product-accent);color:var(--paper);font-size:.9375rem;
+}
+.install-copy{min-width:0;text-wrap:pretty}
+.installation details{font-size:.875rem;color:var(--subtle)}
+.installation p+details{margin-top:1em}
+.installation summary{cursor:pointer;color:var(--product-accent);padding-block:.3rem}
+.installation details p{margin:.5em 0 1em}
+.installation #copy-status{font-size:.875rem;color:var(--product-accent);margin-top:.65em}
+.installation #copy-status:empty{display:none}
+.installation textarea{display:block;width:100%;height:14em;font:14px/1.6 monospace;background:var(--soft);color:var(--ink);padding:12px;border:1px solid var(--line)}
+.installation .text-button{color:var(--product-accent)}
+@media(max-height:685px),(max-width:900px){
+  .reading-intro{position:static}
+}
+@media(max-width:940px){
+  .nagame-spread{column-gap:4vw}
+  .nagame-page .font-intro-actions{gap:6px 17px}
+  .settings{column-gap:9px}
+  .settings select{padding-inline:5px}
+  .examples figcaption{font-size:.75rem}
+}
+@media(max-width:760px){
+  .nagame-spread{grid-template-columns:minmax(0,1fr);gap:2.35rem}
+  .nagame-reading{padding-block-start:2rem}
+  .reading-intro .lead{margin-block:1rem}
+  .trial{margin-top:1.2rem;padding-top:6px}
+  .settings select{font-size:1rem}
+  /* Keep about ten lines per band on common phone widths. The setting
+     for characters per line stays in em and still tracks the type size. */
+  .nagame-excerpt blockquote{font-size:clamp(1rem,calc((100vw - 44px) / 20),1.2rem)}
+  .reading-space.vertical blockquote{column-gap:2.5rem}
+  .nagame-guide{font-size:15px}
+  .nagame-guide th{width:34%}
+  .nagame-guide #review :is(th,td){display:block;width:100%}
+  .nagame-guide #review th{border:0;padding-bottom:0}
+  .nagame-guide #review td{padding-top:.2em;font-size:.875rem}
+  .installation{row-gap:1.35rem}
+  .installation .font-intro-primary{margin-top:1rem}
+  .installation summary{padding-block:.5rem}
+  .installation textarea{font-size:16px}
+  .examples blockquote{font-size:clamp(1.25rem,5vw,1.6rem)}
+}
+@media(max-width:390px){
+  .nagame-page .font-intro-actions{column-gap:12px}
+  .nagame-page .font-intro-primary{padding-inline:10px}
+  .examples figcaption{font-size:.75rem}
+  .examples figcaption :is(cite,a){text-wrap:balance}
+  .settings select{font-size:.875rem}
+}
+
+/* Keep the original columns intact for selection, copying and reading aloud. */
+.reading-space{mask-repeat:no-repeat}
+@media(prefers-reduced-motion:no-preference){
+  .opening .reading-space{opacity:0}
+}
+.night-example{width:min(100%,21rem);justify-self:center}
+.night-page{
+  position:relative;display:grid;place-items:center;
+  aspect-ratio:9/16;border-radius:1rem;padding:3.5rem 0;
+  transition:color .25s,background-color .25s;
+  color:#222;background:white;box-shadow:inset 0 0 0 1px var(--line);
+}
+.night-page[data-mode="dark"]{color:#d8dbd5;background:#1d211f}
+.night-page blockquote{
+  display:flex;flex-direction:column;gap:.75em;writing-mode:vertical-rl;
+  font-size:min(.98rem,calc((100vw - 72px)/19.2));line-height:1.8;white-space:nowrap;
+}
+.night-page strong{font-size:1.2em;font-weight:700;font-synthesis:none;letter-spacing:.08em}
+.night-page rt{font-size:.5em}
+.night-toggle:not([hidden]){
+  position:absolute;top:10px;right:10px;display:grid;place-items:center;
+  width:44px;height:44px;padding:0;border:none;border-radius:50%;
+  background:transparent;color:inherit;cursor:pointer;
+}
+.night-toggle:hover{background:color-mix(in srgb,currentColor 7%,transparent)}
+.night-toggle:focus-visible{outline:2px solid;outline-offset:1px}
+.night-toggle svg{
+  display:none;width:20px;height:20px;fill:none;stroke:currentColor;
+  stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;
+}
+.night-toggle[aria-pressed="false"] .color-mode-icon-light,
+.night-toggle[aria-pressed="true"] .color-mode-icon-dark{display:block}
+@media(prefers-reduced-motion:reduce){.night-page{transition:none}}
+.night-example figcaption{text-align:center;color:var(--subtle);font-size:.8125rem;margin-top:1.2rem}
+@media print{
+  .uncover,.trial,.night-toggle{display:none!important}
+  .opening #washi{opacity:1}
+}
