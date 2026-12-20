@@ -187,3 +187,52 @@ class SeijiText(HTMLParser):
     def handle_data(self, data):
         if self.stack and self.stack[-1][1] and data.strip():
             self.text[self.stack[-1][1]].append(data)
+
+
+class NagameText(HTMLParser):
+    """Collect the fixed quotations on the introduction page, never the theme."""
+
+    faces = ("serif-regular", "serif-bold", "sans-regular")
+
+    def __init__(self, page):
+        super().__init__()
+        self.stack = []
+        self.text = {key: [] for key in self.faces}
+        self.feed(page)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        if tag in VOID_TAGS:
+            return
+        group, switchable = self.stack[-1][1:] if self.stack else (None, False)
+        if tag == "blockquote":
+            group = "serif-regular"
+            switchable = dict(attrs).get("id") == "washi"
+        elif group and tag == "strong":
+            group = "serif-bold"
+        self.stack.append((tag, group, switchable))
+        if group and tag == "em":
+            # nagame.css draws filled sesame emphasis marks outside the HTML text.
+            self.handle_data("\ufe45")
+
+    def handle_endtag(self, tag):
+        if self.stack and self.stack[-1][0] == tag:
+            self.stack.pop()
+
+    def handle_data(self, data):
+        if not self.stack or not data.strip(" \t\r\n"):
+            return
+        _, group, switchable = self.stack[-1]
+        if group:
+            self.text[group].append(data)
+            if switchable:
+                self.text["sans-regular"].append(data)
+
+    def characters(self, key, cmap):
+        # 「和紙の美」 uses the system fallback for these two until Seiji covers them.
+        # Leave any other missing character for verify_subset to report.
+        text = "".join(c for c in chars_for(self.text[key]) if c not in "穢滲" or ord(c) in cmap)
+        if not text.strip():
+            raise ValueError(f"長雨の見本を確認してください {key}")
+        # Without U+0030 Chromium shifts some glyphs in the vertical Gothic sample.
+        return chars_for([text, "0"]) if key == "sans-regular" else text

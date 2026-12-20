@@ -12,7 +12,7 @@ from fontTools.ttLib import TTFont
 
 import releases
 from trial import coverage
-from webfonts import SpecimenText, SeijiText, chars_for, render, verify_full
+from webfonts import NagameText, SpecimenText, SeijiText, chars_for, render, verify_full
 
 SITE = Path(__file__).resolve().parents[2] / "back-in-type-continued"
 PAGES = {"asebi": "asebi-mincho/index.html", "seiji": "seiji/index.html"}
@@ -126,6 +126,7 @@ def generate(site, archive, page, version, asebi, published):
     if not kanji or (not asebi and not others) or kanji & others:
         raise ValueError("Invalid character lists")
     samples = (SpecimenText if asebi else SeijiText)(page).text
+    nagame = None if asebi else NagameText(site.text("nagame/index.html"))
     manifest = {}
     for key, stem in ({"asebi": "AsebiMincho2-Light"} if asebi else FACES).items():
         data = archive.read(stem + ".otf")
@@ -141,6 +142,10 @@ def generate(site, archive, page, version, asebi, published):
         else:
             with TTFont(BytesIO(data)) as source, TTFont(BytesIO(published[key][1])) as web:
                 verify_full(source, web)
+                if key in nagame.text:
+                    filename = f"seiji-{key}-nagame.woff2"
+                    characters = nagame.characters(key, source.getBestCmap())
+                    site.put("assets/fonts/" + filename, render(data, filename, characters))
         for group, parts in samples.items():
             if not asebi and not group.startswith(key + "-"):
                 continue
@@ -162,6 +167,14 @@ def generate(site, archive, page, version, asebi, published):
     site.put("assets/" + js, f"/* Character coverage and calt lookups {source}. */\n"
              f"window.{name}FontCoverage = " + json.dumps(obj, separators=(",", ":")) + ";\n")
     return page
+
+
+def refresh_nagame(site):
+    """Refresh the local subsets and both users of nagame.css."""
+    for key in NagameText.faces:
+        site.refresh("assets/nagame.css", rf"fonts/seiji-{key}-nagame\.woff2")
+    for html in ("nagame/index.html", "nagame/guide.html"):
+        site.refresh(html, r"\.\./assets/nagame\.css")
 
 
 def build(site, project, local=None):
@@ -195,18 +208,11 @@ def build(site, project, local=None):
         site.refresh(name, r"\.\./assets/(?:fonts/(?:asebi-cover|AsebiMincho2-Light)\.woff2|asebi\.css|asebi-coverage\.js)", 4)
     else:
         page = replace_once(page, "青磁 " + re.escape(old) + " は、どの書体・太さでも", f"青磁 {version} は、どの書体・太さでも")
-        css = "assets/nagame.css"
-        nagame = site.text(css)
         for key, stem in FACES.items():
             pattern = (re.escape(releases.WEB) + r"/releases/" + releases.TAG
                        + "/" + stem + r"-[a-f0-9]{16}\.woff2")
-            url = published[key][0]
-            page = replace_once(page, pattern, url)
-            if key in ("serif-regular", "serif-bold", "sans-regular"):
-                nagame = replace_once(nagame, pattern, url)
-        site.put(css, nagame)
-        for html in ("nagame/index.html", "nagame/guide.html"):
-            site.refresh(html, r"\.\./assets/nagame\.css")
+            page = replace_once(page, pattern, published[key][0])
+        refresh_nagame(site)
 
         def update_paths(text):
             return re.sub(r'(seiji-[a-z-]+-)' + re.escape(old) + r'(?=\.(?:woff2|js)\?)',
@@ -222,7 +228,7 @@ def build(site, project, local=None):
 
     # A leftover local file must not conceal a stale URL in the new page.
     files = [name, "assets/asebi.css"] if asebi else [
-        name, "assets/seiji-sample-fonts.css", "assets/seiji-setting-fonts.css"]
+        name, "assets/seiji-sample-fonts.css", "assets/seiji-setting-fonts.css", "assets/nagame.css"]
     markup = "\n".join(site.text(f) for f in files)
     for asset in site.pending:
         if not asset.startswith("assets/") or not asset.endswith((".woff2", ".js")):
