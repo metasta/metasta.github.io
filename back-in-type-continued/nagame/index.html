@@ -11,7 +11,7 @@
  <link rel="stylesheet" href="../assets/site.css?v=633c808ec257">
  <link rel="stylesheet" href="../assets/gallery.css?v=41b9af3cbce5">
  <link rel="stylesheet" href="../assets/font-intro.css?v=31265f9536e5">
- <link rel="stylesheet" href="../assets/nagame.css?v=7f1088ef5dff">
+ <link rel="stylesheet" href="../assets/nagame.css?v=96009f149841">
  <noscript><style>#copy-theme,#source-panel{display:none}</style></noscript>
 </head>
 <body class="work--nagame" data-product="nagame">
@@ -58,14 +58,16 @@
    <details class="trial" hidden>
     <summary>本文の設定を試す</summary>
     <div class="settings">
-     <label>フォント
+     <div class="font-choice">
+      <label for="face">フォント</label>
+      <a href="../seiji/index.html">青磁について</a>
       <select id="face" aria-controls="washi">
        <option value="seiji" data-theme-font="明朝体：青磁">青磁明朝</option>
        <option value="seiji-gothic" data-theme-font="ゴシック体：青磁">青磁ゴシック</option>
        <option value="mincho">端末の明朝体</option>
        <option value="gothic" data-theme-font="ゴシック体：端末のフォント">端末のゴシック体</option>
       </select>
-     </label>
+     </div>
      <label>一行の字数
       <select id="line-length" aria-controls="washi"><option value="26">26字</option><option value="28">28字</option><option value="30">30字</option><option value="32">32字</option><option value="34">34字</option><option value="36">36字</option><option value="38">38字</option><option value="40">40字</option><option value="42">42字</option><option value="44">44字</option></select>
      </label>

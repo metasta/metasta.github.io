@@ -48,6 +48,7 @@
 .trial summary::marker{font-size:.82em}
 .settings{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(5.4rem,30%);gap:10px 16px;align-items:center}
 .settings label{display:grid;gap:3px;font-size:.8125rem;color:var(--subtle)}
+.settings .font-choice{display:flex;flex-wrap:wrap;gap:3px 1em;font-size:.8125rem}
 .settings select{
   min-width:0;width:100%;height:40px;padding:0 9px;border:1px solid var(--field-border);
   border-radius:3px;color:var(--ink);background:var(--paper);cursor:pointer;font-size:.875rem;

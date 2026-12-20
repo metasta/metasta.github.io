@@ -30,7 +30,7 @@ def replace_once(text, pattern, new):
 
 
 class Site:
-    """Stage both updates in memory, including changes to the same HTML file."""
+    """Stage generated files in memory until all checks pass."""
     def __init__(self, root):
         self.root = root
         self.original = {}
@@ -222,9 +222,6 @@ def build(site, project, local=None):
             site.refresh(css, r"fonts/seiji-[\w.-]+\.woff2", 4 if "sample" in css else 2)
         site.put(name, update_paths(page))
         site.refresh(name, r"\.\./assets/(?:fonts/seiji-[\w.-]+\.woff2|seiji-(?:sample|setting)-fonts\.css|seiji-coverage-[\d.]+\.js)", 4)
-        other = PAGES["asebi"]
-        site.put(other, replace_once(site.text(other), r"/seiji-fonts/releases/tag/" + releases.TAG,
-                                     "/seiji-fonts/releases/tag/" + tag))
 
     # A leftover local file must not conceal a stale URL in the new page.
     files = [name, "assets/asebi.css"] if asebi else [
