@@ -7,7 +7,7 @@
 }
 @font-face {
   font-family: "Asebi Reading";
-  src: url("fonts/asebi-reading.woff2?v=3c8e87f6e8f4") format("woff2");
+  src: url("fonts/asebi-reading.woff2?v=f6fe828ab8ff") format("woff2");
   font-style: normal;
   font-weight: 300;
   font-display: swap;
@@ -80,7 +80,6 @@
 .asebi-page .asebi-introduction {border-block-start: 0}
 .asebi-page .asebi-introduction {padding-block: clamp(48px, 6vw, 68px) 0}
 .asebi-introduction .asebi-prose > p {margin-block-start: 0}
-.asebi-intro-phrase {white-space: nowrap}
 .asebi-intro-example {
   --example-height: clamp(64px, 7vw, 78px);
   display: grid;

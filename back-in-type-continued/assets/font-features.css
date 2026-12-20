@@ -39,6 +39,19 @@
 .font-feature-glyph {font-size: 1.2em; line-height: 1; white-space: nowrap}
 .font-feature-end {white-space: nowrap}
 
+.font-trial-example > span {display: inline-block; max-inline-size: 100%}
+.font-trial-example code {
+  font-size: 1rem;
+  color: inherit;
+  background: color-mix(in srgb, var(--ink) 6%, var(--paper));
+  margin-inline: .2em;
+  padding: .1em .15em;
+  border-radius: .15em;
+}
+/* Put the leading gap on the preceding phrase so a wrapped example starts flush left. */
+.font-trial-input {margin-inline-end: .24em} /* .2em at the glyph size of 1.2em */
+.font-trial-example samp {margin-inline-end: .2em}
+
 .font-feature-pair :is(.font-feature-ivs, .font-feature-context) {display: inline-block; vertical-align: middle}
 .font-feature-pair small {display: block; margin-block-start: 4px; font-size: .6875rem; line-height: 1.35}
 .font-feature-ivs {color: var(--feature-ivs)}
