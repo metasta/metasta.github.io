@@ -133,7 +133,7 @@
   .seiji-settings > .seiji-cover-figure {grid-column: 1; grid-row: auto}
 }
 
-.seiji-setting--prose { min-inline-size: 0; justify-self: center; }
+.seiji-setting--prose { min-inline-size: 0; justify-self: center; scroll-margin-block-start: 48px; }
 .seiji-setting--prose blockquote {
   --seiji-specimen-face: "Seiji Setting Gothic", sans-serif;
   font: 400 clamp(1rem, 1.85vw, 1.25rem)/2.05 var(--seiji-specimen-face);

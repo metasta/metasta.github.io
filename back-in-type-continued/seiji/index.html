@@ -15,10 +15,10 @@
 <link rel="stylesheet" href="../assets/family.css?v=c33b2bcf1965">
 <link rel="stylesheet" href="../assets/select-controls.css?v=efd12e32f105">
 <link rel="stylesheet" href="../assets/font-intro.css?v=31265f9536e5">
-<link rel="stylesheet" href="../assets/seiji-sample-fonts.css?v=c9585542dcd7">
+<link rel="stylesheet" href="../assets/seiji-sample-fonts.css?v=ad282b61adc7">
 <link rel="stylesheet" href="../assets/seiji.css?v=cbe525e04154">
 <link rel="stylesheet" href="../assets/seiji-setting-fonts.css?v=6b1fb2c9d3a3">
-<link rel="stylesheet" href="../assets/seiji-intro.css?v=44798bc2880c">
+<link rel="stylesheet" href="../assets/seiji-intro.css?v=a39633130197">
 <link rel="stylesheet" href="../assets/font-features.css?v=b20dbf20ddf0">
 <link rel="stylesheet" href="../assets/seiji-trial.css?v=29ee90e36e2c">
 <script src="../assets/family.js?v=e7c3f398f0fb" defer></script>
@@ -85,7 +85,7 @@
 
    <figcaption><cite><a href="https://www.aozora.gr.jp/cards/001520/files/56740_69328.html#:~:text=形も素晴らしく、模様の変化もまた極まりがない">柳宗悦「北九州の窯」</a></cite><small class="seiji-setting-vertical-note">縦組み　ゴシック Bold・明朝 Regular</small></figcaption>
   </figure>
-  <figure class="seiji-setting seiji-setting--prose">
+  <figure class="seiji-setting seiji-setting--prose" id="tsukimiso">
    <blockquote cite="https://www.aozora.gr.jp/cards/000035/files/270_14914.html">
     <p><samp class="seiji-specimen-output"><strong>「おや、<ruby>月<rt>つき</rt></ruby><ruby>見<rt>み</rt></ruby><ruby>草<rt>さう</rt></ruby>。」</strong></samp></p>
     <p><samp class="seiji-specimen-output">さう<ruby>言<rt>い</rt></ruby>つて、<ruby>細<rt>ほそ</rt></ruby>い<ruby>指<rt>ゆび</rt></ruby>でもつて、<br><ruby>路<rt>ろ</rt></ruby><ruby>傍<rt>ばう</rt></ruby>の<ruby>一<rt>いつ</rt></ruby><ruby>箇<rt>か</rt></ruby><ruby>所<rt>しよ</rt></ruby>をゆびさした。<br>さつと、バスは<ruby>過<rt>す</rt></ruby>ぎてゆき、<br><ruby>私<rt>わたし</rt></ruby>の<ruby>目<rt>め</rt></ruby>には、いま、ちらとひとめ<br><ruby>見<rt>み</rt></ruby>た<ruby>黄金<rt>こがね</rt></ruby><ruby>色<rt>いろ</rt></ruby>の<ruby>月<rt>つき</rt></ruby><ruby>見<rt>み</rt></ruby><ruby>草<rt>さう</rt></ruby>の<ruby>花<rt>はな</rt></ruby>ひとつ、<br><ruby>花弁<rt>くわべん</rt></ruby>もあざやかに<ruby>消<rt>き</rt></ruby>えず<ruby>残<rt>のこ</rt></ruby>つた。</samp></p>
@@ -284,12 +284,14 @@
     <table class="font-feature-pair" aria-labelledby="seiji-calt-title">
      <thead><tr><th scope="col">入力</th><td aria-hidden="true"></td><th scope="col">表示</th></tr></thead>
      <tbody>
-      <tr><td><kbd>弁解</kbd></td><td aria-hidden="true">→</td><td><samp class="seiji-mincho font-feature-result" role="img" aria-label="辯解">弁解</samp></td></tr>
-      <tr><td><kbd class="font-feature-context"><span><mark>弁</mark>当</span><small>登録語</small></kbd></td><td aria-hidden="true">→</td><td><samp class="seiji-mincho font-feature-result" role="img" aria-label="辨當">弁当</samp></td></tr>
+      <tr><td><kbd>弁論</kbd></td><td aria-hidden="true">→</td><td><samp class="seiji-mincho font-feature-result" role="img" aria-label="辯論">弁論</samp></td></tr>
+      <tr><td><kbd class="font-feature-context"><span><mark>弁</mark>別</span><small>登録語</small></kbd></td><td aria-hidden="true">→</td><td><samp class="seiji-mincho font-feature-result" role="img" aria-label="辨別">弁別</samp></td></tr>
+      <tr><td><kbd class="font-feature-context"><span>花<mark>弁</mark></span><small>登録語</small></kbd></td><td aria-hidden="true">→</td><td><samp class="seiji-mincho font-feature-result" role="img" aria-label="花瓣">花弁</samp></td></tr>
      </tbody>
     </table>
-    <p>「<kbd class="seiji-feature-input">弁</kbd>」は通常、<samp class="seiji-mincho font-feature-glyph" role="img" aria-label="辯">弁</samp>の形です。フォント内の辞書にある「<kbd class="seiji-feature-input">弁当</kbd>」では、「<kbd class="seiji-feature-input">弁</kbd>」の形を自動で選び、<span class="font-feature-end"><samp class="seiji-mincho font-feature-glyph" role="img" aria-label="辨當">弁当</samp>と表示します。</span></p>
-    <p class="font-feature-note">OpenTypeの <code>calt</code> が有効な環境で動作します。語の途中に改行が入ると、切替が働かないことがあります。確実に<samp class="seiji-mincho font-feature-glyph" role="img" aria-label="辨當">弁当</samp>と表示したい箇所では、「<kbd class="seiji-feature-input">辨当</kbd>」と入力します。</p>
+    <p>「<kbd class="seiji-feature-input">弁</kbd>」は通常、<samp class="seiji-mincho font-feature-glyph" role="img" aria-label="辯">弁</samp>の形です。フォント内の辞書にある語では、<span class="font-feature-end">前後の文字</span>に応じて字形が<span class="font-feature-end">決まります。</span></p>
+    <p class="font-feature-note"><a href="#tsukimiso">「富嶽百景」の組見本で「<kbd class="seiji-feature-input">花弁</kbd>」を見る</a></p>
+    <p class="font-feature-note">OpenTypeの <code>calt</code> が有効な環境で動作します。語の途中に改行が入ると、切替が働かないことがあります。確実に<samp class="seiji-mincho font-feature-glyph" role="img" aria-label="花瓣">花弁</samp>と表示したい箇所では、<span class="font-feature-end">「<kbd class="seiji-feature-input">花瓣</kbd>」と入力します。</span></p>
     <p class="font-feature-note"><a href="https://github.com/metasta/seiji-fonts/blob/v1.001/docs/context-dictionary.md">登録語の一覧</a></p>
    </section>
   </div>
