@@ -23,13 +23,25 @@
   });
   select.add(new Option("自由入力", "custom"));
   select.value = "short";
-  input.value = presets.short;
 
   canvas.hidden = true;
   var lab = window.startFamilyFontLab(editor, null, presets);
   if (!lab) return;
   document.documentElement.dataset.fontsActive = "true";
   editor.hidden = false;
+
+  // The cover leads straight to the controls on phones. The contents link
+  // still opens the full section, including its heading and introduction.
+  var shortcut = document.querySelector("[data-seiji-trial-open]");
+  function fitGrid() {
+    var inset = parseFloat(getComputedStyle(form).getPropertyValue("--compact-inset"));
+    if (shortcut) shortcut.hash = inset ? "font-lab" : "faces";
+    // Allow for the outer frame, the divider and six full-width characters.
+    var column = Math.floor((form.clientWidth - 2) / 2) - 1;
+    lab.setCompactSize(inset ? Math.min(24, Math.floor((column - 2 * inset) / 6)) : 0);
+  }
+  fitGrid();
+  if (window.ResizeObserver) new ResizeObserver(fitGrid).observe(form);
 
   function loadScript(key, selector) {
     if (window[key]) return Promise.resolve(window[key]);
@@ -111,5 +123,6 @@
       if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) loadTrial();
     });
   });
+  if (location.hash === "#font-lab") loadTrial();
 
 }());

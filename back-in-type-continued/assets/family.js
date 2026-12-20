@@ -21,6 +21,12 @@ window.startFamilyFontLab = function (root, manifest, presets, startAnnotations)
   var annotations;
   var tables;
   var composing = false;
+  var manualSize = false;
+  var compactSize = 0;
+  function selectText() {
+    // Line breaks in a preset are for the compact preview only.
+    if (presets[preset.value]) text.value = presets[preset.value].replace(/\n/g, "");
+  }
   function setResources(coverage, createAnnotations) {
     tables = {};
     Object.keys(coverage).forEach(function (key) {
@@ -57,7 +63,7 @@ window.startFamilyFontLab = function (root, manifest, presets, startAnnotations)
       credit.hidden = !tables || credit.dataset.fontLabCredit !== preset.value;
     });
     if (!tables) return;
-    var parts = clusters(text.value);
+    var parts = clusters(presets[preset.value] || text.value);
     var allMissing = new Set();
     cards.forEach(function (card) {
       var paragraph = card.querySelector(".sample-text");
@@ -75,7 +81,10 @@ window.startFamilyFontLab = function (root, manifest, presets, startAnnotations)
         run = [];
       }
       parts.forEach(function (part) {
-        if (supported(part, table)) {
+        if (part === "\n") {
+          flush();
+          fragment.appendChild(document.createElement("br"));
+        } else if (supported(part, table)) {
           buffer += part;
           if (annotations) run.push(part);
         }
@@ -103,13 +112,19 @@ window.startFamilyFontLab = function (root, manifest, presets, startAnnotations)
     status.classList.toggle("visually-hidden", !missing.length);
     if (annotations) annotations.update();
   }
-  function setSize(value) {
-    var size = Math.min(96, Math.max(16, Math.round(Number(value) || 32)));
+  function setSize(value, editingNumber) {
+    var size = Math.min(96, Math.max(16, Math.round(Number(value) || compactSize || slider.defaultValue)));
     slider.value = String(size);
-    number.value = String(size);
+    if (!editingNumber) number.value = String(size);
     slider.setAttribute("aria-valuetext", size + "ピクセル");
     canvas.style.setProperty("--sample-size", size + "px");
+    canvas.toggleAttribute("data-fit-lines", size <= compactSize);
     if (annotations) annotations.update();
+  }
+  function setCompactSize(size) {
+    if (compactSize === size) return;
+    compactSize = size;
+    setSize(manualSize ? slider.value : compactSize || slider.defaultValue, manualSize);
   }
   function setLayout() {
     var vertical = form.elements.namedItem("sample-direction").value === "vertical";
@@ -126,7 +141,7 @@ window.startFamilyFontLab = function (root, manifest, presets, startAnnotations)
     if (annotations) annotations.update();
   }
   preset.addEventListener("change", function () {
-    if (preset.value !== "custom") text.value = presets[preset.value];
+    selectText();
     renderText();
   });
   text.addEventListener("compositionstart", function () { composing = true; });
@@ -135,16 +150,12 @@ window.startFamilyFontLab = function (root, manifest, presets, startAnnotations)
     if (!event.isComposing) renderText();
   });
   text.addEventListener("compositionend", function () { composing = false; renderText(); });
-  slider.addEventListener("input", function () { setSize(slider.value); });
+  slider.addEventListener("input", function () { manualSize = true; setSize(slider.value); });
   number.addEventListener("input", function () {
+    manualSize = true;
     var value = Number(number.value);
     if (number.value && value > 96) { setSize(value); return; }
-    if (number.value && value >= 16 && value <= 96) {
-      slider.value = String(Math.round(value));
-      slider.setAttribute("aria-valuetext", Math.round(value) + "ピクセル");
-      canvas.style.setProperty("--sample-size", Math.round(value) + "px");
-      if (annotations) annotations.update();
-    }
+    if (value >= 16) setSize(value, true);
   });
   number.addEventListener("change", function () { setSize(number.value); });
   number.addEventListener("blur", function () { setSize(number.value); });
@@ -153,19 +164,21 @@ window.startFamilyFontLab = function (root, manifest, presets, startAnnotations)
   form.addEventListener("reset", function (event) {
     event.preventDefault();
     preset.value = "short";
-    text.value = presets.short;
+    selectText();
     form.elements.namedItem("sample-layout").value = "grid";
     form.elements.namedItem("sample-direction").value = "horizontal";
     form.elements.namedItem("sample-appearance").value = "page";
-    setSize(32);
+    manualSize = false;
+    setSize(compactSize || slider.defaultValue);
     setLayout();
     renderText();
   });
+  selectText();
   setSize(slider.value);
   setLayout();
   form.hidden = false;
   if (manifest) setResources(manifest, startAnnotations);
-  return {setResources: setResources};
+  return {setResources: setResources, setCompactSize: setCompactSize};
 };
 
 if (!document.querySelector("[data-seiji-trial]")) {
