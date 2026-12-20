@@ -7,10 +7,17 @@ from unittest.mock import patch
 
 import releases
 from update import Site, check_ivs, replace_once
-from webfonts import SeijiText, chars_for
+from webfonts import SeijiText, SpecimenText, chars_for
 
 
 class UpdateTests(unittest.TestCase):
+    def test_asebi_coverage_example_goes_in_reading_subset(self):
+        samples = SpecimenText(
+            '<p>小雨を表す「<samp class="asebi-type asebi-coverage-form">𩅰</samp>」</p>'
+        ).text
+        self.assertEqual(chars_for(samples["reading"]), "𩅰")
+        self.assertEqual(chars_for(samples["cover"]), "")
+
     def test_comparison_characters_go_to_all_three_regular_subsets(self):
         samples = SeijiText("""
             <figure>
