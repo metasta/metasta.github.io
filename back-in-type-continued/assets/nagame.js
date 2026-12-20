@@ -110,10 +110,41 @@
     }
     space.style.height = Math.ceil(text.scrollHeight) + 'px';
   }
+  // Compare with the distributed theme. The preview starts in Seiji Mincho.
+  function showThemeSettings() {
+    const changes = [];
+    const font = face.selectedOptions[0].dataset.themeFont;
+    if (font) changes.push(['Font', font]);
+    if (length.value !== '26') changes.push(['LineLength', length.selectedOptions[0].text]);
+    if (bleed.checked) changes.push(['Ink bleed', 'オン']);
+
+    const single = document.getElementById('theme-single');
+    const list = document.getElementById('theme-changes');
+    document.getElementById('theme-defaults').hidden = changes.length !== 0;
+    document.getElementById('theme-instructions').hidden = changes.length === 0;
+    document.getElementById('theme-multiple').hidden = changes.length < 2;
+    single.hidden = changes.length !== 1;
+    list.hidden = changes.length < 2;
+    list.replaceChildren();
+    for (const [name, value] of changes) {
+      const label = document.createElement(single.hidden ? 'dt' : 'span');
+      label.lang = 'en';
+      label.textContent = name;
+      if (!single.hidden) {
+        const choice = name === 'Ink bleed' ? value : '「' + value + '」';
+        single.replaceChildren('「', label, '」を' + choice + 'にします。');
+      } else {
+        const setting = document.createElement('dd');
+        setting.textContent = value;
+        list.append(label, setting);
+      }
+    }
+  }
   function update() {
     text.dataset.face = face.value;
     text.classList.toggle('ink-bleed', bleed.checked);
     text.style.setProperty('--length', length.value + 'em');
+    showThemeSettings();
     layout();
   }
   panel.open = matchMedia('(min-width: 761px) and (min-height: 680px)').matches;
