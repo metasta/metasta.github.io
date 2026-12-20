@@ -171,6 +171,8 @@ class SeijiText(HTMLParser):
         for cls, key in (("seiji-reading-text", "rounded-regular-sample"),
                          ("seiji-gothic-bold", "sans-bold-cover"),
                          ("seiji-mincho", "serif-regular-sample"),
+                         ("seiji-gothic", "sans-regular-setting"),
+                         ("seiji-rounded", "rounded-regular-sample"),
                          ("seiji-setting--prose", "sans-regular-setting")):
             if cls in classes:
                 group = key

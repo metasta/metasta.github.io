@@ -78,6 +78,31 @@
 .seiji-section > p {max-inline-size: var(--font-intro-reading-width); margin-block-start: 14px}
 .seiji-note {font-size: .875rem; color: var(--subtle)}
 .seiji-origin-name {white-space: nowrap}
+.seiji-forms {
+ margin-block: clamp(32px, 4.4vw, 64px);
+ text-align: center;
+}
+.seiji-forms-row {
+ display: grid;
+ grid-template-columns: repeat(3, minmax(0, 1fr));
+ max-inline-size: 34rem;
+ margin-inline: auto;
+}
+.seiji-forms-row samp {
+ display: block;
+ font-size: clamp(3.5rem, 10vw, 5.5rem);
+ line-height: 1.1;
+ font-synthesis: none;
+ font-weight: 400;
+}
+.seiji-forms-row .seiji-gothic {font-family: "Seiji Setting Gothic", sans-serif}
+.seiji-forms-row span {
+ display: block;
+ margin-block-start: 14px;
+ color: var(--subtle);
+ font-size: .8125rem;
+ line-height: 1.65;
+}
 
 .seiji-use .font-intro-actions {margin-block-start: 22px}
 

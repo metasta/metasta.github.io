@@ -1,6 +1,6 @@
 @font-face {
  font-family: "Seiji Sample Mincho Regular";
- src: url("fonts/seiji-serif-regular-sample-1.001.woff2?v=001687e76a18") format("woff2");
+ src: url("fonts/seiji-serif-regular-sample-1.001.woff2?v=0d715afe14aa") format("woff2");
  font-style: normal;
  font-weight: 400;
  font-display: swap;
@@ -15,7 +15,7 @@
 
 @font-face {
  font-family: "Seiji Sample Rounded";
- src: url("fonts/seiji-rounded-regular-sample-1.001.woff2?v=92aee7145644") format("woff2");
+ src: url("fonts/seiji-rounded-regular-sample-1.001.woff2?v=ed654720bb2f") format("woff2");
  font-style: normal;
  font-weight: 400;
  font-display: swap;

@@ -7,9 +7,22 @@ from unittest.mock import patch
 
 import releases
 from update import Site, check_ivs, replace_once
+from webfonts import SeijiText, chars_for
 
 
 class UpdateTests(unittest.TestCase):
+    def test_comparison_characters_go_to_all_three_regular_subsets(self):
+        samples = SeijiText("""
+            <figure>
+              <div><samp class="seiji-mincho">静</samp><span>明朝</span></div>
+              <div><samp class="seiji-gothic">静</samp><span>ゴシック</span></div>
+              <div><samp class="seiji-rounded">静</samp><span>丸ゴシック</span></div>
+            </figure>""").text
+        self.assertEqual({key for key, parts in samples.items() if "静" in chars_for(parts)},
+                         {"serif-regular-sample", "sans-regular-setting", "rounded-regular-sample"})
+        for parts in samples.values():
+            self.assertNotIn("ゴ", chars_for(parts))
+
     def test_no_writes_before_finish_and_no_clobbering_edits(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
