@@ -60,3 +60,11 @@ class UpdateTests(unittest.TestCase):
         with patch.object(releases, "get", side_effect=[index, b"different"]):
             with self.assertRaisesRegex(ValueError, "digest"):
                 releases.published_fonts("v1.001", b"zip", {"serif-regular": "SeijiMincho-Regular"})
+
+    def test_missing_cache_key_does_not_leave_half_updated_css(self):
+        site = Site(Path("."))
+        site.pending["assets/a.css"] = b"fonts/test.woff2?v=0123456789ab"
+        site.pending["assets/fonts/test.woff2"] = b"abc"
+        with self.assertRaises(ValueError):
+            site.refresh("assets/a.css", r"fonts/test\.woff2", 2)
+        self.assertEqual(site.text("assets/a.css"), "fonts/test.woff2?v=0123456789ab")

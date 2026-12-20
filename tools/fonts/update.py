@@ -51,15 +51,15 @@ class Site:
             self.original[name] = self.read(name) if (self.root / name).exists() else None
         self.pending[name] = data.encode() if isinstance(data, str) else data
 
-    def refresh(self, name, pattern):
+    def refresh(self, name, pattern, count=1):
         # Only this project's generated assets get new cache keys.
         def key(m):
             path = m[1].removeprefix("../assets/")
             digest = sha256(self.read("assets/" + path)).hexdigest()
             return m[1] + "?v=" + digest[:12]
-        text, count = re.subn(f'({pattern})'+r'\?v=[0-9a-f]{12}', key, self.text(name))
-        if not count:
-            raise ValueError(f"No generated assets in {name}")
+        text, found = re.subn(f'({pattern})' + r'\?v=[0-9a-f]{12}', key, self.text(name))
+        if found != count:
+            raise ValueError(f"{name}: expected {count} generated assets, found {found}")
         self.put(name, text)
 
     def finish(self, check):
@@ -190,9 +190,9 @@ def build(site, project, local=None):
         if site.text(notice).count(old) != 2:
             raise ValueError("Check the Asebi provenance notice")
         site.put(notice, site.text(notice).replace(old, version))
-        site.refresh("assets/asebi.css", r"fonts/asebi-(?:cover|reading)\.woff2")
+        site.refresh("assets/asebi.css", r"fonts/asebi-(?:cover|reading)\.woff2", 2)
         site.put(name, page)
-        site.refresh(name, r"\.\./assets/(?:fonts/(?:asebi-cover|AsebiMincho2-Light)\.woff2|asebi\.css|asebi-coverage\.js)")
+        site.refresh(name, r"\.\./assets/(?:fonts/(?:asebi-cover|AsebiMincho2-Light)\.woff2|asebi\.css|asebi-coverage\.js)", 4)
     else:
         page = replace_once(page, "青磁 " + re.escape(old) + " は、どの書体・太さでも", f"青磁 {version} は、どの書体・太さでも")
         css = "assets/nagame.css"
@@ -213,12 +213,22 @@ def build(site, project, local=None):
                           lambda match: match[1] + version, text)
         for css in ("assets/seiji-sample-fonts.css", "assets/seiji-setting-fonts.css"):
             site.put(css, update_paths(site.text(css)))
-            site.refresh(css, r"fonts/seiji-[\w.-]+\.woff2")
+            site.refresh(css, r"fonts/seiji-[\w.-]+\.woff2", 4 if "sample" in css else 2)
         site.put(name, update_paths(page))
-        site.refresh(name, r"\.\./assets/(?:fonts/seiji-[\w.-]+\.woff2|seiji-(?:sample|setting)-fonts\.css|seiji-coverage-[\d.]+\.js)")
+        site.refresh(name, r"\.\./assets/(?:fonts/seiji-[\w.-]+\.woff2|seiji-(?:sample|setting)-fonts\.css|seiji-coverage-[\d.]+\.js)", 4)
         other = PAGES["asebi"]
         site.put(other, replace_once(site.text(other), r"/seiji-fonts/releases/tag/" + releases.TAG,
                                      "/seiji-fonts/releases/tag/" + tag))
+
+    # A leftover local file must not conceal a stale URL in the new page.
+    files = [name, "assets/asebi.css"] if asebi else [
+        name, "assets/seiji-sample-fonts.css", "assets/seiji-setting-fonts.css"]
+    markup = "\n".join(site.text(f) for f in files)
+    for asset in site.pending:
+        if not asset.startswith("assets/") or not asset.endswith((".woff2", ".js")):
+            continue
+        if Path(asset).name.lower().startswith(project) and asset.removeprefix("assets/") + "?v=" not in markup:
+            raise ValueError(f"Missing generated asset reference: {asset}")
 
 
 def main(check=False):
