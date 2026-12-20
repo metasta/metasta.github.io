@@ -1,0 +1,49 @@
+"""Offline checks for the publication guardrails."""
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+import releases
+from update import Site, check_ivs, replace_once
+
+
+class UpdateTests(unittest.TestCase):
+    def test_no_writes_before_finish_and_no_clobbering_edits(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            old = root / "page"
+            old.write_text("before")
+            site = Site(root)
+            site.put("new", b"font")
+            site.put("page", "updated")
+            with self.assertRaises(SystemExit):
+                site.finish(True)
+            self.assertEqual(old.read_text(), "before")
+            old.write_text("edited")
+            with self.assertRaises(RuntimeError):
+                site.finish(False)
+            self.assertFalse((root / "new").exists())
+            self.assertEqual(old.read_text(), "edited")
+
+    def test_version_field_must_be_unambiguous(self):
+        for value in ("", "version version"):
+            with self.assertRaises(ValueError):
+                replace_once(value, "version", "updated")
+
+    def test_wrong_archive_rejected(self):
+        info = {"tag_name": "v1.001", "prerelease": False, "draft": False,
+                "assets": [{"name": "Seiji-1.001.zip", "digest": "sha256:bad",
+                            "browser_download_url": "https://github.com/metasta/seiji-fonts/releases/download/v1.001/Seiji-1.001.zip"}]}
+        with patch.object(releases, "get", side_effect=[json.dumps(info), b"wrong ZIP"]):
+            with self.assertRaisesRegex(ValueError, "digest"):
+                releases.release("seiji")
+
+    def test_ivs_is_checked_for_every_face(self):
+        page = '字形を指定できる1字<input value="芸&#xE0102;" readonly aria-label="VS付きの芸">'
+        def face(vs):
+            return {"variations": {ord("芸"): {vs: 1}}, "codepoints": list(map(ord, "弁当解余"))}
+        self.assertEqual(check_ivs(page, {"a": face(0xE0102)}), page)
+        with self.assertRaises(ValueError):
+            check_ivs(page, {"a": face(0xE0102), "b": face(0xE0100)})

@@ -1,0 +1,220 @@
+"""Update a font specimen from its latest stable release; leave publication to the editor."""
+import argparse
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path
+import re
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+from fontTools.ttLib import TTFont
+
+import releases
+from trial import coverage
+from webfonts import SpecimenText, SeijiText, chars_for, render
+
+SITE = Path(__file__).resolve().parents[2] / "back-in-type-continued"
+PAGES = {"asebi": "asebi-mincho/index.html", "seiji": "seiji/index.html"}
+FACES = {f"{style}-{weight}": f"{family}-{weight.title()}"
+         for style, family in (("serif", "SeijiMincho"), ("sans", "SeijiGothic"),
+                               ("rounded", "SeijiMaruGothic"))
+         for weight in ("regular", "bold")}
+
+
+def replace_once(text, pattern, new):
+    text, count = re.subn(pattern, lambda _: new, text)
+    if count != 1:
+        raise ValueError(f"Expected one match for {pattern}, got {count}")
+    return text
+
+
+class Site:
+    """Stage both updates in memory, including changes to the same HTML file."""
+    def __init__(self, root):
+        self.root = root
+        self.original = {}
+        self.pending = {}
+
+    def read(self, name):
+        if name in self.pending:
+            return self.pending[name]
+        if name not in self.original:
+            self.original[name] = (self.root / name).read_bytes()
+        return self.original[name]
+
+    def text(self, name):
+        return self.read(name).decode()
+
+    def put(self, name, data):
+        if name not in self.original:
+            self.original[name] = self.read(name) if (self.root / name).exists() else None
+        self.pending[name] = data.encode() if isinstance(data, str) else data
+
+    def refresh(self, name, pattern):
+        # Only this project's generated assets get new cache keys.
+        def key(m):
+            path = m[1].removeprefix("../assets/")
+            digest = sha256(self.read("assets/" + path)).hexdigest()
+            return m[1] + "?v=" + digest[:12]
+        text, count = re.subn(f'({pattern})'+r'\?v=[0-9a-f]{12}', key, self.text(name))
+        if not count:
+            raise ValueError(f"No generated assets in {name}")
+        self.put(name, text)
+
+    def finish(self, check):
+        changes = [n for n, data in self.pending.items() if self.original[n] != data]
+        for name in changes:
+            print("  " + name)
+        if not changes:
+            print("変更なし")
+            return
+        if check:
+            raise SystemExit("更新が必要です。ファイルは変更していません。")
+        for name, before in self.original.items():
+            path = self.root / name
+            if (path.read_bytes() if path.exists() else None) != before:
+                raise RuntimeError(f"File changed during preparation: {name}")
+        with TemporaryDirectory(dir=self.root) as tmp:
+            for name in changes:
+                file = Path(tmp) / name
+                file.parent.mkdir(parents=True, exist_ok=True)
+                file.write_bytes(self.pending[name])
+            written = []
+            try:
+                for name in changes:
+                    (Path(tmp) / name).replace(self.root / name)
+                    written.append(name)
+            except BaseException:
+                for name in reversed(written):
+                    if self.original[name] is None:
+                        (self.root / name).unlink()
+                    else:
+                        (self.root / name).write_bytes(self.original[name])
+                raise
+
+
+def inventory(archive, asebi):
+    raw = archive.read("収録漢字.txt").decode().strip()
+    if asebi:
+        return set(map(ord, raw)), set()
+
+    def points(text):
+        return {int(row.split("\t")[0].removeprefix("U+"), 16) for row in text.splitlines()}
+    return points(raw), points(archive.read("収録非漢字.txt").decode())
+
+
+def check_ivs(page, manifest):
+    listed = [(ord(c), int(v, 16)) for c, v in
+              re.findall(r'value="(.)&#x([A-Fa-f0-9]+);" readonly aria-label="VS付きの."', page)]
+    for data in manifest.values():
+        actual = {(base, vs) for base, selectors in data["variations"].items()
+                  for vs in selectors if 0xE0100 <= vs <= 0xE01EF}
+        if not listed or len(listed) != len(actual) or set(listed) != actual:
+            delta = [f"{chr(c)} U+{s:X}" for c, s in sorted(actual ^ set(listed))]
+            raise ValueError(f"VS付きの字の一覧を確認してください {delta}")
+        if not all(ord(c) in data["codepoints"] for c in "弁当解余"):
+            raise ValueError("機能の見本に欠字があります")
+    return replace_once(page, r'字形を指定できる[0-9]+字', f'字形を指定できる{len(listed)}字')
+
+
+def generate(site, archive, page, version, asebi):
+    license_file = "IPA_Font_License_Agreement_v1.0.txt" if asebi else "OFL.txt"
+    if archive.read(license_file) != site.read("assets/fonts/" + license_file):
+        raise ValueError(f"ライセンスの差分を確認してください {license_file}")
+    kanji, others = inventory(archive, asebi)
+    if not kanji or (not asebi and not others) or kanji & others:
+        raise ValueError("Invalid character lists")
+    samples = (SpecimenText if asebi else SeijiText)(page).text
+    manifest = {}
+    for key, stem in ({"asebi": "AsebiMincho2-Light"} if asebi else FACES).items():
+        data = archive.read(stem + ".otf")
+        with TTFont(BytesIO(data)) as font:
+            if (font["name"].getDebugName(5) != "Version " + version or
+                    font["name"].getDebugName(6) != stem or
+                    not (kanji | others) <= font.getBestCmap().keys()):
+                raise ValueError(f"Unexpected font or missing characters: {stem}")
+            manifest[key] = coverage(font, asebi=asebi)
+        filename = stem + ".woff2" if asebi else f"seiji-{key}-{version}.woff2"
+        site.put("assets/fonts/" + filename, render(data, filename))
+        for group, parts in samples.items():
+            if not asebi and not group.startswith(key + "-"):
+                continue
+            filename = f"asebi-{group}.woff2" if asebi else f"seiji-{group}-{version}.woff2"
+            site.put("assets/fonts/" + filename, render(data, filename, chars_for(parts)))
+
+    page = check_ivs(page, manifest)
+    if asebi:
+        page = replace_once(page, r'漢字[0-9,]+字', f'漢字{len(kanji):,}字')
+        js = "asebi-coverage.js"
+        source = f"from the distributed Asebi Mincho OTF (Version {version})"
+        name, obj = "Asebi", manifest["asebi"]
+    else:
+        page = replace_once(page, r'漢字は[0-9,]+字、かな・欧文・記号などは[0-9,]+字',
+                            f'漢字は{len(kanji):,}字、かな・欧文・記号などは{len(others):,}字')
+        js = f"seiji-coverage-{version}.js"
+        source = f"of the six Seiji {version} release fonts"
+        name, obj = "Seiji", manifest
+    site.put("assets/" + js, f"/* Character coverage and calt lookups {source}. */\n"
+             f"window.{name}FontCoverage = " + json.dumps(obj, separators=(",", ":")) + ";\n")
+    return page
+
+
+def build(site, project, local=None):
+    tag, url, data = releases.release(project, local)
+    repo = releases.REPOS[project]
+    name = PAGES[project]
+    page = site.text(name)
+    downloads = re.findall(f'https://github.com/metasta/{repo}/releases/download/([^/]+)/[^"]+', page)
+    if len(downloads) != 2 or len(set(downloads)) != 1 or not re.fullmatch(releases.TAG, downloads[0]):
+        raise ValueError("Expected two matching release links")
+    old, version = downloads[0][1:], tag[1:]
+    if tuple(map(int, version.split("."))) < tuple(map(int, old.split("."))):
+        raise ValueError("Refusing a downgrade")
+    page = page.replace(f"/{repo}/blob/v{old}/", f"/{repo}/blob/{tag}/")
+    page = re.sub(f'https://github.com/metasta/{repo}/releases/download/[^"]+', url, page)
+    releases.check_links(page, repo, tag)
+    asebi = project == "asebi"
+    with ZipFile(BytesIO(data)) as archive:
+        page = generate(site, archive, page, version, asebi)
+
+    if asebi:
+        page = replace_once(page, "馬酔木明朝 " + re.escape(old) + " のウェイト",
+                            f"馬酔木明朝 {version} のウェイト")
+        notice = "assets/fonts/asebi-webfonts.txt"
+        if site.text(notice).count(old) != 2:
+            raise ValueError("Check the Asebi provenance notice")
+        site.put(notice, site.text(notice).replace(old, version))
+        site.refresh("assets/asebi.css", r"fonts/asebi-(?:cover|reading)\.woff2")
+        site.put(name, page)
+        site.refresh(name, r"\.\./assets/(?:fonts/(?:asebi-cover|AsebiMincho2-Light)\.woff2|asebi\.css|asebi-coverage\.js)")
+    else:
+        page = replace_once(page, "正式版 " + re.escape(old), "正式版 " + version)
+        def update_paths(text):
+            return re.sub(r'(?<=-)' + re.escape(old) + r'(?=\.(?:woff2|js)\?)', version, text)
+        for css in ("assets/seiji-sample-fonts.css", "assets/seiji-setting-fonts.css"):
+            site.put(css, update_paths(site.text(css)))
+            site.refresh(css, r"fonts/seiji-[\w.-]+\.woff2")
+        site.put(name, update_paths(page))
+        site.refresh(name, r"\.\./assets/(?:fonts/seiji-[\w.-]+\.woff2|seiji-(?:sample|setting)-fonts\.css|seiji-coverage-[\d.]+\.js)")
+        other = PAGES["asebi"]
+        site.put(other, replace_once(site.text(other), r"/seiji-fonts/releases/tag/" + releases.TAG,
+                                     "/seiji-fonts/releases/tag/" + tag))
+
+
+def main(check=False):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("project", choices=["asebi", "seiji", "all"], nargs="?", default="all")
+    parser.add_argument("--zip", type=Path, help="use a local ZIP after checking its published digest")
+    parser.add_argument("--check", action="store_true", default=check, help="report changes without writing")
+    args = parser.parse_args()
+    if args.zip and args.project == "all":
+        parser.error("choose asebi or seiji with --zip")
+    site = Site(SITE)
+    for project in (PAGES if args.project == "all" else [args.project]):
+        build(site, project, args.zip)
+    site.finish(args.check)
+
+
+if __name__ == "__main__":
+    main()
