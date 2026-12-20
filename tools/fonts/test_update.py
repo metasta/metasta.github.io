@@ -47,3 +47,16 @@ class UpdateTests(unittest.TestCase):
         self.assertEqual(check_ivs(page, {"a": face(0xE0102)}), page)
         with self.assertRaises(ValueError):
             check_ivs(page, {"a": face(0xE0102), "b": face(0xE0100)})
+
+    def test_missing_or_stale_deployment_stops_update(self):
+        with patch.object(releases, "get", return_value='{"releases":{}}'):
+            with self.assertRaisesRegex(ValueError, "配信"):
+                releases.published_fonts("v1.001", b"zip", {})
+
+    def test_mismatched_remote_font_is_rejected(self):
+        receipt = {"archive_sha256": releases.sha256(b"zip").hexdigest(),
+                   "files": {"SeijiMincho-Regular-0000000000000000.woff2": "0" * 64}}
+        index = json.dumps({"releases": {"v1.001": receipt}})
+        with patch.object(releases, "get", side_effect=[index, b"different"]):
+            with self.assertRaisesRegex(ValueError, "digest"):
+                releases.published_fonts("v1.001", b"zip", {"serif-regular": "SeijiMincho-Regular"})

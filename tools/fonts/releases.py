@@ -45,3 +45,21 @@ def check_links(page, repo, tag):
         if not path.startswith(tag + "/") or ".." in path:
             raise ValueError(f"Unexpected document link: {path}")
         get(f"https://raw.githubusercontent.com/metasta/{repo}/{path}")
+
+
+def published_fonts(tag, archive, faces):
+    """Select full faces only. Never mix the new glyph IDs with older fonts."""
+    index = json.loads(get(f"{WEB}/latest.json"))
+    receipt = index["releases"].get(tag)
+    if not receipt or receipt["archive_sha256"] != sha256(archive).hexdigest():
+        raise ValueError(f"青磁 {tag} のWebフォント配信完了後に再実行してください")
+    result = {}
+    for key, stem in faces.items():
+        name, = [n for n in receipt["files"] if re.fullmatch(stem + r"-[a-f0-9]{16}\.woff2", n)]
+        url = f"{WEB}/releases/{tag}/{name}"
+        data = get(url)
+        digest = sha256(data).hexdigest()
+        if receipt["files"][name] != digest or name != f"{stem}-{digest[:16]}.woff2":
+            raise ValueError(f"Published WOFF2 digest mismatch: {name}")
+        result[key] = (url, data)
+    return result

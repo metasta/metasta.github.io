@@ -12,7 +12,7 @@ from fontTools.ttLib import TTFont
 
 import releases
 from trial import coverage
-from webfonts import SpecimenText, SeijiText, chars_for, render
+from webfonts import SpecimenText, SeijiText, chars_for, render, verify_full
 
 SITE = Path(__file__).resolve().parents[2] / "back-in-type-continued"
 PAGES = {"asebi": "asebi-mincho/index.html", "seiji": "seiji/index.html"}
@@ -118,7 +118,7 @@ def check_ivs(page, manifest):
     return replace_once(page, r'字形を指定できる[0-9]+字', f'字形を指定できる{len(listed)}字')
 
 
-def generate(site, archive, page, version, asebi):
+def generate(site, archive, page, version, asebi, published):
     license_file = "IPA_Font_License_Agreement_v1.0.txt" if asebi else "OFL.txt"
     if archive.read(license_file) != site.read("assets/fonts/" + license_file):
         raise ValueError(f"ライセンスの差分を確認してください {license_file}")
@@ -135,8 +135,12 @@ def generate(site, archive, page, version, asebi):
                     not (kanji | others) <= font.getBestCmap().keys()):
                 raise ValueError(f"Unexpected font or missing characters: {stem}")
             manifest[key] = coverage(font, asebi=asebi)
-        filename = stem + ".woff2" if asebi else f"seiji-{key}-{version}.woff2"
-        site.put("assets/fonts/" + filename, render(data, filename))
+        if asebi:
+            filename = stem + ".woff2"
+            site.put("assets/fonts/" + filename, render(data, filename))
+        else:
+            with TTFont(BytesIO(data)) as source, TTFont(BytesIO(published[key][1])) as web:
+                verify_full(source, web)
         for group, parts in samples.items():
             if not asebi and not group.startswith(key + "-"):
                 continue
@@ -150,8 +154,8 @@ def generate(site, archive, page, version, asebi):
         source = f"from the distributed Asebi Mincho OTF (Version {version})"
         name, obj = "Asebi", manifest["asebi"]
     else:
-        page = replace_once(page, r'漢字は[0-9,]+字、かな・欧文・記号などは[0-9,]+字',
-                            f'漢字は{len(kanji):,}字、かな・欧文・記号などは{len(others):,}字')
+        page = replace_once(page, r'漢字[0-9,]+字と、かな・欧文・記号など[0-9,]+字',
+                            f'漢字{len(kanji):,}字と、かな・欧文・記号など{len(others):,}字')
         js = f"seiji-coverage-{version}.js"
         source = f"of the six Seiji {version} release fonts"
         name, obj = "Seiji", manifest
@@ -175,8 +179,9 @@ def build(site, project, local=None):
     page = re.sub(f'https://github.com/metasta/{repo}/releases/download/[^"]+', url, page)
     releases.check_links(page, repo, tag)
     asebi = project == "asebi"
+    published = {} if asebi else releases.published_fonts(tag, data, FACES)
     with ZipFile(BytesIO(data)) as archive:
-        page = generate(site, archive, page, version, asebi)
+        page = generate(site, archive, page, version, asebi, published)
 
     if asebi:
         page = replace_once(page, "馬酔木明朝 " + re.escape(old) + " のウェイト",
@@ -189,9 +194,23 @@ def build(site, project, local=None):
         site.put(name, page)
         site.refresh(name, r"\.\./assets/(?:fonts/(?:asebi-cover|AsebiMincho2-Light)\.woff2|asebi\.css|asebi-coverage\.js)")
     else:
-        page = replace_once(page, "正式版 " + re.escape(old), "正式版 " + version)
+        page = replace_once(page, "青磁 " + re.escape(old) + " は、どの書体・太さでも", f"青磁 {version} は、どの書体・太さでも")
+        css = "assets/nagame.css"
+        nagame = site.text(css)
+        for key, stem in FACES.items():
+            pattern = (re.escape(releases.WEB) + r"/releases/" + releases.TAG
+                       + "/" + stem + r"-[a-f0-9]{16}\.woff2")
+            url = published[key][0]
+            page = replace_once(page, pattern, url)
+            if key in ("serif-regular", "serif-bold", "sans-regular"):
+                nagame = replace_once(nagame, pattern, url)
+        site.put(css, nagame)
+        for html in ("nagame/index.html", "nagame/guide.html"):
+            site.refresh(html, r"\.\./assets/nagame\.css")
+
         def update_paths(text):
-            return re.sub(r'(?<=-)' + re.escape(old) + r'(?=\.(?:woff2|js)\?)', version, text)
+            return re.sub(r'(seiji-[a-z-]+-)' + re.escape(old) + r'(?=\.(?:woff2|js)\?)',
+                          lambda match: match[1] + version, text)
         for css in ("assets/seiji-sample-fonts.css", "assets/seiji-setting-fonts.css"):
             site.put(css, update_paths(site.text(css)))
             site.refresh(css, r"fonts/seiji-[\w.-]+\.woff2")
