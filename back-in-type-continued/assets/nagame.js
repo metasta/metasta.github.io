@@ -148,6 +148,23 @@
     layout();
   }
   panel.open = matchMedia('(min-width: 761px) and (min-height: 680px)').matches;
+  // Keep the reading and keyboard order in sync with the visible layout.
+  const narrow = matchMedia('(max-width: 760px)');
+  const intro = document.querySelector('.reading-intro');
+  const tools = document.querySelector('.reading-tools');
+  const excerpt = document.getElementById('washi-start');
+  function arrangeReading() {
+    tools.hidden = !narrow.matches;
+    if (narrow.matches) {
+      tools.prepend(panel);
+      excerpt.after(intro);
+    } else if (panel.parentElement !== intro) {
+      intro.append(panel);
+      excerpt.before(intro);
+    }
+  }
+  arrangeReading();
+  narrow.addEventListener('change', arrangeReading);
   panel.hidden = false;
   panel.addEventListener('change', () => { finish(); update(); });
   panel.querySelector('.reset').addEventListener('click', () => {

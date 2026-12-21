@@ -161,9 +161,25 @@
 }
 @media(max-width:760px){
   .nagame-spread{grid-template-columns:minmax(0,1fr);gap:2.35rem}
-  .nagame-reading{padding-block-start:2rem}
+  .nagame-reading{padding-block-start:12px;row-gap:clamp(23px,3.8svh,34px)}
+  .reading-tools:not([hidden]){
+    display:grid;grid-template-columns:1fr auto;align-items:start;
+    font-size:.875rem;container-type:inline-size;
+  }
+  .reading-tools .trial{grid-area:1/1/2/-1;margin:0;padding:0;border:0;font-size:inherit}
+  .reading-tools summary{width:max-content;max-width:100%;font-weight:500;line-height:44px}
+  .reading-tools .settings{margin-top:14px}
+  .reading-tools>a{
+    grid-area:1/2;justify-self:end;position:relative;display:flex;align-items:center;
+    min-height:44px;color:var(--product-accent);text-decoration:none;
+  }
+  .reading-tools>a span{margin-left:.4em}
+  @container(max-width:17em){
+    .reading-tools>a{grid-area:2/1/3/-1;justify-self:start}
+  }
+  .reading-intro{padding-block-start:1.25rem}
+  #nagame-title{scroll-margin-block-start:2.3rem}
   .reading-intro .lead{margin-block:1rem}
-  .trial{margin-top:1.2rem;padding-top:6px}
   .settings select{font-size:1rem}
   /* Keep about ten lines per band on common phone widths. The setting
      for characters per line stays in em and still tracks the type size. */
@@ -186,6 +202,10 @@
   .examples figcaption{font-size:.75rem}
   .examples figcaption :is(cite,a){text-wrap:balance}
   .settings select{font-size:.875rem}
+}
+
+@media(max-width:20em){
+  .reading-tools:not([hidden]){font-size:.8125rem}
 }
 
 /* Keep the original columns intact for selection, copying and reading aloud. */
