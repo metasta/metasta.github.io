@@ -34,6 +34,7 @@
       space.style.removeProperty('mask-size');
     }
     root.classList.remove('opening');
+    text.removeAttribute('data-revealing');
   }
 
   // Mask the whole reading area, including the columns overflowing #washi.
@@ -179,6 +180,7 @@
   document.fonts?.addEventListener('loadingdone', layout);
   window.addEventListener('pageshow', e => { if (e.persisted) update(); });
   if (root.classList.contains('opening')) {
+    text.setAttribute('data-revealing', '');
     window.addEventListener('pagehide', finish, {once:true});
     reduced.addEventListener('change',finish,{once:true});
     document.addEventListener('visibilitychange',finish,{once:true});

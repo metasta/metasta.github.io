@@ -39,8 +39,8 @@
     const sans = face("Nagame Gothic");
     watch(".examples", regular);
     watch(".night-example", regular, face("Nagame Mincho", 700));
-    watch(".nagame-excerpt", regular, sans);
-    new MutationObserver(update).observe(washi, {attributes: true, attributeFilter: ["data-face"]});
+    watch(".trial", regular, sans);
+    new MutationObserver(update).observe(washi, {attributes: true, attributeFilter: ["data-face", "data-revealing"]});
   }
 
   // Resolve the release-specific URL from the deployed stylesheet, not a second manifest.
@@ -96,7 +96,8 @@
     const container = group.container;
     if (container.matches(".font-trial-example")) container.before(box);
     else if (container.matches(".font-features, #technical .font-intro-lead")) container.querySelector("h2").after(box);
-    else if (container.matches(".examples")) container.append(box);
+    else if (container.matches(".examples, .trial")) container.append(box);
+    else if (container.matches(".night-example")) container.querySelector("figcaption").append(box);
     else container.prepend(box);
     return {box, button, message};
   }
@@ -108,12 +109,14 @@
     const timer = setTimeout(() => {
       errors.set(key, null);
       update();
-    }, 80);
+    }, washi ? 500 : 80);
     errors.set(key, timer);
   }
 
   const priority = {unloaded: 0, error: 1, loading: 2, loaded: 3};
   function update() {
+    // Keep the reading area and settings still until the last column appears.
+    if (washi?.hasAttribute("data-revealing")) return;
     // The original and a working replacement can coexist in either order.
     const current = new Map();
     for (const font of document.fonts) {
@@ -133,6 +136,11 @@
       if (!font) continue;
       if (font.status === "loading" && !observed.has(font)) {
         observed.add(font);
+        if (washi) {
+          // A slow connection alone does not indicate a failed font.
+          font.loaded.then(update, update);
+          continue;
+        }
         const timer = setTimeout(() => {
           if (font.status === "loading") {
             delayed.add(font);
@@ -146,7 +154,8 @@
     for (const group of groups) {
       const container = group.container;
       let fonts = group.fonts;
-      if (container.id === "washi-start") {
+      const settings = container.matches(".trial");
+      if (settings) {
         const choice = washi.dataset.face;
         fonts = choice === "seiji-gothic" ? [fonts[1]] : choice === "seiji" ? [fonts[0]] : [];
       }
@@ -161,7 +170,9 @@
       group.failed = affected.filter(f => f.status === "error");
       const busy = fonts.some(key => pending.has(key));
       if (!visible) {
-        if (document.activeElement === button) {
+        if (document.activeElement === button && settings) {
+          document.getElementById("face").focus({preventScroll: true});
+        } else if (document.activeElement === button) {
           container.tabIndex = -1;
           container.focus({preventScroll: true});
           container.addEventListener("blur", () => container.removeAttribute("tabindex"), {once: true});
@@ -179,7 +190,17 @@
       if (!visible) continue;
       const text = busy ? "書体を再読み込み中です。" : group.failed.length ?
         "見本の書体を読み込めませんでした。" : "見本の書体を読み込み中です。";
-      const note = container.matches(".seiji-forms") ? text : text + "\n代替書体での表示です。";
+      let note = text;
+      if (washi) {
+        if (!busy) note = "端末の書体で表示中です。";
+        if (settings) {
+          const name = document.getElementById("face").selectedOptions[0].textContent;
+          const label = name + "を再読み込み";
+          if (button.textContent !== label) button.textContent = label;
+        }
+      } else if (!container.matches(".seiji-forms")) {
+        note += "\n代替書体での表示です。";
+      }
       if (message.textContent !== note) message.textContent = note;
       button.hidden = !group.failed.length;
       button.setAttribute("aria-disabled", String(busy));

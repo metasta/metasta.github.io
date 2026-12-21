@@ -46,6 +46,18 @@
 .trial{border-top:1px solid var(--line);margin-top:2rem;padding-top:12px;font-size:.875rem}
 .trial summary,.installation summary{cursor:pointer;color:var(--product-accent);font-weight:550;line-height:2.6}
 .trial summary::marker{font-size:.82em}
+.trial .reading-fallback{display:none}
+.trial[data-specimen-unavailable]:not([open]) .reading-invite{display:none}
+.trial[data-specimen-unavailable]:not([open]) .reading-fallback{
+  display:inline;margin-inline-start:.6em;font-size:.85em;font-weight:400;color:var(--subtle);
+}
+.nagame-page .specimen-notice{
+  margin:8px 0 0;padding:0;border:0;
+  font-size:.8125rem;color:var(--subtle);line-height:1.7;
+  column-gap:1em;row-gap:0;
+}
+.nagame-page .specimen-notice span{flex-basis:auto;text-wrap:balance}
+.nagame-page .specimen-notice button{max-inline-size:100%;text-wrap:balance}
 .settings{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(5.4rem,30%);gap:10px 16px;align-items:center}
 .settings label{display:grid;gap:3px;font-size:.8125rem;color:var(--subtle)}
 .settings .font-choice{display:flex;flex-wrap:wrap;gap:3px 1em;font-size:.8125rem}
