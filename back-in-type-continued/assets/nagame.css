@@ -185,7 +185,7 @@
      for characters per line stays in em and still tracks the type size. */
   .nagame-excerpt blockquote{font-size:clamp(1rem,calc((100vw - 44px) / 20),1.2rem)}
   .reading-space.vertical blockquote{column-gap:2.5rem}
-  .nagame-guide{font-size:15px}
+  .nagame-guide{font-size:.9375rem}
   .nagame-guide th{width:34%}
   .nagame-guide #review :is(th,td){display:block;width:100%}
   .nagame-guide #review th{border:0;padding-bottom:0}
@@ -213,7 +213,7 @@
 @media(prefers-reduced-motion:no-preference){
   .opening .reading-space{opacity:0}
 }
-.night-example{width:min(100%,21rem);justify-self:center}
+.night-example{container-type:inline-size;width:min(100%,21rem);justify-self:center}
 .night-page{
   position:relative;display:grid;place-items:center;
   aspect-ratio:9/16;border-radius:1rem;padding:3.5rem 0;
@@ -223,7 +223,7 @@
 .night-page[data-mode="dark"]{color:#d8dbd5;background:#1d211f}
 .night-page blockquote{
   display:flex;flex-direction:column;gap:.75em;writing-mode:vertical-rl;
-  font-size:min(.98rem,calc((100vw - 72px)/19.2));line-height:1.8;white-space:nowrap;
+  font-size:min(.98rem,calc((100vw - 72px)/19.2),calc((100cqw - 24px)/19.2));line-height:1.8;white-space:nowrap;
 }
 .night-page strong{font-size:1.2em;font-weight:700;font-synthesis:none;letter-spacing:.08em}
 .night-page rt{font-size:.5em}
@@ -245,4 +245,24 @@
 @media print{
   .uncover,.trial,.night-toggle{display:none!important}
   .opening #washi{opacity:1}
+}
+
+.trial{container:reading-options / inline-size}
+@container reading-options (max-width:15.5rem){
+  .settings{grid-template-columns:minmax(0,1fr)}
+  .settings select{height:auto;min-height:44px;padding-block:.3em;font-size:min(1rem,10cqi)}
+  .settings .reset{justify-self:start}
+}
+.nagame-page .font-intro-lead{container-type:inline-size}
+.nagame-page .examples figure{grid-template-columns:minmax(0,1fr)}
+.nagame-page .examples figcaption,.night-example figcaption,.nagame-guide #formats td{text-spacing-trim:space-all}
+.nagame-guide{container:guide / inline-size}
+@container guide (max-width:17rem){
+  .nagame-guide :is(th,td){display:block;width:100%}
+  .nagame-guide th{border:0;padding-bottom:0}
+  .nagame-guide td{padding-top:.2em}
+  .nagame-guide code{overflow-wrap:anywhere}
+}
+@container (max-width:10rem){
+  .nagame-page .font-intro-lead .keep{white-space:normal}
 }
