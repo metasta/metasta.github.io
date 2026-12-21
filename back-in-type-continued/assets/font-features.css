@@ -18,6 +18,16 @@
   gap: clamp(40px, 8vw, 88px);
   margin-block-start: clamp(32px, 5vw, 58px);
 }
+.font-feature-spread .pair-intro {display: flow-root}
+.font-feature-spread .pair-intro p, .font-features .more-lead {margin-block-start: .8em}
+
+/* Align the two tables even when the introductory paragraphs wrap differently. */
+@media (min-width: 761px) {
+  @supports (grid-template-rows: subgrid) {
+    .font-feature-spread {row-gap: 0}
+    .font-feature-spread > section {display: grid; grid-template-rows: subgrid; grid-row: span 3}
+  }
+}
 .font-feature-spread h3 {font-size: 1.125rem; font-weight: 650}
 .font-feature-note {margin-block-start: 12px; color: var(--subtle); font-size: .875rem; line-height: 1.85}
 
@@ -40,8 +50,10 @@
 .font-feature-end {white-space: nowrap}
 
 .font-trial-example > span {display: inline-block; max-inline-size: 100%}
-.font-trial-example code {
-  font-size: 1rem;
+.font-features .font-feature-glyph {margin-inline: .2em}
+.font-features .example-input {font-size: inherit; white-space: nowrap}
+.font-trial-example code {font-size: 1rem}
+.font-trial-example code, .font-features .example-input {
   color: inherit;
   background: color-mix(in srgb, var(--ink) 6%, var(--paper));
   margin-inline: .2em;

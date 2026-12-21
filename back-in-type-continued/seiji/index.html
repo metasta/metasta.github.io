@@ -15,11 +15,11 @@
 <link rel="stylesheet" href="../assets/family.css?v=c33b2bcf1965">
 <link rel="stylesheet" href="../assets/select-controls.css?v=efd12e32f105">
 <link rel="stylesheet" href="../assets/font-intro.css?v=31265f9536e5">
-<link rel="stylesheet" href="../assets/seiji-sample-fonts.css?v=ad282b61adc7">
+<link rel="stylesheet" href="../assets/seiji-sample-fonts.css?v=e37c63814516">
 <link rel="stylesheet" href="../assets/seiji.css?v=cbe525e04154">
 <link rel="stylesheet" href="../assets/seiji-setting-fonts.css?v=6b1fb2c9d3a3">
 <link rel="stylesheet" href="../assets/seiji-intro.css?v=a39633130197">
-<link rel="stylesheet" href="../assets/font-features.css?v=b20dbf20ddf0">
+<link rel="stylesheet" href="../assets/font-features.css?v=ae8bcfbf169e">
 <link rel="stylesheet" href="../assets/seiji-trial.css?v=29ee90e36e2c">
 <script src="../assets/family.js?v=e7c3f398f0fb" defer></script>
 <script src="../assets/seiji-trial.js?v=a014aa0a451e" defer></script>
@@ -239,60 +239,73 @@
 
  <section class="seiji-section font-intro-section font-features" id="context" aria-labelledby="context-title">
   <h2 id="context-title">機能</h2>
-  <p>ふだんの文章を正字で表示するとき、同じ漢字でも意味によって必要な形が<span class="font-feature-end">異なることがあります。</span>字形を指定する機能と、語に応じて自動で選ぶ機能を<span class="font-feature-end">用意しました。</span></p>
+  <p>ふだんの文章を正字で組むとき、一つの漢字に複数の正字が対応することがあります。あまりを表す<samp class="seiji-mincho font-feature-glyph" role="img" aria-label="餘">余</samp>と、自分を指す<samp class="seiji-mincho font-feature-glyph" role="img" aria-label="余">余&#xE0100;</samp>は、今の表記ではどちらも「余」です。<code class="example-input">余</code>の一字だけでは、どちらの意味か<span class="font-feature-end">分かりません。</span></p>
+  <p class="more-lead">青磁には、正字の書き分けを助ける二つの機能があります。書き手が一字ごとに字形を指定する「字形指定」と、入力した文字の並びに応じて字形が自動で決まる<span class="font-feature-end">「字形自動切替」です。</span></p>
   <div class="font-feature-spread">
    <section aria-labelledby="seiji-ivs-title">
     <h3 id="seiji-ivs-title">字形指定</h3>
-    <table class="font-feature-pair" aria-labelledby="seiji-ivs-title">
-     <thead><tr><th scope="col">入力</th><td aria-hidden="true"></td><th scope="col">表示</th></tr></thead>
-     <tbody>
-      <tr><td><kbd>余</kbd></td><td aria-hidden="true">→</td><td><samp class="seiji-mincho font-feature-result" role="img" aria-label="餘">余</samp></td></tr>
-      <tr><td><kbd class="font-feature-ivs"><mark>余&#xE0100;</mark><small>VS付き</small></kbd></td><td aria-hidden="true">→</td><td><samp class="seiji-mincho font-feature-result" role="img" aria-label="余">余&#xE0100;</samp></td></tr>
-     </tbody>
-    </table>
-    <p>「<kbd class="seiji-feature-input">余</kbd>」は通常、あまりを表す<samp class="seiji-mincho font-feature-glyph" role="img" aria-label="餘">余</samp>の形です。自分を指す<samp class="seiji-mincho font-feature-glyph" role="img" aria-label="余">余&#xE0100;</samp>を表示するには、一覧からVS付きの「<kbd class="seiji-feature-input">余</kbd>」をコピーして<span class="font-feature-end">貼り付けます。</span></p>
-    <details class="font-ivs-copy">
- <summary>VS付きの字をコピー</summary>
- <p>青磁で字形を指定できる17字の一覧です。</p>
- <ul class="font-ivs-list" role="list">
- <li><input type="text" value="台&#xE0100;" readonly aria-label="VS付きの台"></li>
- <li><input type="text" value="弁&#xE0100;" readonly aria-label="VS付きの弁"></li>
- <li><input type="text" value="予&#xE0100;" readonly aria-label="VS付きの予"></li>
- <li><input type="text" value="余&#xE0100;" readonly aria-label="VS付きの余"></li>
- <li><input type="text" value="灯&#xE0100;" readonly aria-label="VS付きの灯"></li>
- <li><input type="text" value="叱&#xE0100;" readonly aria-label="VS付きの叱"></li>
- <li><input type="text" value="芸&#xE0102;" readonly aria-label="VS付きの芸"></li>
- <li><input type="text" value="欠&#xE0100;" readonly aria-label="VS付きの欠"></li>
- <li><input type="text" value="体&#xE0100;" readonly aria-label="VS付きの体"></li>
- <li><input type="text" value="担&#xE0100;" readonly aria-label="VS付きの担"></li>
- <li><input type="text" value="浜&#xE0100;" readonly aria-label="VS付きの浜"></li>
- <li><input type="text" value="糸&#xE0100;" readonly aria-label="VS付きの糸"></li>
- <li><input type="text" value="缶&#xE0100;" readonly aria-label="VS付きの缶"></li>
- <li><input type="text" value="胆&#xE0100;" readonly aria-label="VS付きの胆"></li>
- <li><input type="text" value="虫&#xE0100;" readonly aria-label="VS付きの虫"></li>
- <li><input type="text" value="蚕&#xE0100;" readonly aria-label="VS付きの蚕"></li>
- <li><input type="text" value="証&#xE0100;" readonly aria-label="VS付きの証"></li>
- </ul>
- <p class="font-ivs-status" role="status" hidden></p>
- <p>何度も入力する字は、日本語入力のユーザー辞書に、ふだんの変換と区別できる読みで登録しておくと便利です。英字を含む読みを登録できる場合は、コピーしたVS付きの「余」を「よｖ」（ｖは全角）などで登録すると、その読みの変換候補に出ます。</p>
-</details>
-
-    <p class="font-feature-note">VS（異体字セレクタ）は、漢字の直後に付けて字形を指定する、目に見えない文字です。<span class="font-feature-end">異体字シークエンス（IVS）</span>に対応する環境で<span class="font-feature-end">動作します。</span></p>
+    <div class="pair-intro">
+     <p><code class="example-input">余</code>と入力すると、通常は<samp class="seiji-mincho font-feature-glyph" role="img" aria-label="餘">余</samp>と表示されます。「余分」や「余韻」の「余」はこの形です。</p>
+     <p>一人称の<samp class="seiji-mincho font-feature-glyph" role="img" aria-label="余">余&#xE0100;</samp>を表示するには、<code class="example-input">余</code>の直後に、字形を指定するための目に見えない文字を付けます。この文字を<span class="font-feature-end">異体字セレクタ（VS）</span>と<span class="font-feature-end">呼びます。</span></p>
+    </div>
+    <div class="pair-details">
+     <table class="font-feature-pair" aria-labelledby="seiji-ivs-title">
+      <thead><tr><th scope="col">入力</th><td aria-hidden="true"></td><th scope="col">表示</th></tr></thead>
+      <tbody>
+       <tr><td><kbd>余</kbd></td><td aria-hidden="true">→</td><td><samp class="seiji-mincho font-feature-result" role="img" aria-label="餘">余</samp></td></tr>
+       <tr><td><kbd class="font-feature-ivs"><mark>余&#xE0100;</mark><small>VS付き</small></kbd></td><td aria-hidden="true">→</td><td><samp class="seiji-mincho font-feature-result" role="img" aria-label="余">余&#xE0100;</samp></td></tr>
+      </tbody>
+     </table>
+     <p>下の一覧からVS付きの<code class="example-input">余&#xE0100;</code>をコピーして、文中に貼り付けてください。漢字と異体字セレクタを一度に<span class="font-feature-end">入力できます。</span></p>
+     <details class="font-ivs-copy">
+      <summary>VS付きの字をコピー</summary>
+      <p>青磁で字形を指定できる17字の一覧です。</p>
+      <ul class="font-ivs-list" role="list">
+       <li><input type="text" value="台&#xE0100;" readonly aria-label="VS付きの台"></li>
+       <li><input type="text" value="弁&#xE0100;" readonly aria-label="VS付きの弁"></li>
+       <li><input type="text" value="予&#xE0100;" readonly aria-label="VS付きの予"></li>
+       <li><input type="text" value="余&#xE0100;" readonly aria-label="VS付きの余"></li>
+       <li><input type="text" value="灯&#xE0100;" readonly aria-label="VS付きの灯"></li>
+       <li><input type="text" value="叱&#xE0100;" readonly aria-label="VS付きの叱"></li>
+       <li><input type="text" value="芸&#xE0102;" readonly aria-label="VS付きの芸"></li>
+       <li><input type="text" value="欠&#xE0100;" readonly aria-label="VS付きの欠"></li>
+       <li><input type="text" value="体&#xE0100;" readonly aria-label="VS付きの体"></li>
+       <li><input type="text" value="担&#xE0100;" readonly aria-label="VS付きの担"></li>
+       <li><input type="text" value="浜&#xE0100;" readonly aria-label="VS付きの浜"></li>
+       <li><input type="text" value="糸&#xE0100;" readonly aria-label="VS付きの糸"></li>
+       <li><input type="text" value="缶&#xE0100;" readonly aria-label="VS付きの缶"></li>
+       <li><input type="text" value="胆&#xE0100;" readonly aria-label="VS付きの胆"></li>
+       <li><input type="text" value="虫&#xE0100;" readonly aria-label="VS付きの虫"></li>
+       <li><input type="text" value="蚕&#xE0100;" readonly aria-label="VS付きの蚕"></li>
+       <li><input type="text" value="証&#xE0100;" readonly aria-label="VS付きの証"></li>
+      </ul>
+      <p class="font-ivs-status" role="status" hidden></p>
+      <p>コピーした字は、このページの<a href="#faces">試し書き</a>で表示を確認できます。</p>
+      <p>何度も入力する字は、日本語入力のユーザー辞書に、ふだんの変換と区別できる読みで登録しておくと便利です。英字を含む読みを登録できる場合は、コピーしたVS付きの<code class="example-input">余&#xE0100;</code>を<code class="example-input">よｖ</code>（ｖは全角）で登録すると、<code class="example-input">よｖ</code>の変換候補に出ます。</p>
+     </details>
+     <p class="font-feature-note"><span class="font-feature-end">異体字シーケンス（IVS）</span>に対応する環境で<span class="font-feature-end">動作します。</span></p>
+    </div>
    </section>
    <section aria-labelledby="seiji-calt-title">
     <h3 id="seiji-calt-title">字形自動切替</h3>
-    <table class="font-feature-pair" aria-labelledby="seiji-calt-title">
-     <thead><tr><th scope="col">入力</th><td aria-hidden="true"></td><th scope="col">表示</th></tr></thead>
-     <tbody>
-      <tr><td><kbd>弁論</kbd></td><td aria-hidden="true">→</td><td><samp class="seiji-mincho font-feature-result" role="img" aria-label="辯論">弁論</samp></td></tr>
-      <tr><td><kbd class="font-feature-context"><span><mark>弁</mark>別</span><small>登録語</small></kbd></td><td aria-hidden="true">→</td><td><samp class="seiji-mincho font-feature-result" role="img" aria-label="辨別">弁別</samp></td></tr>
-      <tr><td><kbd class="font-feature-context"><span>花<mark>弁</mark></span><small>登録語</small></kbd></td><td aria-hidden="true">→</td><td><samp class="seiji-mincho font-feature-result" role="img" aria-label="花瓣">花弁</samp></td></tr>
-     </tbody>
-    </table>
-    <p>「<kbd class="seiji-feature-input">弁</kbd>」は通常、<samp class="seiji-mincho font-feature-glyph" role="img" aria-label="辯">弁</samp>の形です。フォント内の辞書にある語では、<span class="font-feature-end">前後の文字</span>に応じて字形が<span class="font-feature-end">決まります。</span></p>
-    <p class="font-feature-note"><a href="#tsukimiso">「富嶽百景」の組見本で「<kbd class="seiji-feature-input">花弁</kbd>」を見る</a></p>
-    <p class="font-feature-note">OpenTypeの <code>calt</code> が有効な環境で動作します。語の途中に改行が入ると、切替が働かないことがあります。確実に<samp class="seiji-mincho font-feature-glyph" role="img" aria-label="花瓣">花弁</samp>と表示したい箇所では、<span class="font-feature-end">「<kbd class="seiji-feature-input">花瓣</kbd>」と入力します。</span></p>
-    <p class="font-feature-note"><a href="https://github.com/metasta/seiji-fonts/blob/v1.001/docs/context-dictionary.md">登録語の一覧</a></p>
+    <div class="pair-intro">
+     <p>「弁論」「弁別」「花弁」の「弁」は、正字ではそれぞれ別の字で<span class="font-feature-end">書きます。</span></p>
+     <p>青磁には、「弁別」や「花弁」などの語をあらかじめ登録しました。文中に登録語と同じ文字の並びがあると、「弁」の字形を指定しなくても、語に応じた正字で<span class="font-feature-end">表示されます。</span></p>
+    </div>
+    <div class="pair-details">
+     <table class="font-feature-pair" aria-labelledby="seiji-calt-title">
+      <thead><tr><th scope="col">入力</th><td aria-hidden="true"></td><th scope="col">表示</th></tr></thead>
+      <tbody>
+       <tr><td><kbd>弁論</kbd></td><td aria-hidden="true">→</td><td><samp class="seiji-mincho font-feature-result" role="img" aria-label="辯論">弁論</samp></td></tr>
+       <tr><td><kbd class="font-feature-context"><span><mark>弁</mark>別</span><small>登録語</small></kbd></td><td aria-hidden="true">→</td><td><samp class="seiji-mincho font-feature-result" role="img" aria-label="辨別">弁別</samp></td></tr>
+       <tr><td><kbd class="font-feature-context"><span>花<mark>弁</mark></span><small>登録語</small></kbd></td><td aria-hidden="true">→</td><td><samp class="seiji-mincho font-feature-result" role="img" aria-label="花瓣">花弁</samp></td></tr>
+      </tbody>
+     </table>
+     <p><code class="example-input">弁</code>の通常の字形は<samp class="seiji-mincho font-feature-glyph" role="img" aria-label="辯">弁</samp>です。「弁論」ではこの形のままですが、登録語の「弁別」「花弁」では、それぞれ<span class="font-feature-end"><samp class="seiji-mincho font-feature-glyph" role="img" aria-label="辨">辨</samp>、<samp class="seiji-mincho font-feature-glyph" role="img" aria-label="瓣">瓣</samp>の形になります。</span></p>
+     <p class="font-feature-note"><a href="#tsukimiso">「富嶽百景」の組見本で「<kbd class="seiji-feature-input">花弁</kbd>」を見る</a></p>
+     <p class="font-feature-note">OpenTypeの <code>calt</code> が有効な環境で動作します。語の途中で行が分かれると、自動切替が働かないことがあります。確実に<samp class="seiji-mincho font-feature-glyph" role="img" aria-label="花瓣">花弁</samp>と表示するには、<span class="font-feature-end"><code class="example-input">花瓣</code>と入力します。</span></p>
+     <p class="font-feature-note"><a href="https://github.com/metasta/seiji-fonts/blob/v1.001/docs/context-dictionary.md">登録語の一覧</a>　<a href="https://github.com/metasta/seiji-fonts/blob/v1.001/docs/contextual-forms.md#辞書にある語が見本と異なるとき">自動切替が働かないとき</a></p>
+    </div>
    </section>
   </div>
  </section>
