@@ -1,5 +1,6 @@
 """Update a font specimen from its latest stable release; leave publication to the editor."""
 import argparse
+from base64 import b64encode
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -130,6 +131,22 @@ def seiji_tables(manifest):
     return lists, faces
 
 
+def embed_cover(page, filename, data, family, weight):
+    """Generate one face with a network fallback, never two competing faces."""
+    digest = sha256(data).hexdigest()[:12]
+    encoded = b64encode(data).decode("ascii")
+    style = f'''<style id="cover-font">
+@font-face {{
+  font-family: "{family}";
+  font-weight: {weight};
+  font-display: block;
+  src: url("data:font/woff2;base64,{encoded}") format("woff2"),
+       url("../assets/fonts/{filename}?v={digest}") format("woff2");
+}}
+</style>'''
+    return replace_once(page, r'(?s)<style id="cover-font">.*?</style>', style)
+
+
 def generate(site, archive, page, version, asebi, published):
     license_file = "IPA_Font_License_Agreement_v1.0.txt" if asebi else "OFL.txt"
     if archive.read(license_file) != site.read("assets/fonts/" + license_file):
@@ -164,7 +181,12 @@ def generate(site, archive, page, version, asebi, published):
             if not asebi and not group.startswith(key + "-"):
                 continue
             filename = f"asebi-{group}.woff2" if asebi else f"seiji-{group}-{version}.woff2"
-            site.put("assets/fonts/" + filename, render(data, filename, chars_for(parts)))
+            subset = render(data, filename, chars_for(parts))
+            site.put("assets/fonts/" + filename, subset)
+            if group == "cover":
+                page = embed_cover(page, filename, subset, "Asebi Cover", 300)
+            elif group == "rounded-regular-sample":
+                page = embed_cover(page, filename, subset, "Seiji Sample Rounded", 400)
 
     page = check_ivs(page, manifest)
     if asebi:
@@ -225,9 +247,9 @@ def build(site, project, local=None):
         if site.text(notice).count(old) != 2:
             raise ValueError("Check the Asebi provenance notice")
         site.put(notice, site.text(notice).replace(old, version))
-        site.refresh("assets/asebi.css", r"fonts/asebi-(?:cover|reading)\.woff2", 2)
+        site.refresh("assets/asebi.css", r"fonts/asebi-reading\.woff2")
         site.put(name, page)
-        site.refresh(name, r"\.\./assets/(?:fonts/(?:asebi-cover|AsebiMincho2-Light)\.woff2|asebi\.css|asebi-coverage\.js)", 4)
+        site.refresh(name, r"\.\./assets/(?:fonts/AsebiMincho2-Light\.woff2|asebi\.css|asebi-coverage\.js)", 3)
     else:
         page = replace_once(page, "青磁 " + re.escape(old) + " は、どの書体・太さでも", f"青磁 {version} は、どの書体・太さでも")
         for key, stem in FACES.items():
@@ -241,11 +263,11 @@ def build(site, project, local=None):
                           lambda match: match[1] + version, text)
         for css in ("assets/seiji-sample-fonts.css", "assets/seiji-setting-fonts.css"):
             site.put(css, update_paths(site.text(css)))
-            site.refresh(css, r"fonts/seiji-[\w.-]+\.woff2", 4 if "sample" in css else 2)
+            site.refresh(css, r"fonts/seiji-[\w.-]+\.woff2", 3 if "sample" in css else 2)
         site.put(name, update_paths(page))
         for key in FACES:
             site.refresh(name, rf"\.\./assets/fonts/seiji-{key}-trial\.woff2")
-        site.refresh(name, r"\.\./assets/(?:fonts/seiji-rounded-regular-sample-[\d.]+\.woff2|seiji-(?:sample|setting)-fonts\.css|seiji-coverage-[\d.]+\.js)", 4)
+        site.refresh(name, r"\.\./assets/(?:seiji-(?:sample|setting)-fonts\.css|seiji-coverage-[\d.]+\.js)", 3)
 
     # A leftover local file must not conceal a stale URL in the new page.
     files = [name, "assets/asebi.css"] if asebi else [

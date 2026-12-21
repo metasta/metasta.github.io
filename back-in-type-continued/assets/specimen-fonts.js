@@ -15,7 +15,7 @@
 
   function watch(selector, ...fonts) {
     const container = document.querySelector(selector);
-    if (container) groups.push({container, fonts});
+    if (container) groups.push({container, fonts, cover: container.querySelector(".cover-motion-specimen")});
   }
 
   const mincho = face("Seiji Sample Mincho Regular");
@@ -46,7 +46,8 @@
   // Resolve the release-specific URL from the deployed stylesheet, not a second manifest.
   function sourceFor(font) {
     for (const sheet of document.styleSheets) {
-      if (!sheet.href || new URL(sheet.href).origin !== location.origin) continue;
+      const inline = sheet.ownerNode?.id === "cover-font";
+      if (!inline && (!sheet.href || new URL(sheet.href).origin !== location.origin)) continue;
       let rules;
       try { rules = sheet.cssRules; } catch { continue; }
       for (const rule of rules) {
@@ -54,8 +55,11 @@
         const style = rule.style;
         if (familyName(style.fontFamily) !== familyName(font.family) ||
             weightOf(style.fontWeight) !== weightOf(font.weight)) continue;
-        const match = style.getPropertyValue("src").match(/url\(["']?([^"')]+)["']?\)/);
-        if (match) return new URL(match[1], sheet.href);
+        // Retry the external WOFF2, never append a query to a data URL.
+        const sources = style.getPropertyValue("src").matchAll(/url\(["']?([^"')]+)["']?\)/g);
+        for (const [, src] of sources) {
+          if (!src.startsWith("data:")) return new URL(src, inline ? document.baseURI : sheet.href);
+        }
       }
     }
   }
@@ -94,7 +98,8 @@
     });
     box.append(message, button);
     const container = group.container;
-    if (container.matches(".font-trial-example")) container.before(box);
+    if (group.cover) group.cover.append(box);
+    else if (container.matches(".font-trial-example")) container.before(box);
     else if (container.matches(".font-features, #technical .font-intro-lead")) container.querySelector("h2").after(box);
     else if (container.matches(".examples, .trial")) container.append(box);
     else if (container.matches(".night-example")) container.querySelector("figcaption").append(box);
@@ -109,7 +114,7 @@
     const timer = setTimeout(() => {
       errors.set(key, null);
       update();
-    }, washi ? 500 : 80);
+    }, washi || coverFonts.has(key) ? 500 : 80);
     errors.set(key, timer);
   }
 
@@ -136,7 +141,7 @@
       if (!font) continue;
       if (font.status === "loading" && !observed.has(font)) {
         observed.add(font);
-        if (washi) {
+        if (washi || coverFonts.has(key)) {
           // A slow connection alone does not indicate a failed font.
           font.loaded.then(update, update);
           continue;
@@ -158,6 +163,10 @@
       if (settings) {
         const choice = washi.dataset.face;
         fonts = choice === "seiji-gothic" ? [fonts[1]] : choice === "seiji" ? [fonts[0]] : [];
+      }
+      if (group.cover) {
+        const status = current.get(fonts[0])?.status;
+        group.cover.toggleAttribute("data-cover-wait", status === "loading" || status === "error");
       }
       const affected = fonts.filter(key => {
         const font = current.get(key);
@@ -198,7 +207,7 @@
           const label = name + "を再読み込み";
           if (button.textContent !== label) button.textContent = label;
         }
-      } else if (!container.matches(".seiji-forms")) {
+      } else if (!group.cover && !container.matches(".seiji-forms")) {
         note += "\n代替書体での表示です。";
       }
       if (message.textContent !== note) message.textContent = note;
@@ -207,6 +216,7 @@
     }
   }
 
+  const coverFonts = new Set(groups.filter(group => group.cover).flatMap(group => group.fonts));
   const watched = new Set(groups.flatMap(group => group.fonts));
   const observed = new WeakSet();
   window.addEventListener("pageshow", update);

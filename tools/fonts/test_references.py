@@ -1,9 +1,11 @@
+from base64 import b64encode
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
+from update import embed_cover
 from verify import check_assets
 
 
@@ -31,6 +33,23 @@ class ReferenceTests(unittest.TestCase):
             check_assets(self.site)
         self.assertNotIn("参照なし", output.getvalue())
         self.assertIn("WOFF2 2本", output.getvalue())
+
+    def test_cover_and_fallback_must_match_after_an_update(self):
+        page = self.site / "seiji/index.html"
+        page.parent.mkdir()
+        font = self.fonts / "sample.woff2"
+        before = embed_cover('<style id="cover-font"></style>', font.name, b"old", "Example", 400)
+        after = embed_cover(before, font.name, b"new", "Example", 400)
+        font.write_bytes(b"new")
+        stale = after.replace(b64encode(b"new").decode(), b64encode(b"old").decode())
+        for text in (before, stale, after + after, ""):
+            page.write_text(text)
+            with self.assertRaisesRegex(SystemExit, "seiji/index.html"):
+                check_assets(self.site)
+        page.write_text(after)
+        with redirect_stdout(StringIO()):
+            check_assets(self.site)
+        self.assertEqual(after, embed_cover(after, font.name, b"new", "Example", 400))
 
     def test_old_reference_is_an_error(self):
         (self.assets / "old.css").write_text("src: url('fonts/seiji-serif-bold-0.500.woff2')")

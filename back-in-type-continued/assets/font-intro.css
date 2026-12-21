@@ -129,6 +129,20 @@
 }
 .specimen-notice button[aria-disabled="true"] {cursor: progress; color: var(--subtle)}
 .specimen-notice span {flex: 1 1 13em; white-space: pre-line}
+/* Preserve the space for the actual specimen, including during a retry. */
+.cover-motion-specimen[data-cover-wait] {position: relative}
+.cover-motion-specimen[data-cover-wait] > blockquote {opacity: 0}
+.cover-motion-specimen .specimen-notice {
+  position: absolute;
+  inset: 0;
+  justify-content: center;
+  align-content: center;
+  margin: 0;
+  border: 0;
+  text-align: center;
+  color: var(--subtle);
+}
+.cover-motion-specimen .specimen-notice span {flex: 0 1 auto}
 .font-intro .seiji-cover-figure[data-specimen-unavailable] {flex-wrap: wrap}
 .seiji-cover-figure .specimen-notice {flex-basis: 100%; margin: 0}
 .examples .specimen-notice {grid-column: 1 / -1}

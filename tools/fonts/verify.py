@@ -1,8 +1,27 @@
 """Check local font references, then compare the site with published releases."""
+from base64 import b64encode
+from hashlib import sha256
 import re
 from urllib.parse import unquote, urljoin, urlsplit
 
-from update import SITE, main
+from update import PAGES, SITE, main
+
+
+def check_cover(page, text, assets):
+    """Check the inline copy against its local fallback, even before fetching releases."""
+    styles = re.findall(r'(?s)<style id="cover-font">(.*?)</style>', text)
+    if len(styles) != 1:
+        raise SystemExit(f"{page} 扉のフォント指定を確認してください")
+    sources = re.findall(r'url\("([^"]+)"\)', styles[0])
+    if len(sources) != 2 or not re.fullmatch(r"\.\./assets/fonts/[\w.-]+\.woff2\?v=[a-f0-9]{12}", sources[1]):
+        raise SystemExit(f"{page} 扉のフォントの参照先を確認してください")
+    path = assets / urlsplit(sources[1]).path.removeprefix("../assets/")
+    if not path.is_file():
+        raise SystemExit(f"{page} 参照先がありません {path.name}")
+    data = path.read_bytes()
+    if (sources[0] != "data:font/woff2;base64," + b64encode(data).decode("ascii")
+            or not sources[1].endswith("?v=" + sha256(data).hexdigest()[:12])):
+        raise SystemExit(f"{page} 扉の埋め込みデータと {path.name} が一致しません")
 
 
 def check_assets(site):
@@ -19,7 +38,10 @@ def check_assets(site):
         if source.suffix not in {".html", ".css", ".js"} and source.name != "nagame-theme.txt":
             continue
         page = source.relative_to(site).as_posix()
-        for ref in pattern.findall(source.read_text(encoding="utf-8")):
+        text = source.read_text(encoding="utf-8")
+        if page in PAGES.values():
+            check_cover(page, text, assets)
+        for ref in pattern.findall(text):
             url = urlsplit(urljoin(root + page, ref))
             prefix = f"/{site.name}/assets/"
             if url.hostname != "metasta.github.io" or not url.path.startswith(prefix):
