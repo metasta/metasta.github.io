@@ -6,7 +6,7 @@ import unittest
 from unittest.mock import patch
 
 import releases
-from update import Site, check_ivs, replace_once
+from update import Site, check_ivs, replace_once, seiji_tables
 from webfonts import SeijiText, SpecimenText, chars_for
 
 
@@ -29,6 +29,18 @@ class UpdateTests(unittest.TestCase):
                          {"serif-regular-sample", "sans-regular-setting", "rounded-regular-sample"})
         for parts in samples.values():
             self.assertNotIn("ゴ", chars_for(parts))
+
+    def test_seiji_shares_only_identical_codepoint_lists(self):
+        manifest = {
+            "a": {"codepoints": [1, 2], "calt": {"glyphs": {1: 4}}},
+            "b": {"codepoints": [1, 3], "calt": {"glyphs": {1: 5}}},
+            "c": {"codepoints": [1, 2], "calt": {"glyphs": {1: 6}}},
+        }
+        lists, faces = seiji_tables(manifest)
+        self.assertEqual(lists, [[1, 2], [1, 3]])
+        for face in faces.values():
+            face["codepoints"] = lists[face["codepoints"]]
+        self.assertEqual(faces, manifest)
 
     def test_trial_subsets_include_all_presets_and_selectors_only(self):
         samples = SeijiText("""

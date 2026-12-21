@@ -118,6 +118,18 @@ def check_ivs(page, manifest):
     return replace_once(page, r'字形を指定できる[0-9]+字', f'字形を指定できる{len(listed)}字')
 
 
+def seiji_tables(manifest):
+    """Share identical character lists; glyph IDs and rules stay face-specific."""
+    lists = []
+    faces = {}
+    for key, face in manifest.items():
+        points = face["codepoints"]
+        if points not in lists:
+            lists.append(points)
+        faces[key] = {**face, "codepoints": lists.index(points)}
+    return lists, faces
+
+
 def generate(site, archive, page, version, asebi, published):
     license_file = "IPA_Font_License_Agreement_v1.0.txt" if asebi else "OFL.txt"
     if archive.read(license_file) != site.read("assets/fonts/" + license_file):
@@ -159,15 +171,23 @@ def generate(site, archive, page, version, asebi, published):
         page = replace_once(page, r'漢字[0-9,]+字', f'漢字{len(kanji):,}字')
         js = "asebi-coverage.js"
         source = f"from the distributed Asebi Mincho OTF (Version {version})"
-        name, obj = "Asebi", manifest["asebi"]
+        data = json.dumps(manifest["asebi"], separators=(",", ":"))
+        script = f"window.AsebiFontCoverage = {data};\n"
     else:
         page = replace_once(page, r'漢字[0-9,]+字と、かな・欧文・記号など[0-9,]+字',
                             f'漢字{len(kanji):,}字と、かな・欧文・記号など{len(others):,}字')
         js = f"seiji-coverage-{version}.js"
         source = f"of the six Seiji {version} release fonts"
-        name, obj = "Seiji", manifest
-    site.put("assets/" + js, f"/* Character coverage and calt lookups {source}. */\n"
-             f"window.{name}FontCoverage = " + json.dumps(obj, separators=(",", ":")) + ";\n")
+        lists, faces = seiji_tables(manifest)
+        script = (
+            "(() => {\n"
+            f"  const lists = {json.dumps(lists, separators=(',', ':'))};\n"
+            f"  const faces = {json.dumps(faces, separators=(',', ':'))};\n"
+            "  for (const face of Object.values(faces)) face.codepoints = lists[face.codepoints];\n"
+            "  window.SeijiFontCoverage = faces;\n"
+            "})();\n"
+        )
+    site.put("assets/" + js, f"/* Character coverage and calt lookups {source}. */\n" + script)
     return page
 
 
