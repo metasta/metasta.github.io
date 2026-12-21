@@ -102,3 +102,37 @@
   .font-intro-cover > .font-intro-actions {column-gap: 12px}
   .font-intro-cover .font-intro-primary {padding-inline: 11px}
 }
+
+/* Only inserted for a delayed or unavailable specimen, outside the animated text. */
+.specimen-notice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem 1rem;
+  max-inline-size: 100%;
+  margin-block: 0 1rem;
+  padding-block: .35rem;
+  border-block: 1px solid var(--line);
+  font: 400 .875rem/1.75 -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", sans-serif;
+  color: var(--ink);
+  text-align: start;
+  text-wrap: pretty;
+}
+.specimen-notice button {
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  color: var(--product-accent);
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+.specimen-notice button[aria-disabled="true"] {cursor: progress; color: var(--subtle)}
+.specimen-notice span {flex: 1 1 13em; white-space: pre-line}
+.font-intro .seiji-cover-figure[data-specimen-unavailable] {flex-wrap: wrap}
+.seiji-cover-figure .specimen-notice {flex-basis: 100%; margin: 0}
+.examples .specimen-notice {grid-column: 1 / -1}
+.seiji-forms[data-specimen-unavailable] .seiji-forms-row,
+.seiji-page .seiji-reading[data-specimen-unavailable] figcaption small,
+.seiji-cover-figure[data-specimen-unavailable] figcaption small,
+.seiji-setting[data-specimen-unavailable] figcaption small {display: none}

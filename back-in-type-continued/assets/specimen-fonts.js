@@ -1,0 +1,171 @@
+// Observe the small CSS fonts without starting the on-demand trial downloads.
+(() => {
+  if (!document.fonts) return;
+
+  const groups = [];
+  const delayed = new WeakSet();
+  const pending = new Set();
+  const recovered = new Set();
+  const originals = new Map();
+  const familyName = name => name.replace(/["']/g, "");
+  const weightOf = value => value === "bold" ? 700 : Number(value) || 400;
+  function face(name, weight = 400) {
+    return familyName(name) + "/" + weightOf(weight);
+  }
+
+  function watch(selector, ...fonts) {
+    const container = document.querySelector(selector);
+    if (container) groups.push({container, fonts});
+  }
+
+  const mincho = face("Seiji Sample Mincho Regular");
+  const gothic = face("Seiji Setting Gothic");
+  const rounded = face("Seiji Sample Rounded");
+  const reading = face("Asebi Reading", 300);
+  watch(".seiji-reading", rounded);
+  watch(".seiji-cover-figure", face("Seiji Cover Gothic", 700), mincho);
+  watch("#tsukimiso", gothic, face("Seiji Setting Gothic", 700));
+  watch(".seiji-forms", mincho, gothic, rounded);
+  watch(".asebi-poem", face("Asebi Cover", 300));
+  watch(".asebi-reading", reading);
+  watch("#technical .font-intro-lead", reading);
+  const sample = document.body.dataset.product === "asebi" ? reading : mincho;
+  watch(".font-trial-example", sample);
+  watch(".font-features", sample);
+
+  const washi = document.getElementById("washi");
+  if (washi) {
+    const regular = face("Nagame Mincho");
+    const sans = face("Nagame Gothic");
+    watch(".examples", regular);
+    watch(".night-example", regular, face("Nagame Mincho", 700));
+    watch(".nagame-excerpt", regular, sans);
+    new MutationObserver(update).observe(washi, {attributes: true, attributeFilter: ["data-face"]});
+  }
+
+  // Resolve the release-specific URL from the deployed stylesheet, not a second manifest.
+  function sourceFor(font) {
+    for (const sheet of document.styleSheets) {
+      if (!sheet.href || new URL(sheet.href).origin !== location.origin) continue;
+      let rules;
+      try { rules = sheet.cssRules; } catch { continue; }
+      for (const rule of rules) {
+        if (rule.type !== CSSRule.FONT_FACE_RULE) continue;
+        const style = rule.style;
+        if (familyName(style.fontFamily) !== familyName(font.family) ||
+            weightOf(style.fontWeight) !== weightOf(font.weight)) continue;
+        const match = style.getPropertyValue("src").match(/url\(["']?([^"')]+)["']?\)/);
+        if (match) return new URL(match[1], sheet.href);
+      }
+    }
+  }
+
+  async function retry(font) {
+    const key = face(font.family, font.weight);
+    if (pending.has(key)) return;
+    pending.add(key);
+    update();
+    try {
+      const url = sourceFor(font);
+      if (!url) throw new Error("Missing font source");
+      url.searchParams.set("retry", Date.now());
+      const replacement = new FontFace(font.family, 'url("' + url.href + '")', {weight: font.weight});
+      await replacement.load();
+      document.fonts.add(replacement);
+      recovered.add(key);
+    } catch {
+      // The original error remains active. A subsequent retry can still succeed.
+    } finally {
+      pending.delete(key);
+      update();
+    }
+  }
+
+  function notice(group) {
+    const box = document.createElement("div");
+    box.className = "specimen-notice";
+    const message = document.createElement("span");
+    message.setAttribute("role", "status");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = "再読み込み";
+    button.addEventListener("click", () => {
+      if (button.getAttribute("aria-disabled") === "true") return;
+      group.failed.forEach(retry);
+    });
+    box.append(message, button);
+    const container = group.container;
+    if (container.matches(".font-trial-example")) container.before(box);
+    else if (container.matches(".font-features, #technical .font-intro-lead")) container.querySelector("h2").after(box);
+    else if (container.matches(".examples")) container.append(box);
+    else container.prepend(box);
+    return {box, button, message};
+  }
+
+  function update() {
+    // Media queries can replace the CSS FontFace objects on resize.
+    const current = new Map();
+    for (const font of document.fonts) {
+      const key = face(font.family, font.weight);
+      if (!watched.has(key) || recovered.has(key)) continue;
+      current.set(key, font);
+      if (font.status === "loading" && !observed.has(font)) {
+        observed.add(font);
+        const timer = setTimeout(() => {
+          if (font.status === "loading") {
+            delayed.add(font);
+            update();
+          }
+        }, 1600);
+        const settled = () => { clearTimeout(timer); update(); };
+        font.loaded.then(settled, settled);
+      }
+    }
+    for (const group of groups) {
+      const container = group.container;
+      let fonts = group.fonts;
+      if (container.id === "washi-start") {
+        const choice = washi.dataset.face;
+        fonts = choice === "seiji-gothic" ? [fonts[1]] : choice === "seiji" ? [fonts[0]] : [];
+      }
+      const affected = fonts.map(key => current.get(key)).filter(f => f &&
+        (f.status === "error" || (f.status === "loading" && delayed.has(f))));
+      const visible = affected.length > 0;
+      if (!visible && !group.ui) continue;
+      if (!group.ui) group.ui = notice(group);
+      const {box, message, button} = group.ui;
+      group.failed = affected.filter(f => f.status === "error");
+      const busy = fonts.some(key => pending.has(key));
+      if (!visible) {
+        if (document.activeElement === button) {
+          container.tabIndex = -1;
+          container.focus({preventScroll: true});
+          container.addEventListener("blur", () => container.removeAttribute("tabindex"), {once: true});
+        }
+        box.remove();
+        group.ui = null;
+      }
+      container.toggleAttribute("data-specimen-unavailable", visible);
+      // The literal input (e.g. 余) alone could contradict the example (餘).
+      for (const sample of container.querySelectorAll("samp.font-feature-result, samp.font-feature-glyph")) {
+        if (!originals.has(sample)) originals.set(sample, sample.textContent);
+        const value = visible ? sample.getAttribute("aria-label") : originals.get(sample);
+        if (value && sample.textContent !== value) sample.textContent = value;
+      }
+      if (!visible) continue;
+      const text = busy ? "書体を再読み込み中です。" : group.failed.length ?
+        "見本の書体を読み込めませんでした。" : "見本の書体を読み込み中です。";
+      const note = container.matches(".seiji-forms") ? text : text + "\n代替書体での表示です。";
+      if (message.textContent !== note) message.textContent = note;
+      button.hidden = !group.failed.length;
+      button.setAttribute("aria-disabled", String(busy));
+    }
+  }
+
+  const watched = new Set(groups.flatMap(group => group.fonts));
+  const observed = new WeakSet();
+  document.fonts.addEventListener("loading", update);
+  document.fonts.addEventListener("loadingerror", update);
+  document.fonts.addEventListener("loadingdone", update);
+  update();
+})();
