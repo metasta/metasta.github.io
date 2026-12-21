@@ -159,6 +159,27 @@
 }
 :is(.asebi-b, .seiji-trial) .lab-text-entry textarea:focus-visible {outline-offset: -3px}
 
+:is(.asebi-b .asebi-size, .seiji-trial .size-control) input[type="number"] {
+  flex: none;
+  inline-size: 48px;
+  padding: 6px;
+  border: 1px solid var(--field-border);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  appearance: textfield;
+}
+:is(.asebi-b .asebi-size, .seiji-trial .size-control) input[type="number"]::-webkit-inner-spin-button,
+:is(.asebi-b .asebi-size, .seiji-trial .size-control) input[type="number"]::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
 .trial-limit:not(:empty) {
   margin-block: 0 16px;
   color: var(--subtle);

@@ -127,26 +127,6 @@
   margin: 0;
   cursor: pointer;
 }
-.asebi-b .asebi-size input[type="number"] {
-  flex: none;
-  inline-size: 48px;
-  padding: 6px;
-  border: 1px solid var(--field-border);
-  border-radius: 3px;
-  background: var(--paper);
-  color: var(--ink);
-  font: inherit;
-  font-size: 16px;
-  line-height: 1.25;
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-  appearance: textfield;
-}
-.asebi-b .asebi-size input[type="number"]::-webkit-inner-spin-button,
-.asebi-b .asebi-size input[type="number"]::-webkit-outer-spin-button {
-  appearance: none;
-  margin: 0;
-}
 .asebi-b .asebi-output-frame {
   border-inline: 1px solid var(--line);
   margin: 0;

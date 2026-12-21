@@ -56,3 +56,33 @@ window.createTrialInput = function (input, onEdit) {
     return {parts, text};
   };
 };
+
+// Use the range control's min, max and step for both ways of setting the size.
+window.bindTrialSize = function (slider, number, update) {
+  "use strict";
+  function sync() {
+    if (number.value !== slider.value) number.value = slider.value;
+    update();
+  }
+  function commit() {
+    if (number.value === slider.value) return;
+    // An empty field keeps the size currently shown in the preview.
+    if (Number.isFinite(number.valueAsNumber)) slider.value = number.value;
+    sync();
+  }
+  slider.addEventListener("input", sync);
+  number.addEventListener("input", () => {
+    const value = number.valueAsNumber;
+    if (!Number.isFinite(value) || value < Number(slider.min) || value > Number(slider.max)) return;
+    slider.value = number.value;
+    update();
+  });
+  number.addEventListener("change", commit);
+  number.addEventListener("blur", commit);
+  number.addEventListener("keydown", event => {
+    if (event.key === "Enter" && !event.isComposing) {
+      event.preventDefault();
+      commit();
+    }
+  });
+};

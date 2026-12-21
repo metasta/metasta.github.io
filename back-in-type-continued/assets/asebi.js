@@ -284,8 +284,7 @@
       loadTrial();
     });
   });
-  function updateSize(syncNumber = true) {
-    if (syncNumber && sizeValue.value !== size.value) sizeValue.value = size.value;
+  function updateSize() {
     const pixels = size.value + "px";
     if (controls.style.getPropertyValue("--asebi-size") === pixels) return;
     controls.style.setProperty("--asebi-size", pixels);
@@ -293,32 +292,12 @@
     renderAnnotations();
   }
 
-  function commitSizeNumber() {
-    if (Number.isFinite(sizeValue.valueAsNumber)) size.value = sizeValue.value;
-    updateSize();
-    loadTrial();
-  }
-
   window.addEventListener("resize", renderAnnotations);
-  size.addEventListener("input", () => {
+  window.bindTrialSize(size, sizeValue, () => {
     updateSize();
     loadTrial();
   });
-  sizeValue.addEventListener("input", () => {
-    const value = sizeValue.valueAsNumber;
-    if (!Number.isFinite(value) || value < Number(size.min) || value > Number(size.max)) return;
-    size.value = sizeValue.value;
-    updateSize(false);
-    loadTrial();
-  });
-  sizeValue.addEventListener("change", commitSizeNumber);
-  sizeValue.addEventListener("blur", commitSizeNumber);
-  sizeValue.addEventListener("keydown", event => {
-    if (event.key === "Enter" && !event.isComposing) {
-      event.preventDefault();
-      commitSizeNumber();
-    }
-  });
+
   function loadScript(key, selector) {
     if (window[key]) return Promise.resolve(window[key]);
     return new Promise((resolve, reject) => {
@@ -373,6 +352,7 @@
   controls.hidden = false;
   fallback.hidden = true;
   loadPreset();
+  sizeValue.value = size.value;
   updateSize();
   input.addEventListener("focus", loadTrial);
   retry.addEventListener("click", () => {

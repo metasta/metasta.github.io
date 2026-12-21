@@ -113,19 +113,23 @@ window.startFamilyFontLab = function (root, manifest, presets, startAnnotations)
     status.classList.toggle("visually-hidden", !missing.length);
     if (annotations) annotations.update();
   }
-  function setSize(value, editingNumber) {
-    var size = Math.min(96, Math.max(16, Math.round(Number(value) || compactSize || slider.defaultValue)));
-    slider.value = String(size);
-    if (!editingNumber) number.value = String(size);
+  function updateSize() {
+    var size = slider.valueAsNumber;
     slider.setAttribute("aria-valuetext", size + "ピクセル");
     canvas.style.setProperty("--sample-size", size + "px");
     canvas.toggleAttribute("data-fit-lines", size <= compactSize);
     if (annotations) annotations.update();
   }
+  function setDefaultSize() {
+    slider.value = compactSize || slider.defaultValue;
+    number.value = slider.value;
+    updateSize();
+  }
   function setCompactSize(size) {
     if (compactSize === size) return;
     compactSize = size;
-    setSize(manualSize ? slider.value : compactSize || slider.defaultValue, manualSize);
+    if (manualSize || (document.activeElement === number && number.value !== slider.value)) updateSize();
+    else setDefaultSize();
   }
   function setLayout() {
     var vertical = form.elements.namedItem("sample-direction").value === "vertical";
@@ -145,15 +149,10 @@ window.startFamilyFontLab = function (root, manifest, presets, startAnnotations)
     selectText();
     updatePreview();
   });
-  slider.addEventListener("input", function () { manualSize = true; setSize(slider.value); });
-  number.addEventListener("input", function () {
+  window.bindTrialSize(slider, number, function () {
     manualSize = true;
-    var value = Number(number.value);
-    if (number.value && value > 96) { setSize(value); return; }
-    if (value >= 16) setSize(value, true);
+    updateSize();
   });
-  number.addEventListener("change", function () { setSize(number.value); });
-  number.addEventListener("blur", function () { setSize(number.value); });
   form.addEventListener("change", setLayout);
   form.addEventListener("submit", function (event) { event.preventDefault(); });
   form.addEventListener("reset", function (event) {
@@ -164,13 +163,14 @@ window.startFamilyFontLab = function (root, manifest, presets, startAnnotations)
     form.elements.namedItem("sample-direction").value = "horizontal";
     form.elements.namedItem("sample-appearance").value = "page";
     manualSize = false;
-    setSize(compactSize || slider.defaultValue);
+    setDefaultSize();
     setLayout();
     updatePreview();
   });
   selectText();
   updatePreview();
-  setSize(slider.value);
+  number.value = slider.value;
+  updateSize();
   setLayout();
   form.hidden = false;
   if (manifest) setResources(manifest, startAnnotations);
