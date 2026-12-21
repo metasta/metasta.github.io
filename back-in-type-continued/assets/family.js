@@ -24,8 +24,10 @@ window.startFamilyFontLab = function (root, manifest, presets, startAnnotations)
   var manualSize = false;
   var compactSize = 0;
   function selectText() {
-    // Line breaks in a preset are for the compact preview only.
-    if (presets[preset.value]) text.value = presets[preset.value].replace(/\n/g, "");
+    // Keep the two groups of examples separate in the single-line editor.
+    if (presets[preset.value]) {
+      text.value = presets[preset.value].replace(/\n/g, preset.value === "forms" ? "　" : "");
+    }
   }
   function setResources(coverage, createAnnotations) {
     tables = {};
@@ -63,6 +65,7 @@ window.startFamilyFontLab = function (root, manifest, presets, startAnnotations)
       credit.hidden = !tables || credit.dataset.fontLabCredit !== preset.value;
     });
     if (!tables) return;
+    canvas.dataset.preset = preset.value;
     var parts = clusters(presets[preset.value] || text.value);
     var allMissing = new Set();
     cards.forEach(function (card) {

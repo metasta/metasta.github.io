@@ -9,8 +9,10 @@
   const fallback = document.querySelector("[data-asebi-fallback]");
   const presets = new Map(Array.from(document.querySelectorAll("[data-asebi-preset]"), element => {
     const source = element.content ?? element;
+    const preview = source.querySelector("p").textContent;
     return [element.dataset.asebiPreset, {
-      text: source.querySelector("p").textContent,
+      text: preview.replace(/\n/g, "　"),
+      preview,
       citation: source.querySelector("cite"),
     }];
   }));
@@ -202,8 +204,9 @@
 
   function renderInput() {
     units = [];
+    const preview = presets.get(select.value)?.preview ?? input.value;
     if (!coverage) {
-      output.textContent = input.value;
+      output.textContent = preview;
       renderAnnotations();
       return;
     }
@@ -219,7 +222,7 @@
       node = document.createTextNode("");
       text = "";
     }
-    for (const cluster of clusters(input.value)) {
+    for (const cluster of clusters(preview)) {
       const points = Array.from(cluster, char => char.codePointAt(0));
       const [base, selector] = points;
       if (!canDisplay(cluster, points)) {

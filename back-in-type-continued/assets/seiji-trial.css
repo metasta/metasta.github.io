@@ -218,6 +218,7 @@
 }
 
 .seiji-trial .sample-text br {display: none}
+.seiji-trial [data-preset="forms"] .sample-text br,
 .seiji-trial [data-fit-lines][data-layout="grid"][data-direction="horizontal"] .sample-text br {
   display: inline;
 }
