@@ -196,23 +196,100 @@
   .asebi-b .asebi-segmented input:checked + span {border-block-end: 3px solid Highlight}
 }
 
-.b-note {font-size: .875rem; color: var(--subtle); line-height: 1.85}
-
-.b-glyph-spread {
+/* 「益」の比較。各版の本文と図にそれぞれの典拠を添える。 */
+.asebi-comparisons {margin-block: 1.45rem 1.8rem}
+.asebi-comparisons article {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(25px, 5.5vw, 72px);
-  margin-block-start: clamp(28px, 4.7vw, 54px);
+  grid-template-columns: minmax(0, 1fr) minmax(18.75rem, 40%);
+  align-items: start;
+  column-gap: clamp(32px, 6vw, 80px);
+  padding-block: 2.65rem;
+  break-inside: avoid;
 }
-.b-glyph-spread figcaption {color: var(--subtle); text-align: center; font-size: .875rem}
-.b-glyph-spread .asebi-glyphs {
-  min-block-size: 0;
-  padding-block: 22px;
-  margin-block-end: 12px;
+.asebi-conclusion {max-inline-size: var(--font-intro-reading-width)}
+.asebi-conclusion dl + p {margin-block-start: 1.65rem}
+.asebi-conclusion .b-more {margin-block-start: 1.15rem; font-size: .875rem}
+.asebi-inline-form {
+  display: inline-block;
+  width: 1.32em;
+  height: 1.32em;
+  line-height: 0;
+  vertical-align: -.26em;
+  margin-inline: .08em;
+  overflow: hidden;
 }
-.b-glyph-spread .asebi-glyphs img {inline-size: min(100%, 3.875rem)}
-.b-source {margin-block-start: 13px}
+.asebi-inline-form img {display: inline-block; width: 100%; height: 100%; vertical-align: top; user-select: none; pointer-events: none}
+.asebi-inline-form span {display: inline-block; width: 0; color: transparent; line-height: 1; vertical-align: top}
+.asebi-history dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: .17rem 1.15em;
+  margin: 1.1rem 0 0;
+  color: var(--subtle);
+  font-size: .792rem;
+  line-height: 1.92;
+  text-align: left;
+}
+.asebi-conclusion dl {margin-block-start: .75rem}
+.asebi-history dt {color: var(--ink)}
+.asebi-history dd {margin: 0; overflow-wrap: anywhere; text-wrap: pretty}
+.asebi-history .hang {text-indent: -.45em}
+.asebi-history .unit {display: inline-block; max-width: 100%; text-indent: 0}
+.asebi-history a > .unit {text-decoration: underline; text-underline-offset: .25em}
+.asebi-history a:hover > .unit {text-decoration-thickness: 2px}
+.asebi-evidence {margin: 0}
+.asebi-evidence .specimens {
+  display: grid;
+  grid-template-columns: 1.38fr 1fr 1fr;
+  gap: clamp(10px, 1.4vw, 19px);
+  align-items: start;
+  max-width: 22rem;
+  margin: auto;
+}
+.asebi-evidence .sample {
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+  color: var(--subtle);
+  line-height: 1.7;
+  font-size: .8rem;
+  text-align: center;
+  white-space: nowrap;
+}
+.asebi-evidence strong {font-weight: 400; color: var(--ink); margin-block: .77rem .19rem}
+.asebi-evidence small {font-size: .725rem}
+.asebi-evidence .box {height: clamp(88px, 10vw, 110px); display: flex; align-items: center; justify-content: center}
+.asebi-evidence img {display: block; width: clamp(56px, 6.45vw, 71px); height: clamp(56px, 6.45vw, 71px); object-fit: contain}
+.asebi-evidence .main img {width: clamp(88px, 10vw, 110px); height: auto}
+.asebi-evidence figcaption {container-type: inline-size; margin: 1.15rem auto 0; max-width: 22rem; text-align: left}
+.asebi-evidence figcaption dl {font-size: .752rem; column-gap: .9em}
+.asebi-evidence .seal-guide {font-size: clamp(.77rem, 4.4cqi, .875rem); line-height: 1.9; color: var(--ink)}
+.asebi-evidence .seal-guide span {white-space: nowrap}
+.asebi-evidence .seal-guide + dl {margin-block-start: .68rem}
+.asebi-evidence .seal-part {width: 1em; height: 1em; vertical-align: -.13em; margin: 0 .1em}
+@container (max-width: 20rem) {
+  .asebi-evidence .seal-part {margin-inline: .04em}
+}
+@media (max-width: 50em) {
+  .asebi-comparisons {margin-block: .2rem .5rem}
+  .asebi-comparisons article {grid-template-columns: 100%; padding-block: 2.45em}
+  .asebi-evidence {margin: 2.3rem auto 0; width: 100%; max-width: 22rem}
+  .asebi-evidence .specimens {max-width: 21rem; gap: 8px}
+  .asebi-evidence img {width: clamp(52px, 16vw, 66px); height: clamp(52px, 16vw, 66px)}
+  .asebi-evidence .main img {width: clamp(84px, 23vw, 99px)}
+  .asebi-evidence .box {height: clamp(84px, 23vw, 99px)}
+  .asebi-history dl {column-gap: 1em}
+}
+@media (max-width: 390px) {
+  .asebi-evidence .sample {font-size: .76rem}
+  .asebi-evidence small {font-size: .7rem}
+  .asebi-history dl {font-size: .77rem}
+}
+@media (max-width: 370px) {
+  .asebi-evidence .specimens {gap: 4px}
+  .asebi-history dl, .asebi-evidence figcaption dl {column-gap: .75em; font-size: .735rem}
+}
+
 .asebi-coverage-form {font-size: 1.55em; line-height: 1; vertical-align: -.055em}
 .b-use .font-intro-actions {margin-block-start: 23px}
 .b-license {margin-block-start: 14px; font-size: .875rem}
@@ -221,7 +298,6 @@
 
 @media (max-width: 760px) {
   .font-intro-cover .asebi-poem figcaption {margin-block-start: 15px}
-  .b-glyph-spread {grid-template-columns: minmax(0, 1fr)}
 }
 @media (max-width: 420px) {
   .asebi-b .b-preview .asebi-typed {overflow-wrap: anywhere}

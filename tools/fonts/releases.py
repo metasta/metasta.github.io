@@ -42,7 +42,9 @@ def check_links(page, repo, tag):
     if not paths:
         raise ValueError("No documentation links found")
     for path in sorted(paths):
-        if not path.startswith(tag + "/") or ".." in path:
+        # The historical 益 comparison cites the inventory of the pictured release.
+        pinned = repo == REPOS["asebi"] and re.fullmatch(r"[0-9a-f]{40}/docs/kanji\.txt", path)
+        if not (path.startswith(tag + "/") or pinned) or ".." in path:
             raise ValueError(f"Unexpected document link: {path}")
         get(f"https://raw.githubusercontent.com/metasta/{repo}/{path}")
 

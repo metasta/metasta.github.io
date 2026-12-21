@@ -52,6 +52,17 @@ class UpdateTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 replace_once(value, "version", "updated")
 
+    def test_asebi_comparison_keeps_its_source_when_the_release_changes(self):
+        repo = releases.REPOS["asebi"]
+        prefix = f"https://github.com/metasta/{repo}/blob/"
+        source = "1f7465ef57d84d46497125b9e3289c5347319732/docs/kanji.txt"
+        with patch.object(releases, "get") as get:
+            releases.check_links(f'{prefix}{source}#L5758', repo, "v2.009")
+            get.assert_called_once_with(f"https://raw.githubusercontent.com/metasta/{repo}/{source}")
+            for stale in ("v2.008/README.md", "v2.008/docs/kanji.txt", "a" * 40 + "/README.md"):
+                with self.assertRaises(ValueError):
+                    releases.check_links(prefix + stale, repo, "v2.009")
+
     def test_wrong_archive_rejected(self):
         info = {"tag_name": "v1.001", "prerelease": False, "draft": False,
                 "assets": [{"name": "Seiji-1.001.zip", "digest": "sha256:bad",
