@@ -5,7 +5,7 @@
   const groups = [];
   const delayed = new WeakSet();
   const pending = new Set();
-  const recovered = new Set();
+  const errors = new Map();
   const originals = new Map();
   const familyName = name => name.replace(/["']/g, "");
   const weightOf = value => value === "bold" ? 700 : Number(value) || 400;
@@ -72,7 +72,6 @@
       const replacement = new FontFace(font.family, 'url("' + url.href + '")', {weight: font.weight});
       await replacement.load();
       document.fonts.add(replacement);
-      recovered.add(key);
     } catch {
       // The original error remains active. A subsequent retry can still succeed.
     } finally {
@@ -102,13 +101,36 @@
     return {box, button, message};
   }
 
+  // WebKit can report an error during the first layout and then replace the
+  // face without a loadingdone event. Re-read the live set before warning.
+  function confirmError(key) {
+    if (errors.has(key)) return;
+    const timer = setTimeout(() => {
+      errors.set(key, null);
+      update();
+    }, 80);
+    errors.set(key, timer);
+  }
+
+  const priority = {unloaded: 0, error: 1, loading: 2, loaded: 3};
   function update() {
-    // Media queries can replace the CSS FontFace objects on resize.
+    // The original and a working replacement can coexist in either order.
     const current = new Map();
     for (const font of document.fonts) {
       const key = face(font.family, font.weight);
-      if (!watched.has(key) || recovered.has(key)) continue;
-      current.set(key, font);
+      if (!watched.has(key)) continue;
+      const previous = current.get(key);
+      if (!previous || priority[font.status] > priority[previous.status]) current.set(key, font);
+    }
+    for (const key of watched) {
+      const font = current.get(key);
+      if (font?.status === "error") {
+        confirmError(key);
+      } else if (errors.has(key)) {
+        clearTimeout(errors.get(key));
+        errors.delete(key);
+      }
+      if (!font) continue;
       if (font.status === "loading" && !observed.has(font)) {
         observed.add(font);
         const timer = setTimeout(() => {
@@ -128,8 +150,10 @@
         const choice = washi.dataset.face;
         fonts = choice === "seiji-gothic" ? [fonts[1]] : choice === "seiji" ? [fonts[0]] : [];
       }
-      const affected = fonts.map(key => current.get(key)).filter(f => f &&
-        (f.status === "error" || (f.status === "loading" && delayed.has(f))));
+      const affected = fonts.filter(key => {
+        const font = current.get(key);
+        return errors.get(key) === null || (font?.status === "loading" && delayed.has(font));
+      }).map(key => current.get(key));
       const visible = affected.length > 0;
       if (!visible && !group.ui) continue;
       if (!group.ui) group.ui = notice(group);
@@ -164,6 +188,10 @@
 
   const watched = new Set(groups.flatMap(group => group.fonts));
   const observed = new WeakSet();
+  window.addEventListener("pageshow", update);
+  window.addEventListener("resize", update);
+  document.addEventListener("visibilitychange", update);
+  document.fonts.ready.then(update);
   document.fonts.addEventListener("loading", update);
   document.fonts.addEventListener("loadingerror", update);
   document.fonts.addEventListener("loadingdone", update);
