@@ -54,7 +54,7 @@ class Site:
     def refresh(self, name, pattern, count=1):
         # Only this project's generated assets get new cache keys.
         def key(m):
-            path = m[1].removeprefix("../assets/")
+            path = re.sub(r"^(?:\.\./)+assets/", "", m[1])
             digest = sha256(self.read("assets/" + path)).hexdigest()
             return m[1] + "?v=" + digest[:12]
         text, found = re.subn(f'({pattern})' + r'\?v=[0-9a-f]{12}', key, self.text(name))
@@ -173,8 +173,8 @@ def refresh_nagame(site):
     """Refresh the local subsets and both users of nagame.css."""
     for key in NagameText.faces:
         site.refresh("assets/nagame.css", rf"fonts/seiji-{key}-nagame\.woff2")
-    for html in ("nagame/index.html", "nagame/guide.html"):
-        site.refresh(html, r"\.\./assets/nagame\.css")
+    site.refresh("nagame/index.html", r"\.\./assets/nagame\.css")
+    site.refresh("nagame/guide/index.html", r"\.\./\.\./assets/nagame\.css")
 
 
 def build(site, project, local=None):

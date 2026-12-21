@@ -37,9 +37,9 @@ class NagameTests(unittest.TestCase):
         site = Site(Path("."))
         css = "assets/nagame.css"
         intro = "nagame/index.html"
-        guide = "nagame/guide.html"
+        guide = "nagame/guide/index.html"
         link = b"../assets/nagame.css?v=000000000000"
-        site.pending[guide] = link
+        site.pending[guide] = b"../" + link
         site.pending[intro] = link
         site.pending[css] = b""
         for key in NagameText.faces:
