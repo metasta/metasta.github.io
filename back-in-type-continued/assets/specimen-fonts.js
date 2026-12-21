@@ -3,7 +3,7 @@
   if (!document.fonts) return;
 
   const groups = [];
-  const delayed = new WeakSet();
+  const delays = new Map();
   const pending = new Set();
   const errors = new Map();
   const originals = new Map();
@@ -15,7 +15,11 @@
 
   function watch(selector, ...fonts) {
     const container = document.querySelector(selector);
-    if (container) groups.push({container, fonts, cover: container.querySelector(".cover-motion-specimen")});
+    if (!container) return;
+    const cover = container.querySelector(".cover-motion-specimen");
+    const caption = container.matches(".asebi-reading-quote, .seiji-cover-figure, .seiji-setting")
+      ? container.querySelector("figcaption") : null;
+    groups.push({container, fonts, cover, caption});
   }
 
   const mincho = face("Seiji Sample Mincho Regular");
@@ -27,7 +31,7 @@
   watch("#tsukimiso", gothic, face("Seiji Setting Gothic", 700));
   watch(".seiji-forms", mincho, gothic, rounded);
   watch(".asebi-poem", face("Asebi Cover", 300));
-  watch(".asebi-reading", reading);
+  watch(".asebi-reading-quote", reading);
   watch("#technical .font-intro-lead", reading);
   const sample = document.body.dataset.product === "asebi" ? reading : mincho;
   watch(".font-trial-example", sample);
@@ -85,7 +89,7 @@
   }
 
   function notice(group) {
-    const box = document.createElement("div");
+    const box = document.createElement(group.caption ? "span" : "div");
     box.className = "specimen-notice";
     const message = document.createElement("span");
     message.setAttribute("role", "status");
@@ -98,7 +102,12 @@
     });
     box.append(message, button);
     const container = group.container;
-    if (group.cover) group.cover.append(box);
+    if (group.caption) {
+      const title = group.caption.querySelector("cite").textContent;
+      button.setAttribute("aria-label", title + "の書体を再読み込み");
+      // Keep the type label's dimensions when it doubles as a status line.
+      (group.caption.querySelector("small") || group.caption).append(box);
+    } else if (group.cover) group.cover.append(box);
     else if (container.matches(".font-trial-example")) container.before(box);
     else if (container.matches(".font-features, #technical .font-intro-lead")) container.querySelector("h2").after(box);
     else if (container.matches(".examples, .trial")) container.append(box);
@@ -107,15 +116,19 @@
     return {box, button, message};
   }
 
-  // WebKit can report an error during the first layout and then replace the
-  // face without a loadingdone event. Re-read the live set before warning.
-  function confirmError(key) {
-    if (errors.has(key)) return;
+  // A null timer marks a condition that persisted through the grace period.
+  function track(timers, key, active, wait) {
+    if (!active) {
+      clearTimeout(timers.get(key));
+      timers.delete(key);
+      return;
+    }
+    if (timers.has(key)) return;
     const timer = setTimeout(() => {
-      errors.set(key, null);
+      timers.set(key, null);
       update();
-    }, washi || coverFonts.has(key) ? 500 : 80);
-    errors.set(key, timer);
+    }, wait);
+    timers.set(key, timer);
   }
 
   const priority = {unloaded: 0, error: 1, loading: 2, loaded: 3};
@@ -130,30 +143,20 @@
       const previous = current.get(key);
       if (!previous || priority[font.status] > priority[previous.status]) current.set(key, font);
     }
+    // WebKit can report "error" for a face while its initial request is
+    // still in flight. Recheck the live set on load before offering a retry.
+    const starting = document.readyState !== "complete" && document.fonts.status === "loading";
     for (const key of watched) {
       const font = current.get(key);
-      if (font?.status === "error") {
-        confirmError(key);
-      } else if (errors.has(key)) {
-        clearTimeout(errors.get(key));
-        errors.delete(key);
+      const loading = font?.status === "loading";
+      const error = font?.status === "error";
+      track(errors, key, error && !starting, 500);
+      if (!washi && !coverFonts.has(key)) {
+        track(delays, key, loading || error, 1600);
       }
-      if (!font) continue;
-      if (font.status === "loading" && !observed.has(font)) {
+      if (loading && !observed.has(font)) {
         observed.add(font);
-        if (washi || coverFonts.has(key)) {
-          // A slow connection alone does not indicate a failed font.
-          font.loaded.then(update, update);
-          continue;
-        }
-        const timer = setTimeout(() => {
-          if (font.status === "loading") {
-            delayed.add(font);
-            update();
-          }
-        }, 1600);
-        const settled = () => { clearTimeout(timer); update(); };
-        font.loaded.then(settled, settled);
+        font.loaded.then(update, update);
       }
     }
     for (const group of groups) {
@@ -168,15 +171,12 @@
         const status = current.get(fonts[0])?.status;
         group.cover.toggleAttribute("data-cover-wait", status === "loading" || status === "error");
       }
-      const affected = fonts.filter(key => {
-        const font = current.get(key);
-        return errors.get(key) === null || (font?.status === "loading" && delayed.has(font));
-      }).map(key => current.get(key));
-      const visible = affected.length > 0;
+      const failed = fonts.filter(key => errors.get(key) === null);
+      const visible = failed.length > 0 || fonts.some(key => delays.get(key) === null);
       if (!visible && !group.ui) continue;
       if (!group.ui) group.ui = notice(group);
       const {box, message, button} = group.ui;
-      group.failed = affected.filter(f => f.status === "error");
+      group.failed = failed.map(key => current.get(key));
       const busy = fonts.some(key => pending.has(key));
       if (!visible) {
         if (document.activeElement === button && settings) {
@@ -200,7 +200,9 @@
       const text = busy ? "書体を再読み込み中です。" : group.failed.length ?
         "見本の書体を読み込めませんでした。" : "見本の書体を読み込み中です。";
       let note = text;
-      if (washi) {
+      if (group.caption) {
+        note = busy ? "再読み込み中" : group.failed.length ? "代替書体を使用" : "書体を読み込み中";
+      } else if (washi) {
         if (!busy) note = "端末の書体で表示中です。";
         if (settings) {
           const name = document.getElementById("face").selectedOptions[0].textContent;
@@ -219,6 +221,7 @@
   const coverFonts = new Set(groups.filter(group => group.cover).flatMap(group => group.fonts));
   const watched = new Set(groups.flatMap(group => group.fonts));
   const observed = new WeakSet();
+  window.addEventListener("load", update);
   window.addEventListener("pageshow", update);
   window.addEventListener("resize", update);
   document.addEventListener("visibilitychange", update);

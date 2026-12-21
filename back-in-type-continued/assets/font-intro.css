@@ -143,10 +143,47 @@
   color: var(--subtle);
 }
 .cover-motion-specimen .specimen-notice span {flex: 0 1 auto}
-.font-intro .seiji-cover-figure[data-specimen-unavailable] {flex-wrap: wrap}
-.seiji-cover-figure .specimen-notice {flex-basis: 100%; margin: 0}
+/* Keep the quotation and its source in place. The caption follows the
+   writing direction of the specimen, including the vertical Seiji example. */
+:is(.asebi-reading-quote, .seiji-settings) figcaption .specimen-notice {
+  gap: 0 1em;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  font-size: .75rem;
+  color: inherit;
+}
+:is(.asebi-reading-quote, .seiji-settings) figcaption .specimen-notice span {flex: none}
+:is(.asebi-reading-quote, .seiji-settings) figcaption .specimen-notice button {
+  position: relative;
+  min-block-size: 0;
+  font: inherit;
+  writing-mode: inherit;
+}
+:is(.asebi-reading-quote, .seiji-settings) figcaption .specimen-notice button::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: -.3em;
+  block-size: max(100%, 44px);
+}
+.asebi-reading-quote figcaption .specimen-notice {
+  min-block-size: 44px;
+  margin-block-end: -44px;
+}
+.seiji-settings [data-specimen-unavailable] figcaption small {
+  position: relative;
+  visibility: hidden;
+}
+.seiji-settings figcaption small .specimen-notice {
+  position: absolute;
+  inset: 0;
+  display: block;
+  visibility: visible;
+  text-align: inherit;
+}
+.seiji-settings figcaption .specimen-notice button {margin-inline-start: 1em}
 .examples .specimen-notice {grid-column: 1 / -1}
 .seiji-forms[data-specimen-unavailable] .seiji-forms-row,
-.seiji-page .seiji-reading[data-specimen-unavailable] figcaption small,
-.seiji-cover-figure[data-specimen-unavailable] figcaption small,
-.seiji-setting[data-specimen-unavailable] figcaption small {display: none}
+.seiji-page .seiji-reading[data-specimen-unavailable] figcaption small {display: none}
