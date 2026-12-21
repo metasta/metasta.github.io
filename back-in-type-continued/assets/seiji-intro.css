@@ -147,6 +147,7 @@
   .seiji-setting--prose blockquote { font-size: min(1rem, 6.45cqi); }
 }
 .seiji-setting figcaption { margin-block-start: 18px; color: var(--subtle); font-size: .8125rem; }
+.seiji-page .font-intro-reading-quote figcaption small,
 .seiji-setting figcaption small, .seiji-setting-vertical-note { display: block; font-size: .75rem; margin-block-start: 4px; }
 
 @media (forced-colors: active) {
