@@ -108,7 +108,7 @@
   async function loadTrial() {
     // Switching presets or deleting text does not require the full fonts.
     if (installed === "full") return;
-    var mode = Array.from(input.value).every(char => presetChars.has(char)) ? "preset" : "full";
+    var mode = Array.from(lab.previewText).every(char => presetChars.has(char)) ? "preset" : "full";
     if (requested === mode) return;
     requested = mode;
     if (installed === mode) {
@@ -138,7 +138,7 @@
   }
 
   function loadForControl(event) {
-    if (!event.isComposing && event.target.matches("input, select")) loadTrial();
+    if (!event.isComposing && event.target.matches("input, textarea, select")) loadTrial();
   }
 
   form.addEventListener("focusin", loadForControl);

@@ -1,4 +1,5 @@
 (() => {
+  if (!window.createTrialInput) return;
   const controls = document.querySelector("[data-asebi-controls]");
   const loadingStatus = document.querySelector("[data-asebi-loading]");
   const fontStatus = document.querySelector("[data-asebi-font-status]");
@@ -47,22 +48,17 @@
     retry.hidden = !failed;
   }
 
-  const segmenter = typeof Intl.Segmenter === "function"
-    ? new Intl.Segmenter("ja", {granularity: "grapheme"}) : null;
+  const readPreview = window.createTrialInput(input, () => {
+    select.value = "custom";
+    citation.hidden = true;
+    updatePreview();
+    loadTrial();
+  });
+  let preview;
 
   const isVariation = point =>
     (point >= 0xFE00 && point <= 0xFE0F) || (point >= 0xE0100 && point <= 0xE01EF);
   const isIVS = point => point >= 0xE0100 && point <= 0xE01EF;
-
-  function clusters(text) {
-    if (segmenter) return Array.from(segmenter.segment(text), part => part.segment);
-    const parts = [];
-    for (const char of text) {
-      if (parts.length && isVariation(char.codePointAt(0))) parts[parts.length - 1] += char;
-      else parts.push(char);
-    }
-    return parts;
-  }
 
   function canDisplay(cluster, points) {
     if (/^\s+$/u.test(cluster)) return true;
@@ -202,11 +198,17 @@
     frame.setAttribute("aria-describedby", featureNote.id);
   }
 
+  function updatePreview() {
+    const next = readPreview(presets.get(select.value)?.preview ?? input.value);
+    if (preview?.text === next.text) return;
+    preview = next;
+    renderInput();
+  }
+
   function renderInput() {
     units = [];
-    const preview = presets.get(select.value)?.preview ?? input.value;
     if (!coverage) {
-      output.textContent = preview;
+      output.textContent = preview.text;
       renderAnnotations();
       return;
     }
@@ -222,7 +224,7 @@
       node = document.createTextNode("");
       text = "";
     }
-    for (const cluster of clusters(preview)) {
+    for (const cluster of preview.parts) {
       const points = Array.from(cluster, char => char.codePointAt(0));
       const [base, selector] = points;
       if (!canDisplay(cluster, points)) {
@@ -263,14 +265,8 @@
     citation.replaceChildren();
     if (preset?.citation) citation.append(preset.citation.cloneNode(true));
     citation.hidden = !preset?.citation;
-    renderInput();
+    updatePreview();
     if (preset) frame.scrollLeft = 0;
-  }
-
-  function updateCustomText() {
-    select.value = "custom";
-    citation.hidden = true;
-    renderInput();
   }
 
   select.addEventListener("change", () => {
@@ -323,19 +319,6 @@
       commitSizeNumber();
     }
   });
-  input.addEventListener("input", event => {
-    if (!event.isComposing) {
-      updateCustomText();
-      loadTrial();
-    }
-  });
-  input.addEventListener("compositionend", () => {
-    if (input.value !== presets.get(select.value)?.text) {
-      updateCustomText();
-      loadTrial();
-    }
-  });
-
   function loadScript(key, selector) {
     if (window[key]) return Promise.resolve(window[key]);
     return new Promise((resolve, reject) => {

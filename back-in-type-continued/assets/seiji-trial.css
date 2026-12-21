@@ -49,28 +49,6 @@
   margin-block: 0 22px;
 }
 
-.seiji-trial .lab-text-entry {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: stretch;
-  min-inline-size: 0;
-  border: 1px solid var(--field-border);
-  border-radius: 3px;
-  background: var(--soft);
-}
-
-.seiji-trial .lab-text-entry input[type="text"] {
-  block-size: calc(var(--lab-control-size) - 2px);
-  padding-inline: 12px;
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-}
-
-.seiji-trial .lab-text-entry input:focus-visible {
-  outline-offset: -3px;
-}
-
 .seiji-trial .lab-select-trigger {
   position: relative;
   display: flex;
@@ -218,6 +196,7 @@
 }
 
 .seiji-trial .sample-text br {display: none}
+.seiji-trial [data-preset="custom"] .sample-text br,
 .seiji-trial [data-preset="forms"] .sample-text br,
 .seiji-trial [data-fit-lines][data-layout="grid"][data-direction="horizontal"] .sample-text br {
   display: inline;

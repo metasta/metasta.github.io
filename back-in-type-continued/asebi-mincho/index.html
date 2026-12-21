@@ -27,9 +27,10 @@
  <link rel="stylesheet" href="../assets/select-controls.css?v=efd12e32f105">
  <link rel="stylesheet" href="../assets/asebi.css?v=005c9cc0f8a8">
  <link rel="stylesheet" href="../assets/font-intro.css?v=5af7236c27f6">
- <link rel="stylesheet" href="../assets/font-features.css?v=47eb21466bb5">
- <link rel="stylesheet" href="../assets/asebi-intro.css?v=6a4a5278dc83">
- <script src="../assets/asebi.js?v=58217df21c47" defer></script>
+ <link rel="stylesheet" href="../assets/font-features.css?v=a1620dae1bbc">
+ <link rel="stylesheet" href="../assets/asebi-intro.css?v=3898792b008e">
+ <script src="../assets/trial-input.js?v=e67e4bc63a59" defer></script>
+ <script src="../assets/asebi.js?v=b98fda3fdef5" defer></script>
  <script src="../assets/font-ivs-copy.js?v=0bdba8b6a8ab" defer></script>
  <script src="../assets/specimen-fonts.js?v=457d2e04dcf0" defer></script>
 </head>
@@ -103,7 +104,7 @@
    <div class="asebi-reading-options b-trial-settings">
     <div class="asebi-editor lab-text-entry" id="asebi-editor">
      <label class="visually-hidden" for="asebi-input">試し書きの文章</label>
-     <textarea id="asebi-input" rows="1" placeholder="ここに文章を入力"></textarea>
+     <textarea id="asebi-input" rows="1" aria-describedby="trial-limit" autocomplete="off" spellcheck="false" placeholder="ここに文章を入力"></textarea>
      <div class="lab-select-trigger lab-preset-trigger">
       <label class="visually-hidden" for="asebi-preset">文例を選ぶ</label>
       <svg class="lab-chevron" aria-hidden="true" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m1 1 4 4 4-4"/></svg>
@@ -147,6 +148,7 @@
      <span>px</span>
     </div>
    </div>
+   <p class="trial-limit" id="trial-limit" role="status"></p>
    <div class="b-preview">
     <div class="asebi-output-frame" id="asebi-output-frame" data-sample-appearance="page" role="region" aria-label="馬酔木明朝での表示" tabindex="0">
      <div class="asebi-output-content">

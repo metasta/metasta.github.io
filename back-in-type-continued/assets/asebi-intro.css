@@ -51,29 +51,6 @@
   gap: 8px 12px;
   margin-block: 0 22px;
 }
-.asebi-b .lab-text-entry {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: stretch;
-  min-inline-size: 0;
-  border: 1px solid var(--field-border);
-  border-radius: 3px;
-  background: var(--soft);
-}
-.asebi-b .lab-text-entry textarea {
-  block-size: calc(var(--lab-control-size) - 2px);
-  min-block-size: 0;
-  padding: calc((var(--lab-control-size) - 2px - 1.5em) / 2) 12px;
-  border: 0;
-  background: transparent;
-  color: var(--ink);
-  line-height: 1.5;
-  white-space: pre;
-  overflow: auto;
-  scrollbar-width: none;
-  resize: none;
-}
-.asebi-b .lab-text-entry textarea:focus-visible {outline-offset: -3px}
 .asebi-b .lab-select-trigger {
   position: relative;
   display: flex;

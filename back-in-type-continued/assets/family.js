@@ -16,11 +16,15 @@ window.startFamilyFontLab = function (root, manifest, presets, startAnnotations)
   var credits = Array.from(root.querySelectorAll("[data-font-lab-credit]"));
   var slider = form.elements.namedItem("sample-size-range");
   var number = form.elements.namedItem("sample-size");
-  var segmenter = window.Intl && Intl.Segmenter ? new Intl.Segmenter("ja", {granularity: "grapheme"}) : null;
+  if (!window.createTrialInput) return;
+  var readPreview = window.createTrialInput(text, function () {
+    preset.value = "custom";
+    updatePreview();
+  });
+  var preview;
   var cards = Array.from(canvas.querySelectorAll("[data-sample-card]"));
   var annotations;
   var tables;
-  var composing = false;
   var manualSize = false;
   var compactSize = 0;
   function selectText() {
@@ -37,15 +41,6 @@ window.startFamilyFontLab = function (root, manifest, presets, startAnnotations)
     if (createAnnotations) annotations = createAnnotations(root, canvas, cards, coverage);
     renderText();
   }
-  function clusters(value) {
-    if (segmenter) return Array.from(segmenter.segment(value), function (part) { return part.segment; });
-    return Array.from(value).reduce(function (parts, char) {
-      var cp = char.codePointAt(0);
-      if (((cp >= 0xFE00 && cp <= 0xFE0F) || (cp >= 0xE0100 && cp <= 0xE01EF)) && parts.length) parts[parts.length - 1] += char;
-      else parts.push(char);
-      return parts;
-    }, []);
-  }
   function supported(cluster, table) {
     if (/^[\s]+$/.test(cluster)) return true;
     var cps = Array.from(cluster, function (char) { return char.codePointAt(0); });
@@ -57,16 +52,19 @@ window.startFamilyFontLab = function (root, manifest, presets, startAnnotations)
       return table.codepoints.has(cp);
     });
   }
+  function updatePreview() {
+    var next = readPreview(presets[preset.value] || text.value);
+    if (preview?.text === next.text && canvas.dataset.preset === preset.value) return;
+    preview = next;
+    renderText();
+  }
   function renderText() {
-    if (composing) return;
-    var normalized = text.value.replace(/[\r\n\u2028\u2029]+/g, " ");
-    if (text.value !== normalized) text.value = normalized;
     credits.forEach(function (credit) {
       credit.hidden = !tables || credit.dataset.fontLabCredit !== preset.value;
     });
     if (!tables) return;
     canvas.dataset.preset = preset.value;
-    var parts = clusters(presets[preset.value] || text.value);
+    var parts = preview.parts;
     var allMissing = new Set();
     cards.forEach(function (card) {
       var paragraph = card.querySelector(".sample-text");
@@ -110,7 +108,7 @@ window.startFamilyFontLab = function (root, manifest, presets, startAnnotations)
       if (annotations) annotations.setRuns(card, runs);
     });
     var missing = Array.from(allMissing);
-    var message = !text.value.trim() ? "見本の文を入力してください。" : missing.length ? "未収録の文字 " + missing.slice(0, 16).join("・") + (missing.length > 16 ? " ほか" : "") + "。見本では □ で表示します。" : "入力した文字は、どの書体・太さでも表示できます。";
+    var message = !preview.text.trim() ? "見本の文を入力してください。" : missing.length ? "未収録の文字 " + missing.slice(0, 16).join("・") + (missing.length > 16 ? " ほか" : "") + "。見本では □ で表示します。" : "見本の文字は、どの書体・太さでも表示できます。";
     if (status.textContent !== message) status.textContent = message;
     status.classList.toggle("visually-hidden", !missing.length);
     if (annotations) annotations.update();
@@ -145,14 +143,8 @@ window.startFamilyFontLab = function (root, manifest, presets, startAnnotations)
   }
   preset.addEventListener("change", function () {
     selectText();
-    renderText();
+    updatePreview();
   });
-  text.addEventListener("compositionstart", function () { composing = true; });
-  text.addEventListener("input", function (event) {
-    preset.value = "custom";
-    if (!event.isComposing) renderText();
-  });
-  text.addEventListener("compositionend", function () { composing = false; renderText(); });
   slider.addEventListener("input", function () { manualSize = true; setSize(slider.value); });
   number.addEventListener("input", function () {
     manualSize = true;
@@ -174,14 +166,19 @@ window.startFamilyFontLab = function (root, manifest, presets, startAnnotations)
     manualSize = false;
     setSize(compactSize || slider.defaultValue);
     setLayout();
-    renderText();
+    updatePreview();
   });
   selectText();
+  updatePreview();
   setSize(slider.value);
   setLayout();
   form.hidden = false;
   if (manifest) setResources(manifest, startAnnotations);
-  return {setResources: setResources, setCompactSize: setCompactSize};
+  return {
+    setResources: setResources,
+    setCompactSize: setCompactSize,
+    get previewText() { return preview.text; }
+  };
 };
 
 if (!document.querySelector("[data-seiji-trial]")) {

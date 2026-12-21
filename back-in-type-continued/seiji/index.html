@@ -32,10 +32,11 @@
 <link rel="stylesheet" href="../assets/seiji.css?v=cbe525e04154">
 <link rel="stylesheet" href="../assets/seiji-setting-fonts.css?v=6b1fb2c9d3a3">
 <link rel="stylesheet" href="../assets/seiji-intro.css?v=e6f05765a721">
-<link rel="stylesheet" href="../assets/font-features.css?v=47eb21466bb5">
-<link rel="stylesheet" href="../assets/seiji-trial.css?v=a0456d410807">
-<script src="../assets/family.js?v=1520deb768fe" defer></script>
-<script src="../assets/seiji-trial.js?v=d6f577ad4c90" defer></script>
+<link rel="stylesheet" href="../assets/font-features.css?v=a1620dae1bbc">
+<link rel="stylesheet" href="../assets/seiji-trial.css?v=877df4c3a60f">
+<script src="../assets/trial-input.js?v=e67e4bc63a59" defer></script>
+<script src="../assets/family.js?v=d5846a8fd5cd" defer></script>
+<script src="../assets/seiji-trial.js?v=eac96346be16" defer></script>
 <script src="../assets/font-ivs-copy.js?v=0bdba8b6a8ab" defer></script>
 <noscript><style>.appearance-control,.reading-controls,.font-lab-controls{display:none}</style></noscript>
 <script src="../assets/specimen-fonts.js?v=457d2e04dcf0" defer></script>
@@ -130,7 +131,7 @@
   <div class="lab-options">
    <div class="lab-text-entry">
     <label class="visually-hidden" for="sample-text">試し書きの文章</label>
-    <input id="sample-text" name="sample-text" type="text" value="図書室で読む。" placeholder="ここに文章を入力" maxlength="400" autocomplete="off" spellcheck="false">
+    <textarea id="sample-text" name="sample-text" rows="1" placeholder="ここに文章を入力" aria-describedby="trial-limit" autocomplete="off" spellcheck="false">図書室で読む。</textarea>
     <div class="lab-select-trigger lab-preset-trigger">
      <label class="visually-hidden" for="sample-preset">文例を選ぶ</label>
      <svg class="lab-chevron" aria-hidden="true" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m1 1 4 4 4-4"/></svg>
@@ -186,6 +187,7 @@
     </div>
    </fieldset>
   </div>
+  <p class="trial-limit" id="trial-limit" role="status"></p>
   <div class="seiji-trial-feedback" data-seiji-trial-feedback>
    <p class="seiji-trial-status" data-seiji-trial-status role="status">入力欄や設定を選ぶと、見本を読み込みます。</p>
    <button type="button" class="seiji-trial-retry" data-seiji-trial-retry hidden>再読み込み</button>

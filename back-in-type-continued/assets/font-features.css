@@ -132,3 +132,41 @@
     }
   }
 }
+
+:is(.asebi-b, .seiji-trial) .lab-text-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  min-inline-size: 0;
+  border: 1px solid var(--field-border);
+  border-radius: 3px;
+  background: var(--soft);
+}
+:is(.asebi-b, .seiji-trial) .lab-text-entry textarea {
+  block-size: calc(var(--lab-control-size) - 2px);
+  min-block-size: 0;
+  min-inline-size: 0;
+  font-size: 16px;
+  padding: calc((var(--lab-control-size) - 2px - 1.5em) / 2) 12px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  line-height: 1.5;
+  white-space: pre;
+  overflow: auto;
+  scrollbar-width: none;
+  resize: none;
+}
+:is(.asebi-b, .seiji-trial) .lab-text-entry textarea:focus-visible {outline-offset: -3px}
+
+.trial-limit:not(:empty) {
+  margin-block: 0 16px;
+  color: var(--subtle);
+  font-size: .875rem;
+  line-height: 1.7;
+}
+.trial-limit span {
+  display: inline-block;
+  max-inline-size: 100%;
+  text-wrap: balance;
+}
