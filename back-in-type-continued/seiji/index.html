@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="../assets/font-features.css?v=ae8bcfbf169e">
 <link rel="stylesheet" href="../assets/seiji-trial.css?v=a0456d410807">
 <script src="../assets/family.js?v=1520deb768fe" defer></script>
-<script src="../assets/seiji-trial.js?v=a014aa0a451e" defer></script>
+<script src="../assets/seiji-trial.js?v=d6f577ad4c90" defer></script>
 <script src="../assets/font-ivs-copy.js?v=0bdba8b6a8ab" defer></script>
 <noscript><style>.appearance-control,.reading-controls,.font-lab-controls{display:none}</style></noscript>
 <script src="../assets/specimen-fonts.js?v=457d2e04dcf0" defer></script>
@@ -190,6 +190,7 @@
    <p class="seiji-trial-status" data-seiji-trial-status role="status">入力欄や設定を選ぶと、見本を読み込みます。</p>
    <button type="button" class="seiji-trial-retry" data-seiji-trial-retry hidden>再読み込み</button>
   </div>
+  <div data-seiji-trial-output>
    <div class="specimen-canvas" data-font-lab-canvas data-layout="grid" data-direction="horizontal" data-sample-appearance="page" aria-label="青磁の書体見本">
 <figure class="sample-card" data-sample-card data-font-file="serif-regular">
  <figcaption id="label-serif-regular"><span>明朝</span><span class="sample-weight">Regular</span></figcaption>
@@ -223,6 +224,7 @@
    <span data-trial-note="context" hidden><b>登録語</b> フォント内の辞書に登録された語 <span class="seiji-trial-legend-change"><span class="seiji-trial-legend-swatch" aria-hidden="true"></span>自動切替の対象字</span></span>
   </p>
   <p class="lab-coverage visually-hidden" id="coverage-status" role="status" aria-live="polite" aria-atomic="true">書体見本の収録範囲を確認できます。</p>
+  </div>
  </form>
 </div>
 
@@ -239,12 +241,12 @@
  <template data-seiji-preset="forms" data-title="正字の書き分け">余韻　余&#xE0100;は
 弁論　花弁</template>
  <template data-seiji-trial-resources>
-  <link rel="preload" as="font" href="https://metasta.github.io/seiji-fonts/web/releases/v1.001/SeijiMincho-Regular-f4c4adde82eed247.woff2" data-family="Seiji Trial Serif" data-weight="400">
-  <link rel="preload" as="font" href="https://metasta.github.io/seiji-fonts/web/releases/v1.001/SeijiMincho-Bold-7ff9d35eb09577d5.woff2" data-family="Seiji Trial Serif" data-weight="700">
-  <link rel="preload" as="font" href="https://metasta.github.io/seiji-fonts/web/releases/v1.001/SeijiGothic-Regular-90e4fa7b70d3619c.woff2" data-family="Seiji Trial Sans" data-weight="400">
-  <link rel="preload" as="font" href="https://metasta.github.io/seiji-fonts/web/releases/v1.001/SeijiGothic-Bold-920a363fb3571a15.woff2" data-family="Seiji Trial Sans" data-weight="700">
-  <link rel="preload" as="font" href="https://metasta.github.io/seiji-fonts/web/releases/v1.001/SeijiMaruGothic-Regular-3828bd0b60734fe6.woff2" data-family="Seiji Trial Rounded" data-weight="400">
-  <link rel="preload" as="font" href="https://metasta.github.io/seiji-fonts/web/releases/v1.001/SeijiMaruGothic-Bold-c88c863fafc0e8dd.woff2" data-family="Seiji Trial Rounded" data-weight="700">
+  <link rel="preload" as="font" href="https://metasta.github.io/seiji-fonts/web/releases/v1.001/SeijiMincho-Regular-f4c4adde82eed247.woff2" data-family="Seiji Trial Serif" data-weight="400" data-preset-src="../assets/fonts/seiji-serif-regular-trial.woff2?v=39612c1d0337">
+  <link rel="preload" as="font" href="https://metasta.github.io/seiji-fonts/web/releases/v1.001/SeijiMincho-Bold-7ff9d35eb09577d5.woff2" data-family="Seiji Trial Serif" data-weight="700" data-preset-src="../assets/fonts/seiji-serif-bold-trial.woff2?v=628aa804d66d">
+  <link rel="preload" as="font" href="https://metasta.github.io/seiji-fonts/web/releases/v1.001/SeijiGothic-Regular-90e4fa7b70d3619c.woff2" data-family="Seiji Trial Sans" data-weight="400" data-preset-src="../assets/fonts/seiji-sans-regular-trial.woff2?v=a60b016f9fa2">
+  <link rel="preload" as="font" href="https://metasta.github.io/seiji-fonts/web/releases/v1.001/SeijiGothic-Bold-920a363fb3571a15.woff2" data-family="Seiji Trial Sans" data-weight="700" data-preset-src="../assets/fonts/seiji-sans-bold-trial.woff2?v=93896d105e4c">
+  <link rel="preload" as="font" href="https://metasta.github.io/seiji-fonts/web/releases/v1.001/SeijiMaruGothic-Regular-3828bd0b60734fe6.woff2" data-family="Seiji Trial Rounded" data-weight="400" data-preset-src="../assets/fonts/seiji-rounded-regular-trial.woff2?v=6a48b246f118">
+  <link rel="preload" as="font" href="https://metasta.github.io/seiji-fonts/web/releases/v1.001/SeijiMaruGothic-Bold-c88c863fafc0e8dd.woff2" data-family="Seiji Trial Rounded" data-weight="700" data-preset-src="../assets/fonts/seiji-rounded-bold-trial.woff2?v=9a4a30f0f292">
   <script src="../assets/seiji-coverage-1.001.js?v=af8c1055aab2" data-trial-coverage></script>
   <script src="../assets/trial-calt.js?v=91bb9d21952d" data-trial-calt></script>
   <script src="../assets/seiji-trial-annotations.js?v=45d790d25939" data-trial-annotations></script>

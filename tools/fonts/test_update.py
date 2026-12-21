@@ -30,6 +30,16 @@ class UpdateTests(unittest.TestCase):
         for parts in samples.values():
             self.assertNotIn("ゴ", chars_for(parts))
 
+    def test_trial_subsets_include_all_presets_and_selectors_only(self):
+        samples = SeijiText("""
+            <p class="seiji-mincho">静</p>
+            <template data-seiji-preset="a" data-title="例">花弁
+花</template>
+            <template data-seiji-preset="b">余&#xE0100;　余韻</template>
+            <template data-seiji-trial-resources>除外</template>""")
+        self.assertEqual(chars_for(samples.presets), "".join(sorted("花弁余韻　\U000E0100")))
+        self.assertNotIn("韻", chars_for(samples.text["serif-regular-sample"]))
+
     def test_no_writes_before_finish_and_no_clobbering_edits(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

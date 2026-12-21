@@ -156,6 +156,7 @@ class SeijiText(HTMLParser):
     def __init__(self, page):
         super().__init__()
         self.stack = []
+        self.presets = []
         # Retain the existing measurement and comparison glyphs.
         self.text = {"serif-regular-sample": ["走餘花"], "rounded-regular-sample": ["走"],
                      "rounded-bold-sample": ["朝あさの音おと"], "sans-bold-cover": [],
@@ -168,6 +169,8 @@ class SeijiText(HTMLParser):
             return
         group = self.stack[-1][1] if self.stack else None
         classes = dict(attrs).get("class", "").split()
+        if tag == "template" and "data-seiji-preset" in dict(attrs):
+            group = "trial"
         for cls, key in (("seiji-reading-text", "rounded-regular-sample"),
                          ("seiji-gothic-bold", "sans-bold-cover"),
                          ("seiji-mincho", "serif-regular-sample"),
@@ -187,7 +190,9 @@ class SeijiText(HTMLParser):
             self.stack.pop()
 
     def handle_data(self, data):
-        if self.stack and self.stack[-1][1] and data.strip():
+        if self.stack and self.stack[-1][1] == "trial":
+            self.presets.append(data)
+        elif self.stack and self.stack[-1][1] and data.strip():
             self.text[self.stack[-1][1]].append(data)
 
 

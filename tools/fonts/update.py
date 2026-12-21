@@ -125,7 +125,7 @@ def generate(site, archive, page, version, asebi, published):
     kanji, others = inventory(archive, asebi)
     if not kanji or (not asebi and not others) or kanji & others:
         raise ValueError("Invalid character lists")
-    samples = (SpecimenText if asebi else SeijiText)(page).text
+    samples = (SpecimenText if asebi else SeijiText)(page)
     nagame = None if asebi else NagameText(site.text("nagame/index.html"))
     manifest = {}
     for key, stem in ({"asebi": "AsebiMincho2-Light"} if asebi else FACES).items():
@@ -146,7 +146,9 @@ def generate(site, archive, page, version, asebi, published):
                     filename = f"seiji-{key}-nagame.woff2"
                     characters = nagame.characters(key, source.getBestCmap())
                     site.put("assets/fonts/" + filename, render(data, filename, characters))
-        for group, parts in samples.items():
+            filename = f"seiji-{key}-trial.woff2"
+            site.put("assets/fonts/" + filename, render(data, filename, chars_for(samples.presets)))
+        for group, parts in samples.text.items():
             if not asebi and not group.startswith(key + "-"):
                 continue
             filename = f"asebi-{group}.woff2" if asebi else f"seiji-{group}-{version}.woff2"
@@ -221,7 +223,9 @@ def build(site, project, local=None):
             site.put(css, update_paths(site.text(css)))
             site.refresh(css, r"fonts/seiji-[\w.-]+\.woff2", 4 if "sample" in css else 2)
         site.put(name, update_paths(page))
-        site.refresh(name, r"\.\./assets/(?:fonts/seiji-[\w.-]+\.woff2|seiji-(?:sample|setting)-fonts\.css|seiji-coverage-[\d.]+\.js)", 4)
+        for key in FACES:
+            site.refresh(name, rf"\.\./assets/fonts/seiji-{key}-trial\.woff2")
+        site.refresh(name, r"\.\./assets/(?:fonts/seiji-rounded-regular-sample-[\d.]+\.woff2|seiji-(?:sample|setting)-fonts\.css|seiji-coverage-[\d.]+\.js)", 4)
 
     # A leftover local file must not conceal a stale URL in the new page.
     files = [name, "assets/asebi.css"] if asebi else [
