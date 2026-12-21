@@ -6,7 +6,6 @@
   const delays = new Map();
   const pending = new Set();
   const errors = new Map();
-  const originals = new Map();
   const familyName = name => name.replace(/["']/g, "");
   const weightOf = value => value === "bold" ? 700 : Number(value) || 400;
   function face(name, weight = 400) {
@@ -29,14 +28,8 @@
   watch(".seiji-reading", rounded);
   watch(".seiji-cover-figure", face("Seiji Cover Gothic", 700), mincho);
   watch("#tsukimiso", gothic, face("Seiji Setting Gothic", 700));
-  watch(".seiji-forms", mincho, gothic, rounded);
   watch(".asebi-poem", face("Asebi Cover", 300));
   watch(".asebi-reading-quote", reading);
-  watch("#technical .font-intro-lead", reading);
-  const sample = document.body.dataset.product === "asebi" ? reading : mincho;
-  watch(".font-trial-example", sample);
-  watch(".font-features", sample);
-
   const washi = document.getElementById("washi");
   if (washi) {
     const regular = face("Nagame Mincho");
@@ -108,8 +101,6 @@
       // Keep the type label's dimensions when it doubles as a status line.
       (group.caption.querySelector("small") || group.caption).append(box);
     } else if (group.cover) group.cover.append(box);
-    else if (container.matches(".font-trial-example")) container.before(box);
-    else if (container.matches(".font-features, #technical .font-intro-lead")) container.querySelector("h2").after(box);
     else if (container.matches(".examples, .trial")) container.append(box);
     else if (container.matches(".night-example")) container.querySelector("figcaption").append(box);
     else container.prepend(box);
@@ -190,12 +181,6 @@
         group.ui = null;
       }
       container.toggleAttribute("data-specimen-unavailable", visible);
-      // The literal input (e.g. 余) alone could contradict the example (餘).
-      for (const sample of container.querySelectorAll("samp.font-feature-result, samp.font-feature-glyph")) {
-        if (!originals.has(sample)) originals.set(sample, sample.textContent);
-        const value = visible ? sample.getAttribute("aria-label") : originals.get(sample);
-        if (value && sample.textContent !== value) sample.textContent = value;
-      }
       if (!visible) continue;
       const text = busy ? "書体を再読み込み中です。" : group.failed.length ?
         "見本の書体を読み込めませんでした。" : "見本の書体を読み込み中です。";
@@ -209,8 +194,6 @@
           const label = name + "を再読み込み";
           if (button.textContent !== label) button.textContent = label;
         }
-      } else if (!group.cover && !container.matches(".seiji-forms")) {
-        note += "\n代替書体での表示です。";
       }
       if (message.textContent !== note) message.textContent = note;
       button.hidden = !group.failed.length;

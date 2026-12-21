@@ -12,6 +12,7 @@ from zipfile import ZipFile
 from fontTools.ttLib import TTFont
 
 import releases
+from figures import EXAMPLES, embed_figures, outlines
 from trial import coverage
 from webfonts import NagameText, SpecimenText, SeijiText, chars_for, render, verify_full
 
@@ -157,6 +158,7 @@ def generate(site, archive, page, version, asebi, published):
     samples = (SpecimenText if asebi else SeijiText)(page)
     nagame = None if asebi else NagameText(site.text("nagame/index.html"))
     manifest = {}
+    drawings = {}
     for key, stem in ({"asebi": "AsebiMincho2-Light"} if asebi else FACES).items():
         data = archive.read(stem + ".otf")
         with TTFont(BytesIO(data)) as font:
@@ -165,6 +167,8 @@ def generate(site, archive, page, version, asebi, published):
                     not (kanji | others) <= font.getBestCmap().keys()):
                 raise ValueError(f"Unexpected font or missing characters: {stem}")
             manifest[key] = coverage(font, asebi=asebi)
+            if key in EXAMPLES:
+                drawings.update(outlines(font, data, key))
         if asebi:
             filename = stem + ".woff2"
             site.put("assets/fonts/" + filename, render(data, filename))
@@ -188,6 +192,7 @@ def generate(site, archive, page, version, asebi, published):
             elif group == "rounded-regular-sample":
                 page = embed_cover(page, filename, subset, "Seiji Sample Rounded", 400)
 
+    page = embed_figures(page, drawings)
     page = check_ivs(page, manifest)
     if asebi:
         page = replace_once(page, r'漢字[0-9,]+字', f'漢字{len(kanji):,}字')

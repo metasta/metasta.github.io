@@ -6,29 +6,40 @@ import unittest
 from unittest.mock import patch
 
 import releases
+from figures import embed_figures
 from update import Site, check_ivs, replace_once, seiji_tables
 from webfonts import SeijiText, SpecimenText, chars_for
 
 
 class UpdateTests(unittest.TestCase):
-    def test_asebi_coverage_example_goes_in_reading_subset(self):
-        samples = SpecimenText(
-            '<p>小雨を表す「<samp class="asebi-type asebi-coverage-form">𩅰</samp>」</p>'
-        ).text
-        self.assertEqual(chars_for(samples["reading"]), "𩅰")
-        self.assertEqual(chars_for(samples["cover"]), "")
+    def test_illustrations_are_not_part_of_the_text_subsets(self):
+        page = ('<samp data-outline="asebi"><span>𩅰</span></samp>'
+                '<samp data-outline="serif-regular"><span>静</span></samp>'
+                '<samp data-outline="sans-regular"><span>静</span></samp>'
+                '<samp data-outline="rounded-regular"><span>静</span></samp>')
+        for parser in (SpecimenText, SeijiText):
+            for parts in parser(page).text.values():
+                self.assertFalse(set("静𩅰") & set(chars_for(parts)))
 
-    def test_comparison_characters_go_to_all_three_regular_subsets(self):
-        samples = SeijiText("""
-            <figure>
-              <div><samp class="seiji-mincho">静</samp><span>明朝</span></div>
-              <div><samp class="seiji-gothic">静</samp><span>ゴシック</span></div>
-              <div><samp class="seiji-rounded">静</samp><span>丸ゴシック</span></div>
-            </figure>""").text
-        self.assertEqual({key for key, parts in samples.items() if "静" in chars_for(parts)},
-                         {"serif-regular-sample", "sans-regular-setting", "rounded-regular-sample"})
-        for parts in samples.values():
-            self.assertNotIn("ゴ", chars_for(parts))
+    def test_figures_preserve_inputs_and_replace_outlines(self):
+        source = ('<defs id="specimen-paths"></defs>'
+                  '<samp data-outline="asebi"><span>余</span></samp>'
+                  '<samp data-outline="asebi"><span>余&#xE0100;</span></samp>'
+                  '<samp data-outline="asebi"><span>余</span></samp>')
+        drawings = {("asebi", "余"): ("M1 2Z", 1000, 1000),
+                    ("asebi", "余\U000e0100"): ("M3 4Z", 1000, 1000)}
+        page = embed_figures(source, drawings)
+        self.assertEqual(page.count('<path '), 2)
+        self.assertEqual(page.count('<use href="#outline-asebi-4f59"'), 2)
+        self.assertIn('href="#outline-asebi-4f59-e0100"', page)
+        self.assertIn("余&#xE0100;", page)
+        self.assertEqual(embed_figures(page, drawings), page)
+        drawings["asebi", "余"] = ("M5 6Z", 1000, 1000)
+        self.assertEqual(embed_figures(page, drawings), page.replace("M1 2Z", "M5 6Z"))
+        for broken in (source.replace("&#xE0100;", ""), source.replace("余", "字"),
+                       source.replace("specimen-paths", "missing")):
+            with self.assertRaises(ValueError):
+                embed_figures(broken, drawings)
 
     def test_seiji_shares_only_identical_codepoint_lists(self):
         manifest = {

@@ -185,5 +185,4 @@
 }
 .seiji-settings figcaption .specimen-notice button {margin-inline-start: 1em}
 .examples .specimen-notice {grid-column: 1 / -1}
-.seiji-forms[data-specimen-unavailable] .seiji-forms-row,
 .seiji-page .seiji-reading[data-specimen-unavailable] figcaption small {display: none}

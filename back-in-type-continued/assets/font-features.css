@@ -47,6 +47,23 @@
 .font-feature-pair tbody td {padding-block: 11px; vertical-align: middle; font-size: 1.25rem; line-height: 1.25}
 .font-feature-pair tbody td:nth-child(2) {color: var(--subtle); font-size: 1rem}
 .font-feature-pair kbd {font: inherit}
+/* Keep the original input selectable over its release-specific outline. */
+samp[data-outline] {
+  position: relative;
+  display: inline-block;
+  vertical-align: -.12em;
+  font-family: inherit;
+}
+samp[data-outline] > svg {display: block; overflow: visible}
+samp[data-outline] > span {
+  position: absolute;
+  inset: 0;
+  line-height: 1;
+  white-space: nowrap;
+  color: transparent;
+  forced-color-adjust: none;
+}
+samp[data-outline] > span::selection {color: transparent; background: color-mix(in srgb, Highlight 35%, transparent)}
 .font-feature-result {font-size: 1.65rem; line-height: 1; white-space: nowrap}
 .font-feature-glyph {font-size: 1.2em; line-height: 1; white-space: nowrap}
 .font-feature-end {white-space: nowrap}

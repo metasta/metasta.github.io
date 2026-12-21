@@ -247,7 +247,7 @@
   .asebi-history dl, .asebi-evidence figcaption dl {column-gap: .75em; font-size: .735rem}
 }
 
-.asebi-coverage-form {font-size: 1.55em; line-height: 1; vertical-align: -.055em}
+samp.asebi-coverage-form {font-size: 1.55em; line-height: 1; vertical-align: -.175em}
 .b-use .font-intro-actions {margin-block-start: 23px}
 .b-first-use {color: var(--subtle)}
 .b-first-use, .b-license {margin-block-start: 14px; font-size: .875rem}

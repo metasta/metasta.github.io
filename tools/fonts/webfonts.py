@@ -5,6 +5,7 @@ from io import BytesIO
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
+from fontTools.ttLib.tables.otBase import USE_HARFBUZZ_REPACKER
 from fontTools.ttLib.woff2 import WOFF2FlavorData
 
 
@@ -134,6 +135,8 @@ def verify_subset(source, web, characters):
 def render(data, filename, characters=None):
     flavor = WOFF2FlavorData(transformedTables=set())
     with TTFont(BytesIO(data), recalcBBoxes=False, recalcTimestamp=False) as font:
+        # Adding HarfBuzz for SVG shaping must not change WOFF2 serialization.
+        font.cfg[USE_HARFBUZZ_REPACKER] = False
         if characters is not None:
             if not characters.strip():
                 raise ValueError(f"No specimen text for {filename}")

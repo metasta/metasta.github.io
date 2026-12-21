@@ -89,14 +89,11 @@
  margin-inline: auto;
 }
 .seiji-forms-row samp {
- display: block;
+ padding-block: .05em;
  font-size: clamp(3.5rem, 10vw, 5.5rem);
- line-height: 1.1;
- font-synthesis: none;
- font-weight: 400;
 }
-.seiji-forms-row .seiji-gothic {font-family: "Seiji Setting Gothic", sans-serif}
-.seiji-forms-row span {
+.seiji-forms-row > div {line-height: 0}
+.seiji-forms-row > div > span {
  display: block;
  margin-block-start: 14px;
  color: var(--subtle);
