@@ -270,7 +270,7 @@
 @container (max-width: 20rem) {
   .asebi-evidence .seal-part {margin-inline: .04em}
 }
-@media (max-width: 50em) {
+@container font-page (max-width: 44.75rem) {
   .asebi-comparisons {margin-block: .2rem .5rem}
   .asebi-comparisons article {grid-template-columns: 100%; padding-block: 2.45em}
   .asebi-evidence {margin: 2.3rem auto 0; width: 100%; max-width: 22rem}
@@ -302,4 +302,21 @@
 }
 @media (max-width: 420px) {
   .asebi-b .b-preview .asebi-typed {overflow-wrap: anywhere}
+}
+
+@container font-page (max-width: 16rem) {
+  .font-intro-cover .asebi-poem-lines {font-size: min(1.84rem, 17cqi)}
+  .asebi-history dl {grid-template-columns: minmax(0, 1fr)}
+  .asebi-history dd + dt {margin-block-start: .65em}
+  .asebi-history .hang {text-indent: 0}
+  .asebi-history dd {text-spacing-trim: space-all}
+  .asebi-evidence .seal-guide span {white-space: normal}
+}
+@container font-page (max-width: 14rem) {
+  .asebi-evidence .specimens {grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 1rem}
+  .asebi-evidence .main {grid-column: 1 / -1}
+}
+/* Keep もてあそびつつ、 together even at the narrowest measure. */
+@container font-page (max-width: 11rem) {
+  .font-intro-reading .asebi-reading-quote blockquote {font-size: min(1.3rem, 12cqi)}
 }

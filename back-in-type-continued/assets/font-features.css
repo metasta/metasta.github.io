@@ -5,6 +5,8 @@
   --ivs-dark-fill: #423741;
 }
 
+.seiji-page, .asebi-page {container: font-page / inline-size}
+
 .font-features {
   --feature-ivs: light-dark(var(--ivs-light-ink), var(--ivs-dark-ink));
   --feature-ivs-fill: light-dark(var(--ivs-light-fill), var(--ivs-dark-fill));
@@ -25,7 +27,7 @@
 @media (min-width: 761px) {
   @supports (grid-template-rows: subgrid) {
     .font-feature-spread {row-gap: 0}
-    .font-feature-spread > section {display: grid; grid-template-rows: subgrid; grid-row: span 3}
+    .font-feature-spread > section {display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 3}
   }
 }
 .font-feature-spread h3 {font-size: 1.125rem; font-weight: 650}
@@ -104,4 +106,29 @@
 @media (max-width: 760px) {
   .font-feature-spread {grid-template-columns: minmax(0, 1fr)}
   .font-feature-spread > section + section {border-block-start: 1px solid var(--line); padding-block-start: 34px}
+}
+
+/* Keep short endings together, but never make a phrase wider than its line. */
+@container font-page (max-width: 16rem) {
+  .font-feature-end {
+    display: inline-block;
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-spacing-trim: space-all;
+  }
+  .font-intro-cover .product-type {text-wrap: balance}
+  .seiji-use #safari {row-gap: .45em}
+  .seiji-use #safari a {text-wrap: balance}
+}
+@media (min-width: 761px) {
+  @container font-page (max-width: 40rem) {
+    .font-feature-spread {display: block}
+    .font-feature-spread > section {display: block}
+    .font-feature-spread > section + section {
+      border-block-start: 1px solid var(--line);
+      margin-block-start: 2.5rem;
+      padding-block-start: 2rem;
+    }
+  }
 }
