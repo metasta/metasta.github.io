@@ -39,14 +39,14 @@
   let coverage;
   let codepoints;
   let matchCalt;
-  let loadingTrial;
-  let trialLoadFailed = false;
-
-  function showFontStatus(message, failed = false) {
-    loadingStatus.hidden = !message;
-    fontStatus.textContent = message;
-    retry.hidden = !failed;
-  }
+  const loader = window.createTrialLoader(resources);
+  const presetChars = new Set(Array.from(presets.values(), preset => preset.preview).join(""));
+  const readingFaces = () => Array.from(document.fonts).filter(face =>
+    face.family.replace(/["']/g, "") === "Asebi Reading");
+  const readingFace = () => readingFaces().find(face => face.status === "loaded");
+  let fullInstalled = false;
+  let requested;
+  let timer;
 
   const readPreview = window.createTrialInput(input, () => {
     select.value = "custom";
@@ -55,6 +55,7 @@
     loadTrial();
   });
   let preview;
+  let rendered;
 
   const isVariation = point =>
     (point >= 0xFE00 && point <= 0xFE0F) || (point >= 0xE0100 && point <= 0xE01EF);
@@ -200,12 +201,11 @@
 
   function updatePreview() {
     const next = readPreview(presets.get(select.value)?.preview ?? input.value);
-    if (preview?.text === next.text) return;
-    preview = next;
-    renderInput();
+    if (preview?.text !== next.text) preview = next;
   }
 
   function renderInput() {
+    rendered = preview;
     units = [];
     if (!coverage) {
       output.textContent = preview.text;
@@ -276,6 +276,7 @@
   const appearance = document.getElementById("asebi-sample-appearance");
   appearance.addEventListener("change", () => {
     frame.dataset.sampleAppearance = appearance.value;
+    loadTrial();
   });
   controls.querySelectorAll('[name="asebi-direction"]').forEach(radio => {
     radio.addEventListener("change", () => {
@@ -298,53 +299,79 @@
     loadTrial();
   });
 
-  function loadScript(key, selector) {
-    if (window[key]) return Promise.resolve(window[key]);
-    return new Promise((resolve, reject) => {
-      const script = document.createElement("script");
-      script.src = resources.querySelector(selector).getAttribute("src");
-      script.onload = () => {
-        script.remove();
-        if (window[key]) resolve(window[key]);
-        else reject(new Error("Missing Asebi resource: " + key));
-      };
-      script.onerror = () => {
-        script.remove();
-        reject(new Error("Unable to load Asebi resource: " + key));
-      };
-      document.head.append(script);
-    });
+  function showPreview() {
+    clearTimeout(timer);
+    loadingStatus.hidden = true;
+    content.style.visibility = "";
+    content.hidden = false;
+    frame.removeAttribute("aria-busy");
+    renderInput();
   }
 
+  // The small reading face already contains every preset, including VS.
+  // Never show text outside that subset until the full face is installed.
   async function loadTrial() {
-    if (coverage || loadingTrial || trialLoadFailed) return;
-    loadingTrial = true;
-    showFontStatus("");
-    const loading = setTimeout(() => showFontStatus("自由入力用のフォントを読み込み中です。"), 350);
+    const preset = !fullInstalled && Array.from(preview.text).every(char => presetChars.has(char));
+    const mode = preset ? "preset" : "full";
+    if (requested?.mode === mode) {
+      if (!content.hidden && rendered !== preview) renderInput();
+      return;
+    }
+    document.fonts.removeEventListener("loadingdone", revealReading);
+    const task = {mode};
+    requested = task;
+    clearTimeout(timer);
+    const reading = preset && readingFace();
+    if (coverage && (reading || fullInstalled)) {
+      showPreview();
+      return;
+    }
+    content.style.visibility = "";
+    content.hidden = !reading;
+    if (reading) renderInput();
+    else {
+      units = [];
+      renderAnnotations();
+      frame.scrollLeft = 0;
+    }
+    frame.setAttribute("aria-busy", "true");
+    loadingStatus.hidden = true;
+    if (!reading) timer = setTimeout(() => {
+      fontStatus.textContent = "見本を読み込み中です。";
+      loadingStatus.hidden = false;
+      retry.hidden = true;
+    }, 450);
+
     try {
-      const url = resources.querySelector("link").getAttribute("href");
-      const font = new FontFace("Asebi Trial", `url("${url}") format("woff2")`, {weight: "300"});
-      const [face, data, matcher] = await Promise.allSettled([
-        font.load(),
-        loadScript("AsebiFontCoverage", "[data-trial-coverage]"),
-        loadScript("createTrialCaltMatcher", "[data-trial-calt]"),
+      const link = resources.querySelector("link");
+      const pending = preset && !reading && readingFaces().find(face => face.status === "loading" || face.status === "unloaded");
+      const full = () => loader.font(link.getAttribute("href"), "Asebi Trial", "300");
+      const [face, data, matcher] = await Promise.all([
+        reading || (pending ? pending.load().catch(full) : full()),
+        loader.script("AsebiFontCoverage", "[data-trial-coverage]"),
+        loader.script("createTrialCaltMatcher", "[data-trial-calt]"),
       ]);
-      if (face.status === "rejected" || data.status === "rejected" || matcher.status === "rejected" || !data.value.calt) {
-        throw new Error("Asebi trial could not load");
+      if (requested !== task) return;
+      if (!coverage) {
+        if (!data.calt) throw new Error("Missing Asebi trial coverage");
+        matchCalt = matcher(renderAnnotations);
+        codepoints = new Set(data.codepoints);
+        coverage = data;
       }
-      document.fonts.add(face.value);
-      matchCalt = matcher.value(renderAnnotations);
-      coverage = data.value;
-      codepoints = new Set(coverage.codepoints);
-      output.dataset.fullFont = "";
-      renderInput();
+      if (face !== reading && face !== pending) {
+        document.fonts.add(face);
+        fullInstalled = true;
+        output.dataset.fullFont = "";
+      }
+      showPreview();
     } catch {
-      trialLoadFailed = true;
-      showFontStatus("自由入力用のフォントを読み込めませんでした。", true);
-    } finally {
-      clearTimeout(loading);
-      loadingTrial = false;
-      if (coverage) showFontStatus("");
+      if (requested !== task) return;
+      clearTimeout(timer);
+      frame.removeAttribute("aria-busy");
+      content.hidden = true;
+      fontStatus.textContent = "見本を読み込めませんでした。";
+      retry.hidden = false;
+      loadingStatus.hidden = false;
     }
   }
 
@@ -352,13 +379,35 @@
   controls.hidden = false;
   fallback.hidden = true;
   loadPreset();
+  // Keep the initial sample in place while its CSS face is in flight.
+  renderInput();
+  function revealReading() {
+    if (requested || !readingFace()) return;
+    document.fonts.removeEventListener("loadingdone", revealReading);
+    showPreview();
+  }
+  if (!readingFace()) {
+    content.style.visibility = "hidden";
+    document.fonts.addEventListener("loadingdone", revealReading);
+    document.fonts.ready.then(revealReading);
+    timer = setTimeout(() => {
+      if (readingFace()) revealReading();
+      else {
+        content.hidden = true;
+        fontStatus.textContent = "入力欄や設定を選ぶと、見本を読み込みます。";
+        loadingStatus.hidden = false;
+      }
+    }, 1600);
+  }
   sizeValue.value = size.value;
   updateSize();
-  input.addEventListener("focus", loadTrial);
+  controls.addEventListener("focusin", event => {
+    if (event.target !== retry) loadTrial();
+  });
   retry.addEventListener("click", () => {
-    trialLoadFailed = false;
+    requested = null;
+    input.focus({preventScroll: true});
     loadTrial();
-    input.focus();
   });
   document.querySelectorAll('a[href="#try"]').forEach(link => link.addEventListener("click", loadTrial));
 })();

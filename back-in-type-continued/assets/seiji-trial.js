@@ -13,11 +13,19 @@
   var select = form.elements.namedItem("sample-preset");
   var resources = trial.querySelector("[data-seiji-trial-resources]").content;
   var fontLinks = Array.from(resources.querySelectorAll("link[data-family]"));
-  var fontLoads = new Map();
-  var scripts;
-  var requested;
-  var installed;
-  var activeFaces = [];
+  const loader = window.createTrialLoader(resources);
+  const samples = fontLinks.map(link => {
+    const name = link.dataset.family.split(" ").pop().toLowerCase();
+    const key = name + (link.dataset.weight === "700" ? "-bold" : "-regular");
+    const card = output.querySelector(`[data-font-file="${key}"]`);
+    const note = document.createElement("span");
+    note.className = "trial-card-status";
+    card.querySelector(".sample-viewport").append(note);
+    return {link, card, note};
+  });
+  let current;
+  let initialized = false;
+  let timer;
   var presetChars = new Set();
   var presets = {};
   trial.querySelectorAll("[data-seiji-preset]").forEach(function (sample) {
@@ -48,93 +56,83 @@
   fitGrid();
   if (window.ResizeObserver) new ResizeObserver(fitGrid).observe(form);
 
-  function loadScript(key, selector) {
-    if (window[key]) return Promise.resolve(window[key]);
-
-    return new Promise(function (resolve, reject) {
-      var script = document.createElement("script");
-      script.src = resources.querySelector(selector).getAttribute("src");
-      script.onload = function () {
-        if (window[key]) resolve(window[key]);
-        else reject(new Error("Missing Seiji resource: " + key));
-        script.remove();
-      };
-      script.onerror = function () {
-        script.remove();
-        reject(new Error("Unable to load Seiji resource: " + key));
-      };
-      document.head.appendChild(script);
-    });
-  }
-
-  function loadFonts(mode) {
-    return fontLinks.map(function (link) {
-      var path = mode === "full" ? link.getAttribute("href") : link.dataset.presetSrc;
-      if (fontLoads.has(path)) return fontLoads.get(path);
-      var source = new URL(path, document.baseURI);
-      var face = new FontFace(link.dataset.family, 'url("' + source.href + '") format("woff2")', {
-        weight: link.dataset.weight
-      });
-      var load = face.load().catch(function (error) {
-        fontLoads.delete(path);
-        throw error;
-      });
-      fontLoads.set(path, load);
-      return load;
-    });
-  }
-
-  function loadScripts() {
-    if (!scripts) {
-      scripts = Promise.all([
-        loadScript("SeijiFontCoverage", "[data-trial-coverage]"),
-        loadScript("createTrialCaltMatcher", "[data-trial-calt]"),
-        loadScript("startSeijiTrialAnnotations", "[data-trial-annotations]")
-      ]).catch(function (error) {
-        scripts = null;
-        throw error;
-      });
+  function refresh() {
+    const failed = samples.filter(sample => sample.error);
+    const busy = !initialized || samples.some(sample => !sample.ready && !sample.error);
+    const error = current.error || failed.length > 0;
+    // One shared notice while no face can be shown. Keep the grid in
+    // place on fast switches between sample and full fonts.
+    const visible = initialized && !current.error && (samples.some(sample => sample.ready)
+      || (!output.hidden && !current.delayed && !error));
+    output.hidden = !visible;
+    feedback.hidden = visible && !error;
+    retry.hidden = !error;
+    const message = current.error || failed.length === samples.length
+      ? "見本を読み込めませんでした。"
+      : error ? "一部の書体を読み込めませんでした。"
+      : current.delayed && busy ? "見本を読み込み中です。" : "";
+    if (status.textContent !== message) status.textContent = message;
+    for (const {card, note, ready, error} of samples) {
+      card.toggleAttribute("data-waiting", !ready);
+      if (!ready && !error) card.setAttribute("aria-busy", "true");
+      else card.removeAttribute("aria-busy");
+      const label = ready ? "" : error ? "読み込み失敗" : current.delayed ? "読み込み中" : "";
+      if (note.textContent !== label) note.textContent = label;
     }
-    return scripts;
+    if (initialized) lab.updateAnnotations();
+    if (current.error || (initialized && !busy)) clearTimeout(timer);
   }
 
-  function showTrial() {
-    output.hidden = false;
-    if (document.activeElement === retry) input.focus({preventScroll: true});
-    feedback.hidden = true;
-    retry.hidden = true;
+  async function install(sample, task) {
+    const {link} = sample;
+    const path = task.full ? link.getAttribute("href") : link.dataset.presetSrc;
+    try {
+      const face = await loader.font(path, link.dataset.family, link.dataset.weight);
+      if (current !== task) return;
+      if (sample.face) document.fonts.delete(sample.face);
+      document.fonts.add(face);
+      sample.face = face;
+      sample.full = task.full;
+      sample.ready = true;
+    } catch {
+      if (current !== task) return;
+      sample.error = true;
+    }
+    refresh();
   }
 
   async function loadTrial() {
-    // Switching presets or deleting text does not require the full fonts.
-    if (installed === "full") return;
-    var mode = Array.from(lab.previewText).every(char => presetChars.has(char)) ? "preset" : "full";
-    if (requested === mode) return;
-    requested = mode;
-    if (installed === mode) {
-      showTrial();
-      return;
+    // Keep usable faces on screen, including full faces on a return to presets.
+    const full = Array.from(lab.previewText).some(char => !presetChars.has(char));
+    if (current?.full === full) return;
+    const task = {full};
+    current = task;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      task.delayed = true;
+      refresh();
+    }, 450);
+    for (const sample of samples) {
+      sample.error = false;
+      sample.ready = Boolean(sample.face && (!full || sample.full));
+      if (!sample.ready) install(sample, task);
     }
-    output.hidden = true;
-    feedback.hidden = false;
-    retry.setAttribute("aria-disabled", "true");
-    status.textContent = "見本を読み込み中です。";
+    refresh();
+    if (initialized) return;
     try {
-      var [[coverage, , annotations], faces] = await Promise.all([loadScripts(), Promise.all(loadFonts(mode))]);
-      // A previous request may finish after the user returned to a preset.
-      if (requested !== mode || installed === mode) return;
-      activeFaces.forEach(face => document.fonts.delete(face));
-      activeFaces = faces;
-      activeFaces.forEach(face => document.fonts.add(face));
-      if (!installed) lab.setResources(coverage, annotations);
-      installed = mode;
-      showTrial();
+      const [coverage, , annotations] = await Promise.all([
+        loader.script("SeijiFontCoverage", "[data-trial-coverage]"),
+        loader.script("createTrialCaltMatcher", "[data-trial-calt]"),
+        loader.script("startSeijiTrialAnnotations", "[data-trial-annotations]")
+      ]);
+      if (current !== task) return;
+      lab.setResources(coverage, annotations);
+      initialized = true;
     } catch {
-      if (requested !== mode) return;
-      status.textContent = "見本を読み込めませんでした。";
-      retry.removeAttribute("aria-disabled");
-      retry.hidden = false;
+      if (current !== task) return;
+      task.error = true;
     }
+    refresh();
   }
 
   function loadForControl(event) {
@@ -146,8 +144,8 @@
   form.addEventListener("change", loadForControl);
   input.addEventListener("compositionend", loadTrial);
   retry.addEventListener("click", function () {
-    if (retry.getAttribute("aria-disabled") === "true") return;
-    requested = null;
+    input.focus({preventScroll: true});
+    current = null;
     loadTrial();
   });
   document.querySelectorAll('a[href="#faces"], [data-seiji-trial-open]').forEach(function (link) {
@@ -155,6 +153,6 @@
       if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) loadTrial();
     });
   });
-  if (location.hash === "#font-lab") loadTrial();
+  if (location.hash === "#font-lab" || location.hash === "#faces") loadTrial();
 
 }());

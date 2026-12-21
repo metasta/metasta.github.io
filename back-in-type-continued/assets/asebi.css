@@ -295,7 +295,7 @@
 .asebi-legend-context {padding-inline: 3px; border-block-end: 1px solid currentColor; line-height: 1.35}
 .asebi-legend-change {display: inline-flex; align-items: center; gap: 5px}
 .asebi-legend-swatch {inline-size: 1em; aspect-ratio: 1; border-radius: 2px; background: var(--asebi-context-fill)}
-.asebi-font-status, .asebi-missing {margin-block: 8px 14px; color: var(--subtle); font-size: 13px}
+.asebi-missing {margin-block: 8px 14px; color: var(--subtle); font-size: 13px}
 .asebi-missing.visually-hidden {margin: 0}
 .asebi-missing-glyph {
   display: inline-block;
@@ -309,7 +309,27 @@
   color: var(--subtle);
 }
 .asebi-missing-glyph > svg {position: absolute; inset: 0; display: block; width: 100%; height: 100%; overflow: visible}
-.asebi-font-status button {margin-inline-start: .6em}
+.asebi-font-status {
+  direction: ltr;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: 8px 14px;
+  min-height: 3.5rem;
+  width: 100%;
+  color: var(--subtle);
+  font-size: .875rem;
+}
+.asebi-output-frame[data-direction="vertical"] .asebi-font-status {flex: none}
+.asebi-font-status button {
+  min-height: 2.75rem;
+  padding: .4em 1em;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  color: var(--ink);
+  background: var(--paper);
+}
 
 .asebi-criteria {max-width: 28rem; margin: clamp(30px, 4vw, 44px) auto 0}
 .asebi-prose > .asebi-criteria + p {margin-block-start: clamp(20px, 2.5vw, 28px)}

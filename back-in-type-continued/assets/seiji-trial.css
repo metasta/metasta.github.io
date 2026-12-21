@@ -18,12 +18,38 @@
   color: var(--ink);
 }
 
-.seiji-trial-retry:hover:not([aria-disabled="true"]) {
+.seiji-trial-retry:hover {
   background: var(--soft);
 }
 
-.seiji-trial-retry[aria-disabled="true"] {
-  cursor: wait;
+.seiji-trial-feedback:has(+ [data-seiji-trial-output]:not([hidden])) {
+  min-block-size: 0;
+  border: 0;
+  padding: 0 0 12px;
+}
+
+.seiji-trial [data-waiting] .sample-viewport {
+  position: relative;
+  overflow: clip;
+}
+.seiji-trial [data-waiting] .seiji-trial-content,
+.seiji-trial [data-waiting] .sample-text {visibility: hidden}
+.seiji-trial [data-waiting]:not([aria-busy]) .seiji-trial-content {display: none}
+.seiji-trial [data-waiting]:not([aria-busy]) .sample-viewport {min-height: 4rem}
+.seiji-trial [data-waiting]:not([aria-busy]) .trial-card-status {
+  position: static;
+  display: block;
+  padding: 0;
+}
+.trial-card-status:empty {display: none}
+.trial-card-status {
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  direction: ltr;
+  text-align: start;
+  color: var(--subtle);
+  font-size: .8125rem;
 }
 
 .seiji-trial-status {

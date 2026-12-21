@@ -90,7 +90,7 @@ window.startSeijiTrialAnnotations = function (root, canvas, cards, manifest) {
         }
         return positions.get(unit);
       };
-      const matches = runs.map(run => matchCalt(run.units, run.lookups, index => rectFor(run, index), vertical));
+      const matches = card.hasAttribute("data-waiting") ? [] : runs.map(run => matchCalt(run.units, run.lookups, index => rectFor(run, index), vertical));
       const matchedBases = new Set(matches.flatMap((notes, i) => notes.map(note => runs[i].units[note.index].base)));
       const matchesAny = matchedBases.size > 0;
       const layoutChanged = card.hasAttribute("data-trial-noted") !== matchesAny;

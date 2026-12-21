@@ -176,6 +176,7 @@ window.startFamilyFontLab = function (root, manifest, presets, startAnnotations)
   if (manifest) setResources(manifest, startAnnotations);
   return {
     setResources: setResources,
+    updateAnnotations: () => annotations?.update(),
     setCompactSize: setCompactSize,
     get previewText() { return preview.text; }
   };

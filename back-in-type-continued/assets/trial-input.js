@@ -86,3 +86,43 @@ window.bindTrialSize = function (slider, number, update) {
     }
   });
 };
+
+// Share pending requests. Retry only failed resources, bypassing cached errors.
+window.createTrialLoader = function (resources) {
+  "use strict";
+  const requests = new Map();
+  function request(path, load) {
+    if (requests.get(path)) return requests.get(path);
+    const url = new URL(path, document.baseURI);
+    if (requests.has(path)) url.searchParams.set("retry", Date.now());
+    const promise = Promise.resolve().then(() => load(url.href)).catch(error => {
+      requests.set(path, null);
+      throw error;
+    });
+    requests.set(path, promise);
+    return promise;
+  }
+  return {
+    script(key, selector) {
+      if (window[key]) return Promise.resolve(window[key]);
+      const path = resources.querySelector(selector).getAttribute("src");
+      return request(path, url => new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = url;
+        script.onload = () => {
+          script.remove();
+          if (window[key]) resolve(window[key]);
+          else reject(new Error("Missing trial resource: " + key));
+        };
+        script.onerror = () => {
+          script.remove();
+          reject(new Error("Unable to load trial resource: " + key));
+        };
+        document.head.append(script);
+      }));
+    },
+    font(path, family, weight) {
+      return request(path, url => new FontFace(family, `url("${url}") format("woff2")`, {weight}).load());
+    }
+  };
+};
