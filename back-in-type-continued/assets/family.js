@@ -59,16 +59,19 @@ window.startFamilyFontLab = function (root, manifest, presets, startAnnotations)
     renderText();
   }
   function renderText() {
+    // The initial preset is included in every trial subset. It needs
+    // neither coverage checks nor feature annotations.
+    const initial = preset.value === "short";
     credits.forEach(function (credit) {
-      credit.hidden = !tables || credit.dataset.fontLabCredit !== preset.value;
+      credit.hidden = credit.dataset.fontLabCredit !== preset.value || (!tables && !initial);
     });
-    if (!tables) return;
+    if (!tables && !initial) return;
     canvas.dataset.preset = preset.value;
     var parts = preview.parts;
     var allMissing = new Set();
     cards.forEach(function (card) {
       var paragraph = card.querySelector(".sample-text");
-      var table = tables[card.dataset.fontFile];
+      var table = tables?.[card.dataset.fontFile];
       var fragment = document.createDocumentFragment();
       var buffer = "";
       var runs = [];
@@ -85,7 +88,7 @@ window.startFamilyFontLab = function (root, manifest, presets, startAnnotations)
         if (part === "\n") {
           flush();
           fragment.appendChild(document.createElement("br"));
-        } else if (supported(part, table)) {
+        } else if (!tables || supported(part, table)) {
           buffer += part;
           if (annotations) run.push(part);
         }

@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="../assets/seiji-setting-fonts.css?v=84b3e1c555b9">
 <link rel="stylesheet" href="../assets/seiji-intro.css?v=e6f05765a721">
 <link rel="stylesheet" href="../assets/font-features.css?v=1c2b61d992ab">
-<link rel="stylesheet" href="../assets/seiji-trial.css?v=af64ddf0a953">
+<link rel="stylesheet" href="../assets/seiji-trial.css?v=7b3f9854680d">
 <style id="cover-font">
 @font-face {
   font-family: "Seiji Sample Rounded";
@@ -43,8 +43,8 @@
 }
 </style>
 <script src="../assets/trial-input.js?v=b7ad521b6326" defer></script>
-<script src="../assets/family.js?v=b9415a117acf" defer></script>
-<script src="../assets/seiji-trial.js?v=d680eba53243" defer></script>
+<script src="../assets/family.js?v=8bd03874d7a8" defer></script>
+<script src="../assets/seiji-trial.js?v=af4cdfdc6460" defer></script>
 <script src="../assets/font-ivs-copy.js?v=0bdba8b6a8ab" defer></script>
 <noscript><style>.appearance-control,.reading-controls,.font-lab-controls{display:none}</style></noscript>
 <script src="../assets/specimen-fonts.js?v=0329995ec2b3" defer></script>
@@ -151,7 +151,7 @@
   <div class="lab-options">
    <div class="lab-text-entry">
     <label class="visually-hidden" for="sample-text">試し書きの文章</label>
-    <textarea id="sample-text" name="sample-text" rows="1" placeholder="ここに文章を入力" aria-describedby="trial-limit" autocomplete="off" spellcheck="false">図書室で読む。</textarea>
+    <textarea id="sample-text" name="sample-text" rows="1" placeholder="ここに文章を入力" aria-describedby="trial-limit" autocomplete="off" spellcheck="false"></textarea>
     <div class="lab-select-trigger lab-preset-trigger">
      <label class="visually-hidden" for="sample-preset">文例を選ぶ</label>
      <svg class="lab-chevron" aria-hidden="true" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m1 1 4 4 4-4"/></svg>
@@ -209,34 +209,34 @@
   </div>
   <p class="trial-limit" id="trial-limit" role="status"></p>
   <div class="seiji-trial-feedback" data-seiji-trial-feedback>
-   <p class="seiji-trial-status" data-seiji-trial-status role="status">入力欄や設定を選ぶと、見本を読み込みます。</p>
+   <p class="seiji-trial-status" data-seiji-trial-status role="status"></p>
    <button type="button" class="seiji-trial-retry" data-seiji-trial-retry hidden>再読み込み</button>
   </div>
   <div data-seiji-trial-output>
    <div class="specimen-canvas" data-font-lab-canvas data-layout="grid" data-direction="horizontal" data-sample-appearance="page" aria-label="青磁の書体見本">
 <figure class="sample-card" data-sample-card data-font-file="serif-regular">
  <figcaption id="label-serif-regular"><span>明朝</span><span class="sample-weight">Regular</span></figcaption>
- <div class="sample-viewport" role="region" aria-labelledby="label-serif-regular" tabindex="-1"><samp class="sample-text specimen serif" data-font="serif" data-weight="400">図書室で読む。</samp></div>
+ <div class="sample-viewport" role="region" aria-labelledby="label-serif-regular" tabindex="-1"><samp class="sample-text specimen serif" data-font="serif" data-weight="400"></samp></div>
 </figure>
 <figure class="sample-card" data-sample-card data-font-file="serif-bold">
  <figcaption id="label-serif-bold"><span>明朝</span><span class="sample-weight">Bold</span></figcaption>
- <div class="sample-viewport" role="region" aria-labelledby="label-serif-bold" tabindex="-1"><samp class="sample-text specimen serif bold" data-font="serif" data-weight="700">図書室で読む。</samp></div>
+ <div class="sample-viewport" role="region" aria-labelledby="label-serif-bold" tabindex="-1"><samp class="sample-text specimen serif bold" data-font="serif" data-weight="700"></samp></div>
 </figure>
 <figure class="sample-card" data-sample-card data-font-file="sans-regular">
  <figcaption id="label-sans-regular"><span>ゴシック</span><span class="sample-weight">Regular</span></figcaption>
- <div class="sample-viewport" role="region" aria-labelledby="label-sans-regular" tabindex="-1"><samp class="sample-text specimen sans" data-font="sans" data-weight="400">図書室で読む。</samp></div>
+ <div class="sample-viewport" role="region" aria-labelledby="label-sans-regular" tabindex="-1"><samp class="sample-text specimen sans" data-font="sans" data-weight="400"></samp></div>
 </figure>
 <figure class="sample-card" data-sample-card data-font-file="sans-bold">
  <figcaption id="label-sans-bold"><span>ゴシック</span><span class="sample-weight">Bold</span></figcaption>
- <div class="sample-viewport" role="region" aria-labelledby="label-sans-bold" tabindex="-1"><samp class="sample-text specimen sans bold" data-font="sans" data-weight="700">図書室で読む。</samp></div>
+ <div class="sample-viewport" role="region" aria-labelledby="label-sans-bold" tabindex="-1"><samp class="sample-text specimen sans bold" data-font="sans" data-weight="700"></samp></div>
 </figure>
 <figure class="sample-card" data-sample-card data-font-file="rounded-regular">
  <figcaption id="label-rounded-regular"><span>丸ゴシック</span><span class="sample-weight">Regular</span></figcaption>
- <div class="sample-viewport" role="region" aria-labelledby="label-rounded-regular" tabindex="-1"><samp class="sample-text specimen rounded" data-font="rounded" data-weight="400">図書室で読む。</samp></div>
+ <div class="sample-viewport" role="region" aria-labelledby="label-rounded-regular" tabindex="-1"><samp class="sample-text specimen rounded" data-font="rounded" data-weight="400"></samp></div>
 </figure>
 <figure class="sample-card" data-sample-card data-font-file="rounded-bold">
  <figcaption id="label-rounded-bold"><span>丸ゴシック</span><span class="sample-weight">Bold</span></figcaption>
- <div class="sample-viewport" role="region" aria-labelledby="label-rounded-bold" tabindex="-1"><samp class="sample-text specimen rounded bold" data-font="rounded" data-weight="700">図書室で読む。</samp></div>
+ <div class="sample-viewport" role="region" aria-labelledby="label-rounded-bold" tabindex="-1"><samp class="sample-text specimen rounded bold" data-font="rounded" data-weight="700"></samp></div>
 </figure>
  </div>
 

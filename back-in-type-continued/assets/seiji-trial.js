@@ -37,7 +37,6 @@
   select.add(new Option("自由入力", "custom"));
   select.value = "short";
 
-  output.hidden = true;
   var lab = window.startFamilyFontLab(editor, null, presets);
   if (!lab) return;
   document.documentElement.dataset.fontsActive = "true";
@@ -58,12 +57,13 @@
 
   function refresh() {
     const failed = samples.filter(sample => sample.error);
-    const busy = !initialized || samples.some(sample => !sample.ready && !sample.error);
+    const canRender = current.initial || initialized;
+    const busy = !canRender || samples.some(sample => !sample.ready && !sample.error);
     const error = current.error || failed.length > 0;
     // One shared notice while no face can be shown. Keep the grid in
     // place on fast switches between sample and full fonts.
-    const visible = initialized && !current.error && (samples.some(sample => sample.ready)
-      || (!output.hidden && !current.delayed && !error));
+    const visible = (canRender && samples.some(sample => sample.ready))
+      || (!output.hidden && !current.delayed && !error);
     output.hidden = !visible;
     feedback.hidden = visible && !error;
     retry.hidden = !error;
@@ -72,7 +72,8 @@
       : error ? "一部の書体を読み込めませんでした。"
       : current.delayed && busy ? "見本を読み込み中です。" : "";
     if (status.textContent !== message) status.textContent = message;
-    for (const {card, note, ready, error} of samples) {
+    for (const {card, note, ready: loaded, error} of samples) {
+      const ready = canRender && loaded;
       card.toggleAttribute("data-waiting", !ready);
       if (!ready && !error) card.setAttribute("aria-busy", "true");
       else card.removeAttribute("aria-busy");
@@ -80,7 +81,7 @@
       if (note.textContent !== label) note.textContent = label;
     }
     if (initialized) lab.updateAnnotations();
-    if (current.error || (initialized && !busy)) clearTimeout(timer);
+    if (current.error || !busy) clearTimeout(timer);
   }
 
   async function install(sample, task) {
@@ -104,8 +105,9 @@
   async function loadTrial() {
     // Keep usable faces on screen, including full faces on a return to presets.
     const full = Array.from(lab.previewText).some(char => !presetChars.has(char));
-    if (current?.full === full) return;
-    const task = {full};
+    const initial = select.value === "short";
+    if (current?.full === full && (initialized || current.initial === initial)) return;
+    const task = {full, initial};
     current = task;
     clearTimeout(timer);
     timer = setTimeout(() => {
@@ -118,7 +120,7 @@
       if (!sample.ready) install(sample, task);
     }
     refresh();
-    if (initialized) return;
+    if (initial || initialized) return;
     try {
       const [coverage, , annotations] = await Promise.all([
         loader.script("SeijiFontCoverage", "[data-trial-coverage]"),
@@ -139,8 +141,7 @@
     if (!event.isComposing && event.target.matches("input, textarea, select")) loadTrial();
   }
 
-  form.addEventListener("focusin", loadForControl);
-  form.addEventListener("input", loadForControl);
+  input.addEventListener("input", loadForControl);
   form.addEventListener("change", loadForControl);
   input.addEventListener("compositionend", loadTrial);
   retry.addEventListener("click", function () {
@@ -148,11 +149,6 @@
     current = null;
     loadTrial();
   });
-  document.querySelectorAll('a[href="#faces"], [data-seiji-trial-open]').forEach(function (link) {
-    link.addEventListener("click", function (event) {
-      if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) loadTrial();
-    });
-  });
-  if (location.hash === "#font-lab" || location.hash === "#faces") loadTrial();
-
+  // Start the six small subsets without waiting for a click or focus.
+  loadTrial();
 }());

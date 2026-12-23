@@ -34,7 +34,8 @@
 }
 .seiji-trial [data-waiting] .seiji-trial-content,
 .seiji-trial [data-waiting] .sample-text {visibility: hidden}
-.seiji-trial [data-waiting]:not([aria-busy]) .seiji-trial-content {display: none}
+.seiji-trial [data-waiting]:not([aria-busy]) :is(.seiji-trial-content, .sample-text),
+.seiji-trial .font-lab:has([data-seiji-trial-output][hidden]) ~ .sample-credit {display: none}
 .seiji-trial [data-waiting]:not([aria-busy]) .sample-viewport {min-height: 4rem}
 .seiji-trial [data-waiting]:not([aria-busy]) .trial-card-status {
   position: static;
