@@ -1,6 +1,10 @@
 """Read the editable HTML without reserializing Japanese text, ruby or SVG."""
 from html.parser import HTMLParser
+from pathlib import Path
 import re
+
+SITE = Path(__file__).resolve().parents[2] / "back-in-type-continued"
+PAGES = {"asebi": "asebi-mincho/index.html", "seiji": "seiji/index.html"}
 
 
 class FontFields(HTMLParser):

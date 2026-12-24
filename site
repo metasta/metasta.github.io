@@ -1,0 +1,43 @@
+#!/bin/sh
+# Run from any directory. Publication stays in GitHub Desktop.
+set -eu
+cd "$(dirname "$0")"
+export PYTHONDONTWRITEBYTECODE=1
+usage() {
+    cat <<'HELP'
+「文字のつづき」更新メニュー
+  ./site preview       手元で表示を確認（終了は Control + C）
+  ./site check         HTMLとサイト内リンクを点検（通信なし）
+  ./site update asebi  馬酔木明朝を最新の正式版に更新して検証
+  ./site update seiji  青磁と長雨の見本を更新して検証
+  ./site update all    両方を更新して検証
+  ./site verify all    正式版との照合のみ（asebi、seiji も指定可）
+操作手順は tools/README.md にあります。
+HELP
+}
+case ${1:-help} in
+    help|-h|--help) usage ;;
+    check) exec python3 tools/fonts/check.py ;;
+    preview)
+        echo 'http://127.0.0.1:8080/back-in-type-continued/'
+        exec python3 -m http.server 8080 --bind 127.0.0.1 ;;
+    update|verify)
+        case ${2:-} in
+            asebi|seiji|all) ;;
+            *) usage >&2; exit 2 ;;
+        esac
+        if ! command -v uv >/dev/null; then
+            echo 'フォントの処理には uv が必要です。tools/README.md を参照してください。' >&2
+            exit 1
+        fi
+        action=$1
+        shift
+        if [ "$action" = update ]; then
+            set -- --verify "$@"
+        else
+            set -- --check "$@"
+        fi
+        uv run --python 3.13 --with-requirements tools/fonts/requirements.txt tools/fonts/update.py "$@"
+        exec python3 tools/fonts/check.py ;;
+    *) usage >&2; exit 2 ;;
+esac

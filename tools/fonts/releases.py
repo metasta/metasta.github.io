@@ -1,4 +1,5 @@
 """Load only published, digest-checked releases. No credentials or writes to GitHub."""
+from functools import cache
 from hashlib import sha256
 import json
 import re
@@ -9,6 +10,8 @@ WEB = "https://metasta.github.io/seiji-fonts/web"
 TAG = r"v(?:0|[1-9][0-9]*)\.[0-9]{3}"
 
 
+# Reuse the same release and files for the second pass in this process only.
+@cache
 def get(url):
     return subprocess.check_output([
         "curl", "--disable", "--proto", "=https", "--fail", "--silent", "--show-error",

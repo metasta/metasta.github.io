@@ -12,13 +12,11 @@ from zipfile import ZipFile
 from fontTools.ttLib import TTFont
 
 import releases
-from fields import FontFields
+from fields import FontFields, PAGES, SITE
 from figures import EXAMPLES, embed_figures, outlines
 from trial import coverage
 from webfonts import NagameText, SpecimenText, SeijiText, chars_for, render, verify_full
 
-SITE = Path(__file__).resolve().parents[2] / "back-in-type-continued"
-PAGES = {"asebi": "asebi-mincho/index.html", "seiji": "seiji/index.html"}
 FACES = {f"{style}-{weight}": f"{family}-{weight.title()}"
          for style, family in (("serif", "SeijiMincho"), ("sans", "SeijiGothic"),
                                ("rounded", "SeijiMaruGothic"))
@@ -284,14 +282,25 @@ def main(check=False):
     parser.add_argument("project", choices=["asebi", "seiji", "all"], nargs="?", default="all")
     parser.add_argument("--zip", type=Path, help="use a local ZIP after checking its published digest")
     parser.add_argument("--check", action="store_true", default=check, help="report changes without writing")
+    parser.add_argument("--verify", action="store_true", help="rebuild after writing and check for differences")
     args = parser.parse_args()
     if args.zip and args.project == "all":
         parser.error("choose asebi or seiji with --zip")
-    site = Site(SITE)
-    for project in (PAGES if args.project == "all" else [args.project]):
-        build(site, project, args.zip)
-    site.finish(args.check)
+
+    def run(read_only):
+        site = Site(SITE)
+        for project in (PAGES if args.project == "all" else [args.project]):
+            build(site, project, args.zip)
+        site.finish(read_only)
+
+    run(args.check)
+    if args.verify and not args.check:
+        print("更新後のファイルを再度読み込み、同じ配布データからの生成結果と照合します。", flush=True)
+        run(True)
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (ValueError, RuntimeError, OSError) as error:
+        raise SystemExit(f"処理を中断しました。{error}") from error

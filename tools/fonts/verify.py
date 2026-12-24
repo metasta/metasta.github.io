@@ -4,7 +4,7 @@ from hashlib import sha256
 import re
 from urllib.parse import unquote, urljoin, urlsplit
 
-from update import PAGES, SITE, main
+from fields import PAGES, SITE
 
 
 def check_cover(page, text, assets):
@@ -60,5 +60,6 @@ def check_assets(site):
 
 
 if __name__ == "__main__":
+    from update import main
     check_assets(SITE)
     main(check=True)
