@@ -6,8 +6,9 @@ import unittest
 from unittest.mock import patch
 
 import releases
+from fields import FontFields
 from figures import embed_figures
-from update import Site, check_ivs, replace_once, seiji_tables
+from update import FACES, SITE, Site, build, check_ivs, replace_once, seiji_tables
 from webfonts import SeijiText, SpecimenText, chars_for
 
 
@@ -80,6 +81,28 @@ class UpdateTests(unittest.TestCase):
             self.assertFalse((root / "new").exists())
             self.assertEqual(old.read_text(), "edited")
 
+    def test_seiji_upgrade_refreshes_local_and_published_paths(self):
+        site = Site(SITE)
+        page = "seiji/index.html"
+        tag = "v99.999"
+        url = f"https://github.com/metasta/seiji-fonts/releases/download/{tag}/Seiji-99.999.zip"
+        published = {key: (f"{releases.WEB}/releases/{tag}/{stem}-0123456789abcdef.woff2", b"")
+                     for key, stem in FACES.items()}
+        # Keep the real HTML/CSS. Stub just the downloads, font production and file reads for hashes.
+        with (patch.object(releases, "release", return_value=(tag, url, b"")),
+              patch.object(releases, "check_links"),
+              patch.object(releases, "published_fonts", return_value=published),
+              patch("update.ZipFile"), patch("update.generate", side_effect=lambda s, z, html, *args: html),
+              patch.object(site, "refresh") as refresh):
+            build(site, "seiji")
+        self.assertEqual(site.text(page).count(url), 2)
+        self.assertIn("seiji-coverage-99.999.js?", site.text(page))
+        for link, _ in published.values():
+            self.assertIn(link, site.text(page))
+        for group in ("sample", "setting"):
+            self.assertIn("-99.999.woff2?", site.text(f"assets/seiji-{group}-fonts.css"))
+        self.assertIn("nagame/index.html", [call.args[0] for call in refresh.call_args_list])
+
     def test_version_field_must_be_unambiguous(self):
         for value in ("", "version version"):
             with self.assertRaises(ValueError):
@@ -105,12 +128,14 @@ class UpdateTests(unittest.TestCase):
                 releases.release("seiji")
 
     def test_ivs_is_checked_for_every_face(self):
-        page = '字形を指定できる1字<input value="芸&#xE0102;" readonly aria-label="VS付きの芸">'
+        page = ('<ul class="font-ivs-list"><li><input aria-label="芸を指定" '
+                'readonly value="芸&#xE0102;"></li></ul>')
+        listed = FontFields(page).ivs
         def face(vs):
             return {"variations": {ord("芸"): {vs: 1}}, "codepoints": list(map(ord, "弁当解余"))}
-        self.assertEqual(check_ivs(page, {"a": face(0xE0102)}), page)
+        check_ivs(listed, {"a": face(0xE0102)})
         with self.assertRaises(ValueError):
-            check_ivs(page, {"a": face(0xE0102), "b": face(0xE0100)})
+            check_ivs(listed, {"a": face(0xE0102), "b": face(0xE0100)})
 
     def test_missing_or_stale_deployment_stops_update(self):
         with patch.object(releases, "get", return_value='{"releases":{}}'):

@@ -12,6 +12,7 @@ from zipfile import ZipFile
 from fontTools.ttLib import TTFont
 
 import releases
+from fields import FontFields
 from figures import EXAMPLES, embed_figures, outlines
 from trial import coverage
 from webfonts import NagameText, SpecimenText, SeijiText, chars_for, render, verify_full
@@ -106,9 +107,7 @@ def inventory(archive, asebi):
     return points(raw), points(archive.read("収録非漢字.txt").decode())
 
 
-def check_ivs(page, manifest):
-    listed = [(ord(c), int(v, 16)) for c, v in
-              re.findall(r'value="(.)&#x([A-Fa-f0-9]+);" readonly aria-label="VS付きの."', page)]
+def check_ivs(listed, manifest):
     for data in manifest.values():
         actual = {(base, vs) for base, selectors in data["variations"].items()
                   for vs in selectors if 0xE0100 <= vs <= 0xE01EF}
@@ -117,7 +116,6 @@ def check_ivs(page, manifest):
             raise ValueError(f"VS付きの字の一覧を確認してください {delta}")
         if not all(ord(c) in data["codepoints"] for c in "弁当解余"):
             raise ValueError("機能の見本に欠字があります")
-    return replace_once(page, r'字形を指定できる[0-9]+字', f'字形を指定できる{len(listed)}字')
 
 
 def seiji_tables(manifest):
@@ -193,16 +191,15 @@ def generate(site, archive, page, version, asebi, published):
                 page = embed_cover(page, filename, subset, "Seiji Sample Rounded", 400)
 
     page = embed_figures(page, drawings)
-    page = check_ivs(page, manifest)
+    fields = FontFields(page)
+    check_ivs(fields.ivs, manifest)
+    page = fields.render(version, len(kanji), None if asebi else len(others))
     if asebi:
-        page = replace_once(page, r'漢字[0-9,]+字', f'漢字{len(kanji):,}字')
         js = "asebi-coverage.js"
         source = f"from the distributed Asebi Mincho OTF (Version {version})"
         data = json.dumps(manifest["asebi"], separators=(",", ":"))
         script = f"window.AsebiFontCoverage = {data};\n"
     else:
-        page = replace_once(page, r'漢字[0-9,]+字と、かな・欧文・記号など[0-9,]+字',
-                            f'漢字{len(kanji):,}字と、かな・欧文・記号など{len(others):,}字')
         js = f"seiji-coverage-{version}.js"
         source = f"of the six Seiji {version} release fonts"
         lists, faces = seiji_tables(manifest)
@@ -246,8 +243,6 @@ def build(site, project, local=None):
         page = generate(site, archive, page, version, asebi, published)
 
     if asebi:
-        page = replace_once(page, "馬酔木明朝 " + re.escape(old) + " のウェイト",
-                            f"馬酔木明朝 {version} のウェイト")
         notice = "assets/fonts/asebi-webfonts.txt"
         if site.text(notice).count(old) != 2:
             raise ValueError("Check the Asebi provenance notice")
@@ -256,7 +251,6 @@ def build(site, project, local=None):
         site.put(name, page)
         site.refresh(name, r"\.\./assets/(?:fonts/AsebiMincho2-Light\.woff2|asebi\.css|asebi-coverage\.js)", 3)
     else:
-        page = replace_once(page, "青磁 " + re.escape(old) + " は、どの書体・太さでも", f"青磁 {version} は、どの書体・太さでも")
         for key, stem in FACES.items():
             pattern = (re.escape(releases.WEB) + r"/releases/" + releases.TAG
                        + "/" + stem + r"-[a-f0-9]{16}\.woff2")
