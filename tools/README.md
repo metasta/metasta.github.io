@@ -34,6 +34,19 @@
 - `cover-font`、`specimen-paths`、`theme-payload` の長いデータはそのまま残します。本文と別に、検索結果や共有時の説明を直す場合は、冒頭の `description` と `og:description` を確認します。
 - `./site check` は通信せず、タグの対応、サイト内リンク、版番号と配布先の対応、VS一覧の件数、扉の埋め込みデータなどを点検します。外部のリンク先や見本の欠字、配布版の収録字数との一致は、この確認だけでは判定できません。
 
+## 長雨の紹介と導入
+
+- **説明文や手引き**は上表のHTMLを編集します。引用文やルビを直した場合は下表の `./site update seiji` も実行します。
+- **テーマだけの更新**は[長雨の更新と公開](https://github.com/metasta/nagame/blob/master/docs/release.md)を参照してください。正式版の公開後に導入欄の配信内容が更新されます。このサイトの変更は不要です。
+- **通信障害用の予備コード**は別に管理します。手元のプレビューでは長雨の配信元が別のため、予備コードの注意が出ます。通常の配信は[公開ページの導入欄](https://metasta.github.io/back-in-type-continued/nagame/#install)で確認します。
+
+| 必要な作業 | コマンド |
+| --- | --- |
+| 最新の配布ZIPと配信内容を照合し、予備コードの版を確認 | `./site verify nagame` |
+| 照合後に予備コードを更新 | `./site update nagame` |
+
+いずれも `curl` とインターネット接続が必要です。予備コードの更新時は `nagame/index.html` と `nagame/nagame-theme.txt` の両方をコミットしてプッシュします。フォント用の `./site update all` には予備コードの更新は含みません。
+
 ## 見本用フォントの更新
 
 次の場合は、保存後に表のコマンドを一つ実行します。**見本の文章だけを変えた場合も、取得するのは GitHub の最新の正式版です。** 公開予定の版に **Latest** が付いているか確認します。青磁では [Publish Web Fonts](https://github.com/metasta/seiji-fonts/actions/workflows/publish-webfonts.yml) の完了を待ちます。
@@ -50,4 +63,3 @@
 
 - 普段の確認には Python 3.9 以降、フォント処理には加えて `uv` と `curl` が必要です。必要なライブラリは `uv` で自動取得します。
 - 固定の字形見本の差し替え、更新が途中で止まった場合、旧ファイルの整理は[フォント更新の詳細](fonts/README.md)を参照してください。再検証で止まった場合は書き込み済みの変更を確認し、原因が解消するまで公開を保留します。
-- **長雨のテーマだけのリリース**は [長雨の配信手順](https://github.com/metasta/nagame/blob/master/docs/development.md#紹介ページとリリースの連動)で扱います。このサイトの更新は不要です。導入用コードは公開ページで確認します。

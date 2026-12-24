@@ -8,6 +8,8 @@ usage() {
 「文字のつづき」更新メニュー
   ./site preview       手元で表示を確認（終了は Control + C）
   ./site check         HTMLとサイト内リンクを点検（通信なし）
+  ./site verify nagame  長雨の最新の配布ZIPと導入欄を照合（変更なし）
+  ./site update nagame  長雨の紹介ページの予備コードだけを更新
   ./site update asebi  馬酔木明朝を最新の正式版に更新して検証
   ./site update seiji  青磁と長雨の見本を更新して検証
   ./site update all    両方を更新して検証
@@ -23,6 +25,10 @@ case ${1:-help} in
         exec python3 -m http.server 8080 --bind 127.0.0.1 ;;
     update|verify)
         case ${2:-} in
+            nagame)
+                if [ "$#" -ne 2 ]; then usage >&2; exit 2; fi
+                python3 tools/fonts/nagame_release.py "$1"
+                exec python3 tools/fonts/check.py ;;
             asebi|seiji|all) ;;
             *) usage >&2; exit 2 ;;
         esac
