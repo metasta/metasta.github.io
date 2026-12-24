@@ -6,6 +6,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 from fields import FontFields, PAGES, SITE
 from releases import REPOS, TAG
 from verify import check_assets
+from nagame_release import check_backup
 
 
 class Page(HTMLParser):
@@ -101,5 +102,6 @@ if __name__ == "__main__":
     try:
         check_pages(SITE)
         check_assets(SITE)
+        print('長雨の予備コード2点を照合しました　' + check_backup(SITE / 'nagame'))
     except ValueError as error:
         raise SystemExit(str(error))
