@@ -5,7 +5,7 @@ body{margin:0;line-height:1.95}
 :where(address,cite,dfn,em,i,var):lang(ja){font-style:normal}
 h1,h2,h3,p,figure,blockquote,dl,dd{margin:0}
 .name-reading{display:block;font-size:13px;font-weight:400;line-height:1.8;letter-spacing:.06em;color:var(--subtle);margin-top:4px}
-a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.3em}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.3em;text-underline-position:left}
 a:hover{text-decoration-thickness:2px}
 a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--focus);outline-offset:5px}
 button,select{font:inherit}
