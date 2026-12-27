@@ -14,39 +14,6 @@
   --feature-context-fill: light-dark(#e3edf6, #304454);
 }
 
-.font-feature-spread {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(40px, 8vw, 88px);
-  margin-block-start: clamp(32px, 5vw, 58px);
-}
-.font-feature-spread .pair-intro {display: flow-root}
-.font-feature-spread .pair-intro p, .font-features .more-lead {margin-block-start: .8em}
-
-/* Align the two tables even when the introductory paragraphs wrap differently. */
-@media (min-width: 761px) {
-  @supports (grid-template-rows: subgrid) {
-    .font-feature-spread {row-gap: 0}
-    .font-feature-spread > section {display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 3}
-  }
-}
-.font-feature-spread h3 {font-size: 1.125rem; font-weight: 650}
-.font-feature-note {margin-block-start: 12px; color: var(--subtle); font-size: .875rem; line-height: 1.85}
-
-.font-feature-pair {
-  inline-size: 100%;
-  max-inline-size: 26rem;
-  margin: 24px auto 19px;
-  border-collapse: collapse;
-  table-layout: fixed;
-  text-align: center;
-}
-.font-feature-pair thead th {padding-block-end: 7px; color: var(--subtle); font-size: .875rem; font-weight: 400}
-.font-feature-pair thead td {inline-size: 2rem}
-.font-feature-pair tbody tr {border-block: 1px solid var(--line); block-size: 65px}
-.font-feature-pair tbody td {padding-block: 11px; vertical-align: middle; font-size: 1.25rem; line-height: 1.25}
-.font-feature-pair tbody td:nth-child(2) {color: var(--subtle); font-size: 1rem}
-.font-feature-pair kbd {font: inherit}
 /* Keep the original input selectable over its release-specific outline. */
 samp[data-outline] {
   position: relative;
@@ -64,15 +31,12 @@ samp[data-outline] > span {
   forced-color-adjust: none;
 }
 samp[data-outline] > span::selection {color: transparent; background: color-mix(in srgb, Highlight 35%, transparent)}
-.font-feature-result {font-size: 1.65rem; line-height: 1; white-space: nowrap}
 .font-feature-glyph {font-size: 1.2em; line-height: 1; white-space: nowrap}
 .font-feature-end {white-space: nowrap}
 
 .font-trial-example > span {display: inline-block; max-inline-size: 100%}
-.font-features .font-feature-glyph {margin-inline: .2em}
-.font-features .example-input {font-size: inherit; white-space: nowrap}
 .font-trial-example code {font-size: 1rem}
-.font-trial-example code, .font-features .example-input {
+.font-trial-example code {
   color: inherit;
   background: color-mix(in srgb, var(--ink) 6%, var(--paper));
   margin-inline: .2em;
@@ -83,15 +47,293 @@ samp[data-outline] > span::selection {color: transparent; background: color-mix(
 .font-trial-input {margin-inline-end: .24em} /* .2em at the glyph size of 1.2em */
 .font-trial-example samp {margin-inline-end: .2em}
 
-.font-feature-pair :is(.font-feature-ivs, .font-feature-context) {display: inline-block; vertical-align: middle}
-.font-feature-pair small {display: block; margin-block-start: 4px; font-size: .6875rem; line-height: 1.35}
-.font-feature-ivs {color: var(--feature-ivs)}
-.font-feature-ivs mark {padding-inline: .07em; background: var(--feature-ivs-fill); color: var(--ink)}
-.font-feature-context {color: var(--feature-context)}
-.font-feature-context > span {display: block; padding-block-end: 2px; border-block-end: 1px solid var(--feature-context); color: var(--ink)}
-.font-feature-context mark {background: var(--feature-context-fill); color: inherit}
+/* Interactive specimens. The glyphs come from the same release as the trial. */
+.font-features .display samp {display: block; line-height: 1; user-select: none}
+.font-features {--space: clamp(42px,6cqi,76px)}
+.font-features [hidden] {display: none!important}
+.font-features .overview {max-width: 43em; margin-top: 1em; line-height: 1.95; text-wrap: pretty}
+.font-features .demo {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.65fr);
+  grid-template-rows: auto 1fr;
+  gap: 0 5%;
+  margin-top: var(--space);
+  align-items: start;
+}
+.font-features .demo+.demo {margin-top: clamp(64px,8cqi,90px)}
+.font-features .intro h3 {
+  font-size: 1.18rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  line-height: 1.6;
+  text-wrap: balance;
+}
+.font-features .intro p {line-break: strict; margin-top: .6em; line-height: 1.93; text-wrap: pretty}
+.font-features .refs {display: flex; gap: 0 1.4em; flex-wrap: wrap; margin-top: 1em}
+.font-features .refs, .font-features .font-ivs-copy {font-size: .875rem; line-height: 2}
+.font-features .note {font-size: .8125rem; line-height: 1.8; margin-top: 1em; color: var(--subtle)}
+.font-features .font-ivs-copy {margin: 1em 0 0}
+.font-features .support {grid-area: 2/1; min-width: 0}
+.font-features .art {grid-area: 1/2/3/3; align-self: center; container: play / inline-size; min-width: 0}
+.font-features .auto {--tint: var(--feature-context); --wash: var(--feature-context-fill)}
+.font-features .vs {--tint: var(--feature-ivs); --wash: var(--feature-ivs-fill)}
+.font-features .word-stage {display: grid; grid-template-columns: minmax(0,1fr)}
+.font-features .word-stage .original {margin-bottom: 1.05rem}
+.font-features .word-stage small {
+  font: inherit;
+  font-size: .81rem;
+  color: var(--subtle);
+  white-space: nowrap;
+  justify-self: start;
+  line-height: 1.4;
+  margin-bottom: .3rem;
+}
+.font-features .original {
+  font: inherit;
+  font-size: clamp(1rem,3.25cqi,1.3rem);
+  line-height: 1.55;
+  white-space: nowrap;
+  letter-spacing: 0;
+  line-break: strict;
+}
+.font-features .original b {position: relative; font-weight: 500; border-radius: .08em}
+.font-features .auto .original b {color: var(--tint); background: var(--wash)}
+.font-features .triplet {
+  display: grid;
+  grid-template-columns: repeat(3,1em);
+  justify-content: center;
+  text-align: center;
+}
+.font-features .display {line-height: 1}
+.font-features .triplet.display {font-size: min(20cqi,5.5rem)}
+.font-features .display .focus, .font-features .triplet.display>span, .font-features .triplet.original>span, .font-features .triplet.original>b {
+  position: relative;
+  width: 1em;
+}
+.font-features .display .focus, .font-features .triplet.display>span, .font-features .display svg {
+  height: 1em;
+  width: 1em;
+  fill: currentColor;
+  flex: 0 0 1em;
+  overflow: visible;
+}
+/* Keep each outline and its ink fixed. Only the two layers' opacities change. */
+.font-features .display .focus, .font-features .triplet.display>span, .font-features .triplet.original>span {
+  isolation: isolate;
+}
+.font-features [data-glyph], .font-features .auto .original i {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  mix-blend-mode: plus-lighter;
+}
+.font-features [data-glyph] svg {display: block}
+.font-features .triplet.display .focus, .font-features .vs [data-glyph="余"] {color: var(--tint)}
+.font-features .auto [data-glyph].present, .font-features .auto .original i.present, .font-features .vs:not(.marked) [data-glyph="餘"], .font-features .vs.marked [data-glyph="余"] {
+  opacity: 1;
+}
+.font-features .phrase {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  justify-items: center;
+  align-items: center;
+}
+.font-features .phrase.display {font-size: min(12.6cqi,4.15rem)}
+.font-features .phrase.display>div, .font-features .subject {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.font-features .vs .phrase> :nth-child(2) {order: 1}
+.font-features .vs .phrase.original>span:not(.subject) {color: var(--subtle)}
+.font-features .vs .phrase.display>div:not(:last-child) {
+  color: color-mix(in srgb,var(--ink) 70%,var(--paper));
+}
+.font-features .vs {--warning: light-dark(#a2533f,#e8a18e)}
+.font-features .sense {
+  display: grid;
+  justify-items: center;
+  align-items: center;
+  margin-top: clamp(14px,3cqi,19px);
+  min-height: 1.35rem;
+  font-size: clamp(.73rem,3.65cqi,.88rem);
+  line-height: 1.5;
+  font-weight: 500;
+}
+.font-features .sense span {grid-area: 1/1}
+.font-features .before {color: var(--warning)}
+.font-features .after {color: var(--tint); opacity: 0}
+.font-features .proof-mark {
+  position: absolute;
+  top: calc(100% + .035em);
+  left: 2%;
+  width: 96%;
+  height: clamp(5px,.115em,8px);
+  color: var(--warning);
+}
+.font-features .proof-mark svg {display: block; width: 100%; height: 100%; overflow: visible}
+.font-features .marked .proof-mark, .font-features .marked .before {opacity: 0}
+.font-features .marked .after {opacity: 1}
+.font-features .tools [role=group] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 1em;
+}
+.font-features .tools {
+  display: grid;
+  grid-template-columns: 40px minmax(0,1fr) 40px;
+  align-items: center;
+  margin-top: 1.1rem;
+}
+.font-features .tools button {
+  font: inherit;
+  font-size: .8625rem;
+  line-height: 1.5;
+  min-height: 44px;
+  padding: 0 .22em;
+  position: relative;
+  border: 0;
+  background: none;
+  color: var(--subtle);
+  white-space: nowrap;
+  min-width: 2.6em;
+}
+.font-features .tools button:hover {color: var(--ink)}
+.font-features .tools button::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 5px;
+  height: 1px;
+  background: var(--line);
+}
+.font-features .tools button[aria-pressed=true] {color: var(--tint); font-weight: 600}
+.font-features .tools button[aria-pressed=true]::after {height: 2px; background: currentColor}
+.font-features .tools button:hover::after {background: currentColor}
+.font-features .tools .play {
+  min-width: 44px;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  justify-self: start;
+  margin-left: -7.5px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.font-features .play::before {
+  content: "";
+  position: absolute;
+  width: 29px;
+  height: 29px;
+  box-sizing: border-box;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: .62;
+}
+.font-features .play:hover::before, .font-features .play:focus-visible::before {opacity: 1}
+.font-features .play svg {width: 16px; height: 16px}
+.font-features .tools .play::after, .font-features .play .stop, .font-features .play.running .start {
+  display: none;
+}
+.font-features .play.running .stop {display: block}
+.font-features .tools [data-vs] {min-width: 3.25em}
+.font-features .chip {font: inherit; font-size: .93em}
+@container font-page (min-width:46rem) {
+  .font-features .intro h3 {font-size: min(2.4cqi,1.18rem)}
+}
+@container font-page (max-width:46rem) {
+  .font-features .demo {display: flex; flex-direction: column; align-items: stretch}
+  .font-features .art {margin: 1.8rem auto 0; width: min(100%,35rem)}
+  .font-features .refs, .font-features .font-ivs-copy {margin-top: 1.1rem}
+  .font-features .intro p {line-break: strict; margin-top: .4em}
+  .font-features .word-stage small {font-size: .73rem}
+  .font-features .tools {margin-top: .85rem}
+}
+@container play (max-width:22rem) {
+  .font-features .tools [role=group] {gap: 0 .55em}
+  .font-features .tools button {font-size: .81rem}
+}
+.font-features .intro p+p {margin-top: .85em}
+.font-features .auto .original>span {grid-row: 1; grid-column: 3}
+.font-features .auto .original>span:first-child {grid-column: 1}
+.font-features .auto .original>b {grid-row: 1; grid-column: 2}
+.font-features .auto .original i {font-style: normal}
+.font-features .vs .original {margin-bottom: clamp(2.25rem,7cqi,2.75rem)}
+.font-features .vs .prefix {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-inline-end: .12em;
+}
+.font-features .vs .slot {
+  appearance: none;
+  -webkit-appearance: none;
+  font: inherit;
+  box-sizing: content-box;
+  letter-spacing: 0;
+  margin: 0;
+  padding: 0 .04em;
+  line-height: 1.55;
+  min-width: 0;
+  width: 1.08em;
+  max-width: none;
+  text-align: center;
+  border: 0;
+  border-radius: .06em;
+  outline-offset: 2px;
+  background: transparent;
+  color: var(--ink);
+  caret-color: transparent;
+}
+.font-features .slot:focus-visible {outline: 2px solid var(--tint)}
+.font-features .marked .slot {color: var(--tint)}
+.font-features .marked .slot, .font-features .chip, .font-features .number .selector {
+  background-color: var(--wash);
+}
+.font-features .chip, .font-features .number .selector {padding: .05em .23em; border-radius: .15em}
+.font-features .vs .caret {
+  visibility: hidden;
+  position: absolute;
+  right: -1px;
+  height: 1.16em;
+  width: 1.5px;
+  background-color: var(--subtle);
+  pointer-events: none;
+}
+.font-features .vs .caret.lit {visibility: visible}
+.font-features .vs .caret.accent {background-color: var(--tint)}
+.font-features .vs .number {
+  position: absolute;
+  top: calc(100% + .38em);
+  left: 50%;
+  transform: translateX(-50%);
+  font: 400 clamp(.715rem,2.35cqi,.81rem)/1.45 ui-monospace,Menlo,monospace;
+  white-space: nowrap;
+  letter-spacing: .01em;
+  color: var(--subtle);
+}
+.font-features .number .selector {
+  position: absolute;
+  left: calc(100% + .5em);
+  top: -.05em;
+  color: var(--tint);
+  opacity: 0;
+  user-select: none;
+}
+.font-features .marked .number .selector {opacity: 1; user-select: text}
+@media(prefers-reduced-motion:no-preference) {
+  /* Only the correction fades. On reset the unmarked state has no transitions. */
+  .font-features .auto [data-glyph], .font-features .auto .original i,
+  .font-features .vs.marked :is([data-glyph], .sense span, .proof-mark) {
+    transition: opacity .52s cubic-bezier(.28,.12,.72,.88);
+  }
+  .font-features .vs.marked .slot {transition: color .4s,background-color .4s}
+  .font-features .vs.marked .number .selector {transition: opacity .4s ease-in-out}
+}
 
-.font-ivs-copy {margin-block-start: 14px; font-size: .875rem}
 .font-ivs-copy summary {inline-size: fit-content; min-block-size: 28px; cursor: pointer}
 .font-ivs-copy summary:hover {text-decoration: underline}
 .font-ivs-copy p {margin-block-start: 8px}
@@ -120,11 +362,6 @@ samp[data-outline] > span::selection {color: transparent; background: color-mix(
 .font-ivs-list :is(input, button):focus-visible {outline: 2px solid var(--focus); outline-offset: 2px}
 .font-ivs-status {min-block-size: 1.85em; color: var(--feature-ivs); line-height: 1.85}
 
-@media (max-width: 760px) {
-  .font-feature-spread {grid-template-columns: minmax(0, 1fr)}
-  .font-feature-spread > section + section {border-block-start: 1px solid var(--line); padding-block-start: 34px}
-}
-
 /* Keep short endings together, but never make a phrase wider than its line. */
 @container font-page (max-width: 16rem) {
   .font-feature-end {
@@ -138,18 +375,6 @@ samp[data-outline] > span::selection {color: transparent; background: color-mix(
   .seiji-use #safari {row-gap: .45em}
   .seiji-use #safari a {text-wrap: balance}
 }
-@media (min-width: 761px) {
-  @container font-page (max-width: 40rem) {
-    .font-feature-spread {display: block}
-    .font-feature-spread > section {display: block}
-    .font-feature-spread > section + section {
-      border-block-start: 1px solid var(--line);
-      margin-block-start: 2.5rem;
-      padding-block-start: 2rem;
-    }
-  }
-}
-
 :is(.asebi-b, .seiji-trial) .lab-text-entry {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;

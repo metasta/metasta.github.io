@@ -9,10 +9,20 @@ import uharfbuzz as hb
 
 # The same input can represent different glyphs. Check the drawn paths, since
 # these fonts can give the same outline different glyph IDs for different uses.
-COMMON = {"余": "餘", "余\U000e0100": "余", "弁": "辯"}
+# The animation keeps the middle glyph fixed. Its layers use the same
+# single-character outlines as the complete words checked below.
+COMMON = {
+    "弁": "辯", "辨": "辨", "瓣": "瓣", "弁\U000e0100": "弁",
+    "別": "別", "花": "花", "言": "言",
+    "余": "餘", "余\U000e0100": "余", "裕": "裕", "韻": "韻", "は": "は",
+}
+FEATURE_WORDS = {
+    "弁別": "辨別", "花弁": "花瓣", "弁言": "弁\U000e0100言",
+    "余裕": "餘裕", "余韻": "餘韻", "余は": "餘は", "余\U000e0100は": "余\U000e0100は",
+}
 EXAMPLES = {
-    "asebi": {**COMMON, "真昼": "眞晝", "弁解": "辯解", "弁当": "辨當", "𩅰": "𩅰"},
-    "serif-regular": {**COMMON, "北国": "北國", "弁論": "辯論", "弁別": "辨別", "花弁": "花瓣", "静": "靜"},
+    "asebi": {**COMMON, "真昼": "眞晝", "𩅰": "𩅰"},
+    "serif-regular": {**COMMON, "北国": "北國", "静": "靜"},
     "sans-regular": {"静": "靜"},
     "rounded-regular": {"静": "靜"},
 }
@@ -23,12 +33,12 @@ def outlines(font, data, face):
     glyphs = font.getGlyphSet()
     em = font["head"].unitsPerEm
 
-    def draw(text):
+    def draw(text, *, calt=True):
         buf = hb.Buffer()
         buf.add_str(text)
         buf.guess_segment_properties()
         buf.language = "ja"
-        hb.shape(shaper, buf, {"calt": True})
+        hb.shape(shaper, buf, {"calt": calt})
         # Keep hundredths of a design unit, without trailing decimal zeros.
         pen = SVGPathPen(glyphs, ntos=lambda n: str(round(n, 2)).removesuffix(".0"))
         x = 0
@@ -45,15 +55,19 @@ def outlines(font, data, face):
     results = {}
     for text, expected in EXAMPLES[face].items():
         drawing = draw(text)
-        if text == "余\U000e0100":
-            # The specified pronoun has no separate base character.
+        if text.endswith("\U000e0100"):
+            # The plain and selected forms must remain distinct.
             vs = next((t for t in font["cmap"].tables if t.format == 14), None)
-            if (not vs or not dict(vs.uvsDict.get(0xE0100, [])).get(ord("余"))
-                    or drawing == draw("余")):
-                raise ValueError(f"{face}: missing VS form of 余")
+            if (not vs or not dict(vs.uvsDict.get(0xE0100, [])).get(ord(text[0]))
+                    or drawing == draw(text[0])):
+                raise ValueError(f"{face}: missing VS form of {text[0]}")
         elif text != expected and drawing != draw(expected):
             raise ValueError(f"{face}: {text} does not match {expected}")
         results[face, text] = drawing
+    if face in ("asebi", "serif-regular"):
+        for text, explicit in FEATURE_WORDS.items():
+            if draw(text) != draw(explicit, calt=False):
+                raise ValueError(f"{face}: check the feature specimen for {text}")
     return results
 
 
