@@ -1,4 +1,4 @@
-window.startFamilyFontLab = function (root, manifest, presets, startAnnotations) {
+window.startFamilyFontLab = function (root, manifest, presets, startAnnotations, onMissing) {
   "use strict";
   var form = root.querySelector("[data-font-lab-controls]");
   var canvas = root.querySelector("[data-font-lab-canvas]");
@@ -114,6 +114,7 @@ window.startFamilyFontLab = function (root, manifest, presets, startAnnotations)
     var message = !preview.text.trim() ? "見本の文を入力してください。" : missing.length ? "未収録の文字 " + missing.slice(0, 16).join("・") + (missing.length > 16 ? " ほか" : "") + "。見本では □ で表示します。" : "見本の文字は、どの書体・太さでも表示できます。";
     if (status.textContent !== message) status.textContent = message;
     status.classList.toggle("visually-hidden", !missing.length);
+    if (onMissing) onMissing(missing, supported);
     if (annotations) annotations.update();
   }
   function updateSize() {

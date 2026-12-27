@@ -375,18 +375,32 @@
     }
   }
 
+  const sample = window.trialTransfer.take();
+  if (sample) {
+    select.value = "custom";
+    input.value = sample.text;
+    if (sample.direction === "vertical") {
+      controls.querySelector('[name="asebi-direction"][value="vertical"]').checked = true;
+    }
+    if (["page", "light", "dark"].includes(sample.appearance)) {
+      appearance.value = sample.appearance;
+      frame.dataset.sampleAppearance = appearance.value;
+    }
+    size.value = sample.size;
+  }
   frame.dataset.direction = controls.querySelector('[name="asebi-direction"]:checked').value;
   controls.hidden = false;
   fallback.hidden = true;
   loadPreset();
   // Keep the initial sample in place while its CSS face is in flight.
-  renderInput();
+  if (sample) loadTrial();
+  else renderInput();
   function revealReading() {
     if (requested || !readingFace()) return;
     document.fonts.removeEventListener("loadingdone", revealReading);
     showPreview();
   }
-  if (!readingFace()) {
+  if (!sample && !readingFace()) {
     content.style.visibility = "hidden";
     document.fonts.addEventListener("loadingdone", revealReading);
     document.fonts.ready.then(revealReading);

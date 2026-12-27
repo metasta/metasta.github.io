@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="../assets/seiji-setting-fonts.css?v=84b3e1c555b9">
 <link rel="stylesheet" href="../assets/seiji-intro.css?v=e6f05765a721">
 <link rel="stylesheet" href="../assets/font-features.css?v=e746f9befa0b">
-<link rel="stylesheet" href="../assets/seiji-trial.css?v=7b3f9854680d">
+<link rel="stylesheet" href="../assets/seiji-trial.css?v=6500586da0f6">
 
 <!-- 自動更新　扉のフォント -->
 <style id="cover-font">
@@ -44,9 +44,9 @@
        url("../assets/fonts/seiji-rounded-regular-sample-1.001.woff2?v=92aee7145644") format("woff2");
 }
 </style>
-<script src="../assets/trial-input.js?v=b7ad521b6326" defer></script>
-<script src="../assets/family.js?v=8bd03874d7a8" defer></script>
-<script src="../assets/seiji-trial.js?v=af4cdfdc6460" defer></script>
+<script src="../assets/trial-input.js?v=3a999bd4cd94" defer></script>
+<script src="../assets/family.js?v=b48ee41835ca" defer></script>
+<script src="../assets/seiji-trial.js?v=8063fa2933ba" defer></script>
 <script src="../assets/font-features.js?v=8010a26952cb" defer></script>
 <script src="../assets/font-ivs-copy.js?v=a513e0dc998c" defer></script>
 <noscript><style>.appearance-control,.reading-controls,.font-lab-controls{display:none}</style></noscript>
@@ -166,7 +166,7 @@
   <div class="lab-options">
    <div class="lab-text-entry">
     <label class="visually-hidden" for="sample-text">試し書きの文章</label>
-    <textarea id="sample-text" name="sample-text" rows="1" placeholder="ここに文章を入力" aria-describedby="trial-limit" autocomplete="off" spellcheck="false"></textarea>
+    <textarea id="sample-text" name="sample-text" rows="1" placeholder="ここに文章を入力" aria-describedby="trial-limit" spellcheck="false"></textarea>
     <div class="lab-select-trigger lab-preset-trigger">
      <label class="visually-hidden" for="sample-preset">文例を選ぶ</label>
      <svg class="lab-chevron" aria-hidden="true" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m1 1 4 4 4-4"/></svg>
@@ -261,6 +261,11 @@
    <span data-trial-note="context" hidden><b>登録語</b> フォント内の辞書に登録された語 <span class="seiji-trial-legend-change"><span class="seiji-trial-legend-swatch" aria-hidden="true"></span>自動切替の対象字</span></span>
   </p>
   <p class="lab-coverage visually-hidden" id="coverage-status" role="status" aria-live="polite" aria-atomic="true">書体見本の収録範囲を確認できます。</p>
+  <div class="lab-hint asebi-suggestion" data-asebi-suggestion hidden>
+   <span role="status"></span>
+   <button type="button">この文章を馬酔木明朝で試す</button>
+   <span data-manual-copy hidden>文章をコピーし、<a href="../asebi-mincho/#try">馬酔木明朝の試し書き</a>に貼り付けてください。</span>
+  </div>
   </div>
  </form>
 </div>
@@ -288,6 +293,7 @@
   <link rel="preload" as="font" href="https://metasta.github.io/seiji-fonts/web/releases/v1.001/SeijiMaruGothic-Regular-3828bd0b60734fe6.woff2" data-family="Seiji Trial Rounded" data-weight="400" data-preset-src="../assets/fonts/seiji-rounded-regular-trial.woff2?v=6a48b246f118">
   <link rel="preload" as="font" href="https://metasta.github.io/seiji-fonts/web/releases/v1.001/SeijiMaruGothic-Bold-c88c863fafc0e8dd.woff2" data-family="Seiji Trial Rounded" data-weight="700" data-preset-src="../assets/fonts/seiji-rounded-bold-trial.woff2?v=9a4a30f0f292">
   <script src="../assets/seiji-coverage-1.001.js?v=ca94ee052bff" data-trial-coverage></script>
+  <script src="../assets/asebi-coverage.js?v=f7b5c65006cc" data-asebi-coverage></script>
   <script src="../assets/trial-calt.js?v=91bb9d21952d" data-trial-calt></script>
   <script src="../assets/seiji-trial-annotations.js?v=d23d16f32cfa" data-trial-annotations></script>
  </template>

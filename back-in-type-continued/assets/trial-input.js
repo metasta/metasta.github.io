@@ -126,3 +126,30 @@ window.createTrialLoader = function (resources) {
     }
   };
 };
+
+// One same-tab handoff. Keep the sample out of URLs and remove it on arrival.
+window.trialTransfer = (() => {
+  const key = "back-in-type-continued:asebi-trial";
+  return {
+    save(sample) {
+      try {
+        sessionStorage.setItem(key, JSON.stringify({...sample, time: Date.now()}));
+        return true;
+      } catch {
+        return false;
+      }
+    },
+    take() {
+      try {
+        const raw = sessionStorage.getItem(key);
+        if (!raw) return;
+        sessionStorage.removeItem(key);
+        const sample = JSON.parse(raw);
+        if (location.hash === "#try" && Date.now() - sample.time < 60000 &&
+            typeof sample.text === "string") return sample;
+      } catch {
+        // Storage is optional for ordinary visits.
+      }
+    }
+  };
+})();

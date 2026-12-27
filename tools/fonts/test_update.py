@@ -119,6 +119,12 @@ class UpdateTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     releases.check_links(prefix + stale, repo, "v2.009")
 
+    def test_both_trials_use_the_current_asebi_inventory(self):
+        version = releases.sha256((SITE / "assets/asebi-coverage.js").read_bytes()).hexdigest()[:12]
+        for page, marker in (("asebi-mincho", "data-trial-coverage"), ("seiji", "data-asebi-coverage")):
+            html = (SITE / page / "index.html").read_text(encoding="utf-8")
+            self.assertIn(f'../assets/asebi-coverage.js?v={version}" {marker}', html)
+
     def test_wrong_archive_rejected(self):
         info = {"tag_name": "v1.001", "prerelease": False, "draft": False,
                 "assets": [{"name": "Seiji-1.001.zip", "digest": "sha256:bad",

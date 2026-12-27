@@ -392,3 +392,23 @@
   .seiji-trial-highlight {border: 1px solid Highlight}
   .seiji-trial-underline {background: CanvasText; forced-color-adjust: none}
 }
+
+.lab-coverage:has(+ .asebi-suggestion:not([hidden])) {
+  padding-block-end: 0;
+}
+
+.asebi-suggestion {
+  overflow-wrap: anywhere;
+}
+
+.asebi-suggestion button {
+  min-block-size: 2.75rem;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: .3em;
+  cursor: pointer;
+}

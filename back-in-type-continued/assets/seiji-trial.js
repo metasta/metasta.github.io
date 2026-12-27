@@ -37,7 +37,52 @@
   select.add(new Option("自由入力", "custom"));
   select.value = "short";
 
-  var lab = window.startFamilyFontLab(editor, null, presets);
+  // Only request the other font's inventory when the preview has missing characters.
+  const suggestion = editor.querySelector("[data-asebi-suggestion]");
+  const message = suggestion.querySelector('[role="status"]');
+  const transfer = suggestion.querySelector("button");
+  const manual = suggestion.querySelector("[data-manual-copy]");
+  const destination = manual.querySelector("a");
+  let asebi;
+  let latestMissing;
+  async function suggestAsebi(missing, supported) {
+    latestMissing = missing;
+    suggestion.hidden = true;
+    if (!missing.length) return;
+    if (!asebi) {
+      try {
+        const data = await loader.script("AsebiFontCoverage", "[data-asebi-coverage]");
+        if (missing !== latestMissing) return;
+        asebi = {codepoints: new Set(data.codepoints), variations: data.variations};
+      } catch {
+        return; // The Seiji preview works independently of this suggestion.
+      }
+    }
+    const matches = missing.filter(part => supported(part, asebi));
+    if (!matches.length) return;
+    const list = matches.slice(0, 8).map(part => "「" + part + "」").join("");
+    const text = list + (matches.length > 8 ? "など" : "") + "は馬酔木明朝で表示できます。";
+    suggestion.hidden = false;
+    if (message.textContent !== text) message.textContent = text;
+  }
+
+  transfer.addEventListener("click", () => {
+    const trial = {
+      text: input.value,
+      direction: form.elements.namedItem("sample-direction").value,
+      appearance: form.elements.namedItem("sample-appearance").value,
+      size: form.elements.namedItem("sample-size-range").value
+    };
+    if (window.trialTransfer.save(trial)) {
+      location.assign(destination.href);
+    } else {
+      transfer.hidden = true;
+      manual.hidden = false;
+      destination.focus();
+    }
+  });
+
+  var lab = window.startFamilyFontLab(editor, null, presets, null, suggestAsebi);
   if (!lab) return;
   document.documentElement.dataset.fontsActive = "true";
   editor.hidden = false;
@@ -148,6 +193,16 @@
     input.focus({preventScroll: true});
     current = null;
     loadTrial();
+  });
+  // On Back the browser may restore form values after pageshow.
+  window.addEventListener("pageshow", event => {
+    if (event.persisted || performance.getEntriesByType("navigation")[0]?.type !== "back_forward") return;
+    requestAnimationFrame(() => {
+      if (select.value !== "custom") return;
+      input.dispatchEvent(new Event("input", {bubbles: true}));
+      form.elements.namedItem("sample-size-range").dispatchEvent(new Event("input"));
+      form.dispatchEvent(new Event("change"));
+    });
   });
   // Start the six small subsets without waiting for a click or focus.
   loadTrial();

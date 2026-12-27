@@ -248,6 +248,7 @@ def build(site, project, local=None):
         site.refresh("assets/asebi.css", r"fonts/asebi-reading\.woff2")
         site.put(name, page)
         site.refresh(name, r"\.\./assets/(?:fonts/AsebiMincho2-Light\.woff2|asebi\.css|asebi-coverage\.js)", 3)
+        site.refresh(PAGES["seiji"], r"\.\./assets/asebi-coverage\.js")
     else:
         for key, stem in FACES.items():
             pattern = (re.escape(releases.WEB) + r"/releases/" + releases.TAG
