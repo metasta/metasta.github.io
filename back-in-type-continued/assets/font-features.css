@@ -241,6 +241,8 @@ samp[data-outline] > span::selection {color: transparent; background: color-mix(
 .font-features .tools [data-vs] {min-width: 3.25em}
 .font-features .chip {font: inherit; font-size: .93em}
 @container font-page (min-width:46rem) {
+  /* The copy list can expand independently of the specimen beside it. */
+  .font-features .vs .art {align-self: start}
   .font-features .intro h3 {font-size: min(2.4cqi,1.18rem)}
 }
 @container font-page (max-width:46rem) {
