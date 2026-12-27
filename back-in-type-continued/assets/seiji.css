@@ -106,3 +106,8 @@
 @media (max-width: 720px) {
  .seiji-page .intro-outline ul {gap: 5px 16px}
 }
+
+@media (max-width: 389px) {
+ .seiji-page .intro-outline {flex-direction: column; align-items: center}
+ .seiji-page .intro-outline ul {display: grid; grid-template-columns: auto auto; column-gap: 24px}
+}
