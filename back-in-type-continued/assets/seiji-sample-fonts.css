@@ -1,13 +1,13 @@
 @font-face {
  font-family: "Seiji Sample Mincho Regular";
- src: url("fonts/seiji-serif-regular-sample-1.001.woff2?v=3d7d139fed22") format("woff2");
+ src: url("fonts/seiji-serif-regular-sample-1.100.woff2?v=a511e5c514d4") format("woff2");
  font-style: normal;
  font-weight: 400;
  font-display: swap;
 }
 @font-face {
  font-family: "Seiji Cover Gothic";
- src: url("fonts/seiji-sans-bold-cover-1.001.woff2?v=8b684818c6a4") format("woff2");
+ src: url("fonts/seiji-sans-bold-cover-1.100.woff2?v=064496bee8cf") format("woff2");
  font-style: normal;
  font-weight: 700;
  font-display: swap;
@@ -15,7 +15,7 @@
 
 @font-face {
  font-family: "Seiji Sample Rounded";
- src: url("fonts/seiji-rounded-bold-sample-1.001.woff2?v=2de847515159") format("woff2");
+ src: url("fonts/seiji-rounded-bold-sample-1.100.woff2?v=f9daa106a55f") format("woff2");
  font-style: normal;
  font-weight: 700;
  font-display: swap;
