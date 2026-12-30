@@ -174,3 +174,9 @@
 /* Allow each resource link to use a full line when needed. */
 .seiji-use .related {margin-block-start: 26px}
 .seiji-use #safari {display: flex; flex-wrap: wrap; column-gap: 1em}
+
+.seiji-analytics {margin-block-start: 12px; max-width: 44em}
+.seiji-analytics summary {width: fit-content; cursor: pointer; padding-block: 5px}
+.seiji-analytics p:not(:empty) {margin-block-start: .75em}
+.seiji-analytics label:not([hidden]) {display: inline-flex; align-items: center; gap: .55em; min-height: 44px; margin-block-start: .5em; color: var(--ink)}
+.seiji-analytics input {margin: 0; width: 1.2em; height: 1.2em; flex-shrink: 0}
