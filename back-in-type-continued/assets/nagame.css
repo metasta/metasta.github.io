@@ -1,18 +1,18 @@
 @font-face{
   font-family:"Nagame Mincho";
-  src:url("fonts/seiji-serif-regular-nagame.woff2?v=74f1e4e70f26") format("woff2");
+  src:url("fonts/seiji-serif-regular-nagame.woff2?v=397dc4f7d46d") format("woff2");
   font-weight:400;
   font-display:swap;
 }
 @font-face{
   font-family:"Nagame Mincho";
-  src:url("fonts/seiji-serif-bold-nagame.woff2?v=649a659bc2e3") format("woff2");
+  src:url("fonts/seiji-serif-bold-nagame.woff2?v=7badb0881db3") format("woff2");
   font-weight:700;
   font-display:swap;
 }
 @font-face{
   font-family:"Nagame Gothic";
-  src:url("fonts/seiji-sans-regular-nagame.woff2?v=3095b9e294b0") format("woff2");
+  src:url("fonts/seiji-sans-regular-nagame.woff2?v=ec0893c3f181") format("woff2");
   font-display:swap;
 }
 .nagame-page{
